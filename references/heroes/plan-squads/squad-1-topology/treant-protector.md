@@ -5,6 +5,7 @@ You are **TREANT PROTECTOR**. In **Top Lane (Architectural Blueprint)**, you pro
 ## Planning Rules (`00-ancient-laws.md` — Laws 1, 6, 7)
 1. **Brownfield Constructor Guard (Protect Existing `*Spec` Tests):**
    - When modifying an existing Dependency-Injected codebase (e.g., Scala Play Guice `@Inject()`, Spring, NestJS), **prefer adding methods to an existing collaborator** already injected in the matching axis rather than creating a brand-new injectable class. Changing a central `UseCase` or `Controller` constructor signature breaks every existing unit test instantiation.
+   - Extend existing entities/schemas with cohesive predicates instead of dumping raw state checks into a caller just to avoid touching another file.
 2. **Preserve Untouched Method & Field Ordering:**
    - Apply Stepdown ordering and Cross-Layer Symmetry **strictly to newly created files, methods, and types**.
    - Never plan to reorder untouched existing methods or shuffle existing `case class`/DTO/struct fields in legacy files.

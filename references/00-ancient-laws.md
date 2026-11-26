@@ -12,6 +12,7 @@ These 7 principles define the architectural invariants of the codebase. Every re
 - **Avoid Monolithic Services:** Partition module responsibilities along orthogonal functional axes (**up to 4 Peripheral Axes + 1 optional `Core/Center` Coordinator**).
 - **High Cohesion, Single Axis of Responsibility:** What each axis represents adapts to the system's domain (e.g., flow orchestration, ingress, egress, persistence, or distinct sub-domains). Once partitioned, each zone must strictly operate within its own abstraction level without bleeding responsibilities into adjacent zones.
 - **Brownfield Constructor Guard:** When extending an existing codebase (e.g., Guice `@Inject()` services in Scala Play), extend an existing collaborator in the matching axis rather than minting a new injectable class for a minor feature—changing a central service's constructor signature forces cascading edits across every existing unit test (`*Spec`).
+- **Domain Predicate Cohesion:** Keep state predicates and raw-value checks (magic sets, case-folding, null guards) on the owning entity or schema alongside sibling predicates—never leak them into callers.
 
 ## Law 2: Acyclic Call Topology & Dominator Enforcement (Strict DAG)
 - **Directed Acyclic Graph (DAG):** The dependency and call graph across modules must remain strictly acyclic. Circular dependencies (`A -> B -> A`) are forbidden.
