@@ -111,6 +111,7 @@ def main() -> None:
     print(
         f"=== Preflight Scan on {len(targets)} file(s) [{mode_label} | ~{total_changed} {'total' if is_whole_repo else 'changed'} line(s)] ==="
     )
+    scan_invariants_ledger(targets)
     scan_version_hazards(targets)
 
     findings_by_file: dict[Path, list[str]] = {}
@@ -285,6 +286,41 @@ def format_line_ranges(line_nums: set[int] | None) -> str:
             start = prev = n
     ranges.append(f"L{start}-L{prev}" if start != prev else f"L{start}")
     return ", ".join(ranges)
+
+
+def scan_invariants_ledger(files: list[Path]) -> None:
+    ledger_path = Path(".dotc/system-invariants.md")
+    if not ledger_path.is_file():
+        return
+
+    print("[INVARIANTS LEDGER] Found .dotc/system-invariants.md — load AGHANIM'S SHARD in Stage 1.")
+    try:
+        content = ledger_path.read_text(encoding="utf-8", errors="ignore")
+    except Exception:
+        return
+
+    dominator_tokens: set[str] = set()
+    for line in content.splitlines():
+        if any(kw in line.lower() for kw in ("dominator", "gatekeeper")):
+            for token in re.findall(r"`([^`]+)`", line):
+                cleaned = token.strip().strip("/")
+                if cleaned and len(cleaned) >= 3:
+                    dominator_tokens.add(cleaned.lower())
+
+    if not dominator_tokens:
+        return
+
+    touched = [
+        str(p)
+        for p in files
+        if any(tok in str(p).lower() for tok in dominator_tokens)
+    ]
+    if touched:
+        sample = ", ".join(touched[:5])
+        print(
+            f"[DOMINATOR TOUCHED] {sample} matches Dominator/Gatekeeper in .dotc/system-invariants.md "
+            "— assemble EARTHSHAKER / BREWMASTER / VIPER."
+        )
 
 
 def scan_version_hazards(files: list[Path]) -> None:

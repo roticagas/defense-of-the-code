@@ -7,6 +7,7 @@ Before drafting documentation:
 1. If syncing docs after code changes or summarizing a PR/branch, run:
    - `python3 <skill_dir>/scripts/preflight_scan.py [--base <branch>]` to inspect changed files and lines.
    - `python3 <skill_dir>/scripts/doc_candidate_finder.py` to locate existing documentation, spec, and config files in the repository.
+   - If `.dotc/system-invariants.md` exists in the repo, buy **`AGHANIM'S SHARD`** ([aghanims-shard.md](../items/aghanims-shard.md)) and load it as a grounding source for architecture/invariants docs.
 2. Read the actual source files, routes, schemas, or existing markdown docs—**NEVER** invent endpoints, config keys, or parameters that do not exist in the code.
 3. Record every file you read for the document in the manifest's **Sources** line. Heroes write from those files; a hero that needs another file reads it and adds it to **Sources**, so the line always lists everything the document draws on.
 4. When participating in an All-Lane Whole-Repo Audit (Phase 3 of [audit-all-lanes.md](./audit-all-lanes.md)): Ground the drift radar in both the Phase 1 Invariants Baseline and Phase 2 Audit Findings, locating stale docs, undocumented invariants, and missing operational specs.

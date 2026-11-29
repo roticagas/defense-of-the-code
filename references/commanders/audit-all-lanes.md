@@ -47,7 +47,7 @@ Instead of planning a forward feature, ELDER TITAN performs **Reverse Architectu
 3. **State & Boundary Contracts (Law 4 & Law 7):**
    - Identify where state transitions occur, whether state is immutable, and where transactional boundaries are drawn.
    - Trace authentication/authorization Dominator Gatekeepers and tenant isolation layers.
-4. **Phase 1 Synthesis Deliverable:** Output the **System Invariants Baseline** — a concise, numbered summary of architectural invariants that this codebase is supposed to uphold. This baseline serves as the explicit requirements ("โจทย์") for Phase 2 and Phase 3.
+4. **Phase 1 Synthesis Deliverable:** Output the **System Invariants Baseline** — a concise, numbered summary of architectural invariants that this codebase is supposed to uphold. This baseline serves as the explicit requirements ("โจทย์") for Phase 2 and Phase 3 (and can be persisted to `.dotc/system-invariants.md` via **`AGHANIM'S SHARD`** ([aghanims-shard.md](../items/aghanims-shard.md)) at the end of the audit if the user confirms).
 
 ---
 
@@ -124,3 +124,5 @@ Present the complete Whole-Repo Audit report in the user's conversation language
 ## 📘 TOME OF KNOWLEDGE · Strategic Talkback
 *(Run **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) once here instead of per phase: 1–2 strategic discussion prompts on fix priority vs. intentional debt; omit if nothing remains)*
 ```
+
+> **Persist Invariants Ledger (`AGHANIM'S SHARD`):** After presenting the audit, ask in 1 line if the user wants to save **Part 1 (4-Axis Topology, Dominator Gatekeepers & Core Invariants)** to `.dotc/system-invariants.md` so future Top/Mid/Bot runs load it automatically.

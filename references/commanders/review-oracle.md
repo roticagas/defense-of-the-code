@@ -8,7 +8,7 @@ Run the scan from the target repository root. It falls back to `HEAD~1..HEAD` wh
 - If the scan cannot run, state the reason in `Preflight Signals: unavailable — <reason>` and gather the diff manually (`git diff HEAD` → `git diff --cached` → `git show HEAD` or target files).
 
 ## 1. Mandatory Baseline Squads
-Before selecting squads, buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../items/gem-of-true-sight.md)) and state what the change is meant to do.
+Before selecting squads, buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../items/gem-of-true-sight.md)) and state what the change is meant to do. If `.dotc/system-invariants.md` exists (or `[INVARIANTS LEDGER]` appears in preflight), also buy **`AGHANIM'S SHARD`** ([aghanims-shard.md](../items/aghanims-shard.md)) and load the relevant topology/invariants before assembling squads.
 - **Standard Code Changes:** Always assemble **Squad 1: Topology & Style** (led by **`EARTHSHAKER`**) and **Squad 2: State & Contract** (led by **`ARC WARDEN`**).
 - **Specification / Schema-Only Changes (`.md`, `.yaml`, `.proto`, `.sql` with no procedural code):** Assemble **Squad 2: State & Contract** (`ARC WARDEN`, `BREWMASTER`) and **Squad 6: Spec & Drift Radar** (`RUBICK`, `GRIMSTROKE`) as the baseline, plus **Squad 3** or **Squad 4** if the spec defines async/retry workflows or security protocols.
 - **Whole-Repo / Subsystem Audit (All-Lane Pipeline via [audit-all-lanes.md](./audit-all-lanes.md)):** Assemble **Squad 1** (`EARTHSHAKER`), **Squad 2** (`ARC WARDEN`, `FACELESS VOID`), **Squad 3** (`WRAITH KING`, `WEAVER`), and **Squad 4** (`TEMPLAR ASSASSIN`, `SHADOW FIEND`), evaluated against the Phase 1 Invariants Baseline.

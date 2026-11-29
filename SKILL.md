@@ -68,6 +68,7 @@ An **item** is a procedure a Lane Commander buys and either uses itself or hands
 | 🗡️ **`DIFFUSAL BLADE`** ([diffusal-blade.md](./references/items/diffusal-blade.md)) | `ELDER TITAN`, `DOOM`, `INVOKER` → `CRYSTAL MAIDEN`, `SILENCER` | Every blueprint, review findings, and prose document |
 | 🪞 **`MANTA STYLE`** ([manta-style.md](./references/items/manta-style.md)) | `ELDER TITAN` → `KUNKKA`/`TINY`, `ORACLE` → `EARTHSHAKER`/`MAGNUS` | Multi-flow classes (`UseCase`/`Service`) or pipeline refactors |
 | 📘 **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](./references/items/tome-of-knowledge.md)) | `ANCIENT APPARITION`, `DOOM`, `SILENCER` | Non-trivial Stage 3 outputs with real stress points, intent checks, systemic takeaways, or knowledge gaps |
+| 🔹 **`AGHANIM'S SHARD`** ([aghanims-shard.md](./references/items/aghanims-shard.md)) | `ELDER TITAN`, `ORACLE`, `INVOKER` | When `.dotc/system-invariants.md` exists in the repo, or during All-Lane Audit |
 
 #### Hero Kit (Pilot: `CRYSTAL MAIDEN`, `ENCHANTRESS`, `SHADOW FIEND`)
 A converted hero's rules are grouped by **when they run**: the 🟢 **Passive** applies every time the hero is assembled; each 🔵 **Active** and the 🟣 **Ultimate** run only when the trigger they name is present in the input. In the manifest, list each hero with the abilities it triggered, e.g. `SHADOW FIEND (Passive + Active 2)`. Heroes not yet converted keep their numbered rule list, and every rule in it applies whenever the hero is assembled.
