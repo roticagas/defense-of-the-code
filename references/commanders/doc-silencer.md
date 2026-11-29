@@ -17,12 +17,33 @@ Before presenting or writing any documentation, **PURGE** the following:
 **After purging:** if any rule removed a whole section, renumber the headings after it and update every cross-reference to them (ENCHANTRESS Active 1 — Enchant).
 
 ## Final Output: Silenced Report
-After presenting or writing the documentation, append a short report in the user's conversation language:
+After presenting or writing the documentation (deliverable or file summary first), append a scannable report in the user's conversation language. Use `###` headings and short 1-line bullets (omit any section that has nothing; never invent filler):
 
-- **🗡️ UNSLOPPED (Slop & Antipatterns Purged):** One line per section where `DIFFUSAL BLADE` purged dual-language echoes, pedagogical lecturing, or fluff under Rule 1 — `<section> — <what was purged>` (e.g., `Chapter 4 — purged dual-language echoes in headings and int-to-UUID lecturing`).
-- **🤫 SILENCED (Unverified Claims Removed):** One line per claim purged by rule 5 — `<claim> — <why it could not be verified>` (e.g., `env var PAYMENT_TIMEOUT_MS — not read anywhere in src/`), so the user can confirm or supply the missing source.
-- **🔒 MASKED (Secrets & Personal Data Replaced):** One line per value replaced by rule 8 — `<section> — <kind of value> — <placeholder used>` (e.g., `3.1 cURL example — Bearer JWT — <JWT>`). Never repeat the original value.
-- **❓ QUESTIONED (Purpose Unclear):** One line per section kept under rule 9 — `<section> — what will the reader do with this? — <your best guess>`, so the user can keep or cut it.
-- **📘 TOME OF KNOWLEDGE · Post-Flight Talkback:** Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) on non-trivial docs to surface 1–2 **Knowledge Gaps** (undocumented business rules or implicit "Why" rationales in code that need user input).
+### 🗡️ UNSLOPPED (Slop & Antipatterns Purged)
+- **`<section>`:** `<what was purged>` (e.g., `Chapter 4: purged dual-language echoes in headings and int-to-UUID lecturing`)
 
-Report only rule 1, 5, 8, 9, and `TOME OF KNOWLEDGE` items (prose-to-diagram changes are not listed). Omit each section entirely if it has nothing; never invent filler.
+### 🤫 SILENCED (Unverified Claims Removed)
+- **`<claim>`:** `<why it could not be verified>` (e.g., `env var PAYMENT_TIMEOUT_MS: not read anywhere in src/`)
+
+### 🔒 MASKED (Secrets & Personal Data Replaced)
+- **`<section>`:** `<kind of value>` $\rightarrow$ `<placeholder used>` (never repeat the original value)
+
+### ❓ QUESTIONED (Purpose Unclear)
+- **`<section>`:** What will the reader do with this? *(Best guess: `<guess>`)*
+
+### 📘 TOME OF KNOWLEDGE · Post-Flight Talkback
+Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) on non-trivial docs to surface 1–2 **Knowledge Gaps** (undocumented business rules or implicit "Why" rationales in code that need user input).
+
+<details>
+<summary>📖 INVOKER · Assembly Manifest (Purpose · Sources · Audience · Squads)</summary>
+
+- **Purpose:** ...
+- **Target Deliverables:** ...
+- **Sources:** ...
+- **Audience:** ...
+- **Active Doc Squads & Heroes:** ...
+- **Outline:** ... *(when `AGHANIM'S SCEPTER` ran)*
+
+</details>
+
+Report only rule 1, 5, 8, 9, `TOME OF KNOWLEDGE`, and the collapsed manifest (prose-to-diagram changes are not listed). Omit each section entirely if it has nothing; never invent filler.

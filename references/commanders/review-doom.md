@@ -28,19 +28,51 @@ Stage 2 heroes judge the diff against a checklist; DOOM checks that each survivi
 
 ## Final Verdict Output Format
 Present the surviving findings in the **user's conversation language** (keeping technical terms and code identifiers in English), concise and direct. Buy **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)): keep explanations crisp and free of pedagogical lecturing, filler, or dual-language echoes.
-**Important:** Omit any section (`🔴`, `🟡`, or `🗺️`) that has zero surviving items—never invent filler points to populate a header. If no `🔴 BLOCKER` or `🟡 SHOULD FIX` items survive, output:
-> **🟢 APPROVED · THE ANCIENT STANDS** — All architectural invariants and domain contracts are satisfied. No actionable defects found.
 
-Otherwise, include only the non-empty sections below:
+Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/execution flow or file** (Ingress $\rightarrow$ UseCase/Domain $\rightarrow$ Egress $\rightarrow$ Tests) rather than by hero category so the user can read top-to-bottom without jumping.
 
-### 🔴 BLOCKER · TOWER DOWN (Critical Defects / Security Vulnerabilities / Severe Architectural Violations)
-- `[HERO_NAME]` **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` — Concise explanation of the failure scenario, its evidence (the repro command and observed output, or the traced path; for `PLAUSIBLE`, the unchecked assumption), and concrete replacement code snippet.
+**When no `🔴 BLOCKER` or `🟡 SHOULD FIX` items survive:**
+> **🟢 APPROVED · THE ANCIENT STANDS** — [1-line summary of what was verified and test status, if known]
 
-### 🟡 SHOULD FIX · TOWER UNDER ATTACK (Module Partitioning / Subgraph Isolation / Lexical Conciseness / Stepdown Ordering / Stylistic Homogeneity)
-- `[HERO_NAME]` **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` — Specific structural or readability violation and its evidence, accompanied by a ready-to-paste refactored code block.
+Optionally include a short numbered **Flow Check** (1 line per layer/file, hero tag at the end — omit on trivial 1-file diffs):
+1. **Layer/File (`file_path`):** What was verified in 1 concise line *(HERO_NAME)*
 
-### 🗺️ MAP SYNC · WARDS NEEDED (Specifications / Configs / Documentation to Synchronize)
+**When findings survive** (omit any section `🔴`, `🟡`, or `🗺️` with zero items — never invent filler):
+- When **3 or more** findings survive across `🔴`/`🟡`, start with a compact **Summary Table** (`Severity | File:Line | Issue | Status`) so the user can scan the whole review in seconds.
+- Format each finding with **scannable sub-lines** instead of one dense run-on paragraph:
+
+### 🔴 BLOCKER · Critical Defects & Security
+- **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` · `[HERO_NAME]`
+  - **Issue:** Concise failure scenario (1 line).
+  - **Evidence:** Repro command + observed output, or traced path (for `PLAUSIBLE`, state the unchecked assumption).
+  - **Fix:** Concrete replacement code snippet.
+
+### 🟡 SHOULD FIX · Structure & Contracts
+- **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` · `[HERO_NAME]`
+  - **Issue:** Specific structural or readability violation (1 line).
+  - **Evidence:** Traced caller/test/law impact.
+  - **Fix:** Ready-to-paste refactored code block.
+
+### 🗺️ MAP SYNC · Docs & Configs to Update
 - Exact project files that require updating to match the code changes (omit this section if none).
 
 ### 📘 TOME OF KNOWLEDGE · Post-Flight Talkback
 Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) on non-trivial reviews (skipped in intermediate Whole-Repo Audit phases, which run it once at the end) to surface at most 1–3 **Intent Checks** or **Systemic Takeaways**—omit this section entirely when nothing meaningful remains to discuss.
+
+### 🔁 Next Step (Post-Verdict Guard)
+- **Initial Review (when `🔴 BLOCKER` or `🟡 SHOULD FIX` survive):** Ask the user in 1 concise line which findings to apply, or whether to run the **Bounded Fix-Verify Loop** on `🔴 BLOCKER`s (max 2 rounds). Never edit target files before the user replies.
+- **Re-Verify Mode (`Round <k>/2`):**
+  - If `🔴 BLOCKER == 0`: output `> **🟢 APPROVED · THE ANCIENT STANDS** (Re-Verify Round <k>/2)` and stop the loop.
+  - If `🔴 BLOCKER > 0` and `<k> < 2`: apply the next approved fix and run Round `2/2` via `ORACLE` §6.
+  - If `🔴 BLOCKER > 0` at `Round 2/2`: **stop the loop** and hand the remaining items back to the user for manual decision.
+
+<details>
+<summary>🔮 ORACLE · Routing Manifest (Files · Squads & Heroes)</summary>
+
+- **Purpose:** ...
+- **Re-Verify Round:** ... *(include only in Re-Verify Mode)*
+- **Affected Zones:** ...
+- **Preflight Signals:** ...
+- **Assembled Squads & Heroes:** ...
+
+</details>

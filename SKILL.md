@@ -88,4 +88,6 @@ Once the lane is fixed, read its Stage 1 commander file first. It holds the lane
 
 > **Strict Read-Only Guard (Mid Lane):** During code review, NEVER modify or overwrite any target project files automatically. Present `DOOM`'s verdict and wait for the user to explicitly specify which findings to apply.
 >
+> **Bounded Fix-Verify Loop (Mid Lane):** Once the user explicitly approves applying findings from `DOOM`'s verdict (e.g., *"แก้ตามนี้แล้วเช็กซ้ำ"* / *"fix blockers and re-verify"*), apply the approved fixes and re-enter `ORACLE` → `DOOM` in **Re-Verify Mode** (`review-oracle.md` §6). Cap at **2 re-verify rounds** (`Round 1/2`, `Round 2/2`), scope each re-verify strictly to the newly modified lines and prior findings, and stop immediately when `🔴 BLOCKER == 0` (or at Round `2/2` if blockers remain).
+>
 > **Confirmation Guard (Top Lane):** Present the validated blueprint and wait for user confirmation before writing full implementation code.

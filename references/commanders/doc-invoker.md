@@ -44,7 +44,7 @@ Before any hero writes, name who reads the document and what they can open besid
 - **Anti-Slop Catalog:** For every prose document (specs, handbooks, deliverable docs, PR summaries), buy **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)) before authoring begins. Heroes write without dual-language echoes, lecturing, or fluff from the first draft.
 
 ## 5. Execution Flow
-1. Output the **INVOKER Assembly Manifest** (5 lines, plus a 6th when §4 applies):
+1. **Prepare the INVOKER Assembly Manifest** (5 lines, plus a 6th when §4 applies; passed to `SILENCER` so it appears at the bottom of the final chat reply rather than before the deliverable):
    - **Purpose:** [What the audience will do with the document (integrate, decide, operate, approve)]
    - **Target Deliverables:** [Files or sections to generate/update, or chat output if requested inline]
    - **Sources:** [Every file read for this document, repository-relative (e.g., `conf/routes`, `app/controllers/DocumentController.scala`); heroes append any file they read later]
@@ -52,4 +52,4 @@ Before any hero writes, name who reads the document and what they can open besid
    - **Active Doc Squads & Heroes:** [List each active Doc Squad and the specific Heroes assembled within it; for a Hero Kit hero, add the abilities its triggers fire, e.g. `ENCHANTRESS (Passive + Active 2 + Ultimate)`]
    - **Outline:** [New document: the chapter and appendix skeleton each hero writes into. Existing document: the deviations from Aghanim's Scepter rules, or `no deviations`]
 2. **Stage 2 · Teamfight:** read only the assembled heroes' files, in parallel, and compose or surgically update the documentation within the outline; when Squad 4 is assembled, `CRYSTAL MAIDEN` polishes the wording using **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)) and then `ENCHANTRESS` formats the full draft last.
-3. **Stage 3 · Deny:** pass the draft through **`SILENCER`** (`./doc-silencer.md`) before presenting or writing the final output.
+3. **Stage 3 · Deny:** pass the draft and manifest through **`SILENCER`** (`./doc-silencer.md`) before presenting or writing the final output.

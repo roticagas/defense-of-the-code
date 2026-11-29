@@ -35,10 +35,10 @@ Select **only** the Squads and Heroes needed for this task:
 
 ## 3. Execution Flow
 1. **Pre-Flight Gate (when `OBSERVER WARD` applies):** If an architectural fork, unverified high-impact constraint, or explicit discussion trigger requires alignment, present the `👁️ OBSERVER WARD · Pre-Flight Alignment` Decision Card and **wait for the user's reply** before proceeding to step 2.
-2. Output the **ELDER TITAN Assembly Manifest**:
+2. **Prepare the ELDER TITAN Assembly Manifest** (passed into Stage 2/3 and rendered at the bottom of the final output so the blueprint leads with the answer):
    - **Purpose:** [Problem solved, for whom, and the outcome that shows it is solved]
    - **Blueprint Scope:** [Surgical Edit | Standard Feature | Multi-Axis Architecture]
    - **Alignment:** *(Include when `OBSERVER WARD` was bought)* [Settled choices/assumptions, or `no forks — codebase convention applied`]
    - **Active Plan Squads & Heroes:** [List each active Plan Squad and the specific Heroes assembled within it]
 3. **Stage 2 · Teamfight:** read the assembled heroes' files in parallel and synthesize the blueprint using their rules and the settled alignment.
-4. **Stage 3 · Deny:** pass the draft through **`ANCIENT APPARITION`** (`./plan-ancient-apparition.md`) before presenting it to the user.
+4. **Stage 3 · Deny:** pass the draft and manifest through **`ANCIENT APPARITION`** (`./plan-ancient-apparition.md`) before presenting it to the user.

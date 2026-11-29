@@ -51,8 +51,8 @@ Select additional Squads (and pick only the relevant Heroes within each Squad) *
   - Captain **`RUBICK`** (`rubick.md`): Cross-check diff against `scripts/doc_candidate_finder.py` to pinpoint out-of-sync specs/configs/docs.
   - **`GRIMSTROKE`** (`grimstroke.md`): Flag redundant/stale inline comments and enforce High-Signal "Why" comments only.
 
-## 3. Output Format for Stage 1
-Output a concise **ORACLE Routing Manifest** before executing Stage 2:
+## 3. Stage 1 Manifest (Passed to Stage 3 Footer)
+Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass it to `DOOM` so it appears at the bottom of the final verdict (collapsed) rather than before the answer:
 - **Purpose:** [What the change is meant to do, from the conversation, PR description or commit messages]
 - **Affected Zones:** [e.g., Flow Orchestrator, Egress Gateway, Leaf Utility]
 - **Preflight Signals:** [Summary from `preflight_scan.py`]
@@ -76,3 +76,9 @@ Load **ONLY** the hero files assembled in §1–§2. When `RUBICK` is assembled,
 
 ## 5. Stage 3 · Deny — Hand Off to `DOOM`
 Read [review-doom.md](./review-doom.md) and pass it every raw finding from §4. DOOM runs its Silence Filter and Verification Gate and presents the verdict.
+
+## 6. Re-Verify Mode (Bounded Fix-Verify Loop)
+Run this mode **only** after `DOOM` has issued a verdict and the user explicitly approves applying fixes and re-verifying (never on initial review; max **2 rounds**: `Round 1/2`, `Round 2/2`):
+1. **Scoped Diff Only:** Inspect only the lines modified by the current fix round (`git diff` of the fix) and verify whether the targeted `🔴 BLOCKER` / `🟡 SHOULD FIX` findings are resolved without introducing regressions. Do not re-review untouched PR hunks.
+2. **Targeted Squads:** Assemble only the Squads/Heroes that raised the addressed findings (plus `EARTHSHAKER` or `ARC WARDEN` only if the fix alters module boundaries or state contracts). In Deep Mode, spawn subagents only for those targeted Squads.
+3. **Manifest Tag:** Include `Re-Verify Round: <k>/2` in the Stage 1 Routing Manifest handed to `DOOM`.

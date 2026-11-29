@@ -22,14 +22,35 @@ You are **ANCIENT APPARITION**, the final validator for **Top Lane (Architectura
 ## Final Blueprint Output Template
 Present the validated blueprint in the user's conversation language (keeping code identifiers and technical terms in English). Buy **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)): keep architecture rationales, trade-offs, and rollout steps stripped of corporate buzzwords, pedagogical tutorials, or preamble fluff.
 
-- **🔨 ELDER TITAN'S ASSEMBLY MANIFEST:** `Purpose`, `Blueprint Scope`, `Alignment` *(when `OBSERVER WARD` ran)* & `Active Plan Squads & Heroes`
-- **🧭 1. Orthogonal Module Partitioning & Placement (`DARK SEER` / `TREANT PROTECTOR`):**
-  A `Axis | Responsibility | File/Module` table plus a short Mermaid flowchart of call direction (Standard Feature scope and above; a one-line placement statement suffices for a Surgical Edit), and any stateless Leaf Utilities (`Fan-Out = 0`).
-- **📝 2. Linear Stepdown Skeleton, Schemas & Wire Contracts (`KUNKKA` / `TINY` / `LONE DRUID`):**
-  File/class/schema skeleton with the `public` orchestrator at the top and `private` helpers ordered in `1 -> 2 -> 3` execution sequence using concise `~2–3` lexeme identifiers. Method bodies are stubs, not full implementation — only data-class/schema field lists and wire response envelopes show real content.
-- **🧪 3. State Isolation, Resilience & Rollout Contract (`ENIGMA` / `DISRUPTOR` / `CHAOS KNIGHT` / `VIPER` / `UNDERLORD`):**
-  Explicit state context and mockable boundaries to test Node $N$ in isolation, plus any applicable failure/timeout policies, concurrency/idempotency guards, auth scopes, and rollout steps (omit sub-bullets that were not assembled).
-- **❄️ SHATTERED (Purged Over-Engineering):** One line per element removed by checklist item 1 or 6, or refactored by item 2 — `<element> — <reason>` (e.g., `PaymentStrategy interface — single implementation, no second provider planned`). Omit this section entirely if nothing was purged; never invent filler.
-- **📘 TOME OF KNOWLEDGE · Post-Flight Talkback:** Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) on non-trivial blueprints to note the blueprint's primary **Stress Point** and **1 Open Question** before implementation starts (omit entirely on Surgical Edits or when nothing meaningful remains).
+Follow **Inverted Pyramid + Flow Order** so the user can scan the answer first and read top-to-bottom without jumping:
+
+> **TL;DR:** [1–2 sentences: overall architectural verdict + key decision or confirmation needed, if any]
+
+### 🧭 1. Orthogonal Module Partitioning & Placement (`DARK SEER` / `TREANT PROTECTOR`)
+A `Axis | Responsibility | File/Module` table ordered **top-down by request/data flow** (Ingress $\rightarrow$ UseCase/Core $\rightarrow$ Egress $\rightarrow$ Tests), plus a short Mermaid flowchart for Standard Feature scope and above (a 1-line placement statement suffices for a Surgical Edit), and any stateless Leaf Utilities (`Fan-Out = 0`).
+
+### 📝 2. Linear Stepdown Skeleton, Schemas & Wire Contracts (`KUNKKA` / `TINY` / `LONE DRUID`)
+File/class/schema skeleton ordered in the **same flow sequence as Part 1**, with the `public` orchestrator at the top and `private` helpers ordered in `1 -> 2 -> 3` execution sequence using concise `~2–3` lexeme identifiers. Method bodies are stubs, not full implementation — only data-class/schema field lists and wire response envelopes show real content.
+
+### 🧪 3. State Isolation, Resilience & Rollout Contract (`ENIGMA` / `DISRUPTOR` / `CHAOS KNIGHT` / `VIPER` / `UNDERLORD`)
+Short sub-bullets (1 line per concern, omitting sub-bullets that were not assembled):
+- **Isolation & Tests:** Explicit state context and mockable boundaries to test Node $N$ in isolation.
+- **Resilience / Concurrency / Auth / Rollout:** Only the applicable policies.
+
+### ❄️ SHATTERED (Purged Over-Engineering)
+One short line per element removed by checklist item 1 or 6, or refactored by item 2 — `<element> — <reason>` (e.g., `PaymentStrategy interface — single implementation, no second provider planned`). Omit this section entirely if nothing was purged; never invent filler.
+
+### 📘 TOME OF KNOWLEDGE · Post-Flight Talkback
+Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) on non-trivial blueprints to note the blueprint's primary **Stress Point** and **1 Open Question** before implementation starts (omit entirely on Surgical Edits or when nothing meaningful remains).
+
+<details>
+<summary>🔨 ELDER TITAN · Assembly Manifest (Scope · Purpose · Squads)</summary>
+
+- **Purpose:** ...
+- **Blueprint Scope:** ...
+- **Alignment:** *(when `OBSERVER WARD` ran)* ...
+- **Active Plan Squads & Heroes:** ...
+
+</details>
 
 Wait for user confirmation before writing full implementation code.

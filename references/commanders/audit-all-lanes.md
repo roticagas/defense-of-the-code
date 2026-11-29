@@ -87,6 +87,8 @@ Present the complete Whole-Repo Audit report in the user's conversation language
 ```markdown
 # 🏰 WHOLE-REPO ARCHITECTURE & HEALTH AUDIT
 
+> **TL;DR:** [1–2 sentences summarizing overall repo health, BLOCKER count, and top priority action]
+
 ## 🗺️ Part 1 · As-Is Architecture & Invariants Baseline (Top Lane)
 - **System Purpose & Execution Model:** [1–2 sentences]
 - **4-Axis Topology Map:**
@@ -101,11 +103,17 @@ Present the complete Whole-Repo Audit report in the user's conversation language
   3. [Invariant 3 — e.g. Stateless leaf utility rule]
 
 ## ⚔️ Part 2 · Architectural & Code Health Audit (Mid Lane — DOOM Verdict)
-### 🔴 BLOCKER (Critical Violations / Security Risks / Severe Architectural Faults)
-- `[HERO]` `file_path:line` · `CONFIRMED`|`PLAUSIBLE` — Root cause scenario, violated invariant, and concrete fix.
+*(Order findings by layer/file flow; when 3+ findings exist, add a `Severity | File:Line | Issue | Status` table first.)*
 
-### 🟡 SHOULD FIX (Topology Leaks / State Hazards / Fault Gaps)
-- `[HERO]` `file_path:line` · `CONFIRMED`|`PLAUSIBLE` — Architectural smell, boundary risk, and suggested refactoring.
+### 🔴 BLOCKER (Critical Violations & Security Risks)
+- **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` · `[HERO]`
+  - **Issue:** Root cause scenario and violated invariant (1 line).
+  - **Fix:** Concrete fix.
+
+### 🟡 SHOULD FIX (Topology Leaks & Fault Gaps)
+- **`file_path:line`** · `CONFIRMED`|`PLAUSIBLE` · `[HERO]`
+  - **Issue:** Architectural smell or boundary risk (1 line).
+  - **Fix:** Suggested refactoring.
 *(Omit any section that has zero surviving items. If none, output: 🟢 ALL ANCIENT LAWS SATISFIED)*
 
 ## 📖 Part 3 · Documentation & Knowledge Sync Radar (Bot Lane — SILENCER)
