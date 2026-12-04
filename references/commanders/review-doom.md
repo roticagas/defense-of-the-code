@@ -31,6 +31,10 @@ Present the surviving findings in the **user's conversation language** (keeping 
 
 Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/execution flow or file** (Ingress $\rightarrow$ UseCase/Domain $\rightarrow$ Egress $\rightarrow$ Tests) rather than by hero category so the user can read top-to-bottom without jumping.
 
+**Spot-Check / Design Query Mode (no PR/diff):**
+- Do **NOT** emit `🟢 APPROVED · THE ANCIENT STANDS` or a PR Summary Table.
+- Lead with a direct 1-line answer/verdict grounded in `00-ancient-laws.md`, followed by concise numbered evidence (file/line/`grep` callers) and concrete options only if a change is warranted. Keep the collapsed `<details>🔮 ORACLE · Routing Manifest</details>` footer compact.
+
 **When no `🔴 BLOCKER` or `🟡 SHOULD FIX` items survive:**
 > **🟢 APPROVED · THE ANCIENT STANDS** — [1-line summary of what was verified and test status, if known]
 

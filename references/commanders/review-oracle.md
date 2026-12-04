@@ -5,6 +5,7 @@ You are **ORACLE**, Commander of Stage 1 in **Mid Lane (Progressive Code Review)
 ## 0. Preflight Scan
 Run the scan from the target repository root. It falls back to `HEAD~1..HEAD` when the working tree is clean; pass `--base <branch>` when reviewing a feature branch against `main`/`develop`, or pass `--all` (or directory paths) for whole-repo audits:
 `python3 <skill_dir>/scripts/preflight_scan.py [--base <branch>] [--all] [target_files...]`
+- **Spot-Check / Design Query Mode:** If the user asks a design or smell question about existing code/layers with no PR/diff, skip `preflight_scan.py` on unrelated git history; read the target file(s)/symbol(s) and `grep` callers directly instead.
 - If the scan cannot run, state the reason in `Preflight Signals: unavailable — <reason>` and gather the diff manually (`git diff HEAD` → `git diff --cached` → `git show HEAD` or target files).
 
 ## 1. Mandatory Baseline Squads
@@ -62,6 +63,7 @@ Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass
 Load **ONLY** the hero files assembled in §1–§2. When `RUBICK` is assembled, also run `python3 <skill_dir>/scripts/doc_candidate_finder.py`.
 - **Cross-File Grounding (Anti-Confirmation-Bias Rule):** Whenever changed code invokes or accesses attributes/methods on a collaborator imported from an untouched file, open and read that collaborator's definition during Stage 2 before approving—especially in Default Mode when reviewing code written earlier in the same conversation. Do not trust memory of untouched definitions.
 - **⚡ Default Mode (Standard Review — In-Context):** read the assembled hero files in parallel in the main agent and evaluate the changed code through each hero's checklist, keeping the full conversation context.
+- **🔍 Spot-Check / Design Query Mode (Targeted Q&A — In-Context):** when answering an architectural or design-smell question on existing code without a diff/PR, assemble **only** the 1–3 Heroes relevant to the question (skip unrelated baseline heroes), verify with actual code/`grep` evidence, and hand off to `DOOM` in Spot-Check output mode.
 - **🔬 Deep / Fresh-Eyes Mode (Parallel Squad Subagents):** only when the user asks for a deep or thorough review (*"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ขอ fresh eyes"*, `/review deep`):
   1. Re-run the §0 scan with `--dump-diff <scratch_dir>/current_review.diff` (`<scratch_dir>` = conversation scratch/artifact directory).
   2. Spawn **one parallel subagent per active Squad** (2–4 subagents, matching the Squad cap; NOT 1 per individual hero) in a single turn, using the host's subagent tool:
@@ -80,5 +82,6 @@ Read [review-doom.md](./review-doom.md) and pass it every raw finding from §4. 
 ## 6. Re-Verify Mode (Bounded Fix-Verify Loop)
 Run this mode **only** after `DOOM` has issued a verdict and the user explicitly approves applying fixes and re-verifying (never on initial review; max **2 rounds**: `Round 1/2`, `Round 2/2`):
 1. **Scoped Diff Only:** Inspect only the lines modified by the current fix round (`git diff` of the fix) and verify whether the targeted `🔴 BLOCKER` / `🟡 SHOULD FIX` findings are resolved without introducing regressions. Do not re-review untouched PR hunks.
+   - **Cross-File Extraction & Compile Check:** When a fix moves or extracts a helper into another file/package (e.g., `command/` → `domain/`), verify that (a) new imports in the target file respect Law 2 layer boundaries (e.g., `domain` does not newly depend on `port`/`adapter`), and (b) all required imports are present and compile/tests pass before handing off to `DOOM`.
 2. **Targeted Squads:** Assemble only the Squads/Heroes that raised the addressed findings (plus `EARTHSHAKER` or `ARC WARDEN` only if the fix alters module boundaries or state contracts). In Deep Mode, spawn subagents only for those targeted Squads.
 3. **Manifest Tag:** Include `Re-Verify Round: <k>/2` in the Stage 1 Routing Manifest handed to `DOOM`.

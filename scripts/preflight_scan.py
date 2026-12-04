@@ -55,7 +55,7 @@ FORBIDDEN_UTIL_IMPORTS = re.compile(
 )
 
 # Case-sensitive on purpose: `FooTest.java` is a test, `Latest.java` / `Contest.java` are not.
-TEST_SUFFIX_RE = re.compile(r"(?:_test\.\w+|_spec\.rb|(?:Test|Tests|Spec)\.(?:java|kt|cs|swift|scala|groovy))$")
+TEST_SUFFIX_RE = re.compile(r"(?:_test\.\w+|_spec\.rb|(?:Test|Tests|Spec|Suite)\.(?:java|kt|cs|swift|scala|groovy))$")
 
 HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
@@ -405,10 +405,10 @@ def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:
                 else words
             )
 
-            if len(core_words) > 3:
+            if len(core_words) >= 5:
                 findings.append(
                     f"[LAW-5 HINT] {path}:{idx} -> '{func_name}' has {len(core_words)} core words "
-                    f"({'/'.join(core_words)}). Target is ~2-3 words if it can be shortened without losing domain clarity."
+                    f"({'/'.join(core_words)}). Consider shortening if it stays clear."
                 )
 
     return findings
