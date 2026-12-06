@@ -14,6 +14,7 @@ uncommitted edits to tracked files are not included in that mode.
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 import re
 import subprocess
 import sys
@@ -60,67 +61,104 @@ TEST_SUFFIX_RE = re.compile(r"(?:_test\.\w+|_spec\.rb|(?:Test|Tests|Spec|Suite)\
 HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
 
+@dataclass(frozen=True)
+class ScanContext:
+    targets: list[Path]
+    changed_lines: dict[Path, set[int] | None]
+    diff_ref: str
+    mode_label: str
+    is_whole_repo: bool
+
+
 def main() -> None:
+    args = parse_args()
+    ctx = resolve_scan_context(args)
+
+    if not ctx.targets:
+        print("No target files detected via working tree, latest commit (HEAD~1..HEAD), or CLI args.")
+        sys.exit(0)
+
+    if args.dump_diff:
+        dump_unified_diff(Path(args.dump_diff), ctx.targets, ctx.changed_lines, ctx.diff_ref)
+
+    signals = [
+        *scan_invariants_ledger(ctx.targets),
+        *scan_version_hazards(ctx.targets),
+    ]
+    findings_by_file = scan_targets(ctx)
+    render_report(ctx, signals, findings_by_file)
+
+
+def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Preflight scanner for Defense of the Code")
     parser.add_argument("files", nargs="*", help="Optional target files or directories to scan")
     parser.add_argument("--base", dest="base_ref", help="Compare against a base branch/ref (e.g., main, origin/develop)")
     parser.add_argument("--all", action="store_true", dest="scan_all", help="Scan entire repository/codebase (All-Lane Whole-Repo Audit mode)")
     parser.add_argument("--dump-diff", dest="dump_diff", help="Write unified diff snapshot to this file path")
-    args = parser.parse_args()
+    return parser.parse_args()
 
-    diff_ref = "HEAD"
+
+def resolve_scan_context(args: argparse.Namespace) -> ScanContext:
     if args.files:
-        raw_targets: list[Path] = []
-        for arg in args.files:
-            p = Path(arg)
-            if p.is_file():
-                raw_targets.append(p)
-            elif p.is_dir():
-                dir_tracked = run_git(["ls-files", "--", str(p)])
-                if dir_tracked.strip():
-                    for line in dir_tracked.splitlines():
-                        sub_p = Path(line.strip())
-                        if sub_p.is_file():
-                            raw_targets.append(sub_p)
-                else:
-                    for sub_p in p.rglob("*"):
-                        if sub_p.is_file() and not any(part.startswith(".") for part in sub_p.parts):
-                            raw_targets.append(sub_p)
-        seen: set[Path] = set()
-        targets: list[Path] = []
-        for p in raw_targets:
-            if p not in seen:
-                seen.add(p)
-                targets.append(p)
+        targets = resolve_cli_targets(args.files)
         changed_lines: dict[Path, set[int] | None] = {p: None for p in targets}
-        mode_label = "explicit CLI targets"
-    elif args.scan_all:
+        is_whole_repo = any(Path(arg).is_dir() for arg in args.files)
+        return ScanContext(targets, changed_lines, "HEAD", "explicit CLI targets", is_whole_repo)
+
+    if args.scan_all:
         targets, changed_lines, diff_ref, mode_label = collect_repo_targets()
-    else:
-        targets, changed_lines, diff_ref, mode_label = collect_changed_targets(args.base_ref)
+        return ScanContext(targets, changed_lines, diff_ref, mode_label, True)
 
-    if not targets:
-        print("No target files detected via working tree, latest commit (HEAD~1..HEAD), or CLI args.")
-        sys.exit(0)
+    targets, changed_lines, diff_ref, mode_label = collect_changed_targets(args.base_ref)
+    return ScanContext(targets, changed_lines, diff_ref, mode_label, False)
 
-    if args.dump_diff:
-        dump_unified_diff(Path(args.dump_diff), targets, changed_lines, diff_ref)
 
-    total_changed = count_changed_lines(targets, changed_lines)
-    is_whole_repo = mode_label.startswith("whole-repo") or (args.files and any(Path(arg).is_dir() for arg in args.files))
-    print(
-        f"=== Preflight Scan on {len(targets)} file(s) [{mode_label} | ~{total_changed} {'total' if is_whole_repo else 'changed'} line(s)] ==="
-    )
-    scan_invariants_ledger(targets)
-    scan_version_hazards(targets)
+def resolve_cli_targets(raw_args: list[str]) -> list[Path]:
+    raw_targets: list[Path] = []
+    for arg in raw_args:
+        p = Path(arg)
+        if p.is_file():
+            raw_targets.append(p)
+        elif p.is_dir():
+            dir_tracked = run_git(["ls-files", "--", str(p)])
+            if dir_tracked.strip():
+                for line in dir_tracked.splitlines():
+                    sub_p = Path(line.strip())
+                    if sub_p.is_file():
+                        raw_targets.append(sub_p)
+            else:
+                for sub_p in p.rglob("*"):
+                    if sub_p.is_file() and not any(part.startswith(".") for part in sub_p.parts):
+                        raw_targets.append(sub_p)
 
+    seen: set[Path] = set()
+    targets: list[Path] = []
+    for p in raw_targets:
+        if p not in seen:
+            seen.add(p)
+            targets.append(p)
+    return targets
+
+
+def scan_targets(ctx: ScanContext) -> dict[Path, list[str]]:
     findings_by_file: dict[Path, list[str]] = {}
-    for target in targets:
-        findings = scan_file(target, changed_lines.get(target))
+    for target in ctx.targets:
+        findings = scan_file(target, ctx.changed_lines.get(target))
         if findings:
             findings_by_file[target] = findings
+    return findings_by_file
 
-    if is_whole_repo:
+
+def render_report(ctx: ScanContext, signals: list[str], findings_by_file: dict[Path, list[str]]) -> None:
+    total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
+    unit = "total" if ctx.is_whole_repo else "changed"
+    print(
+        f"=== Preflight Scan on {len(ctx.targets)} file(s) [{ctx.mode_label} | ~{total_changed} {unit} line(s)] ==="
+    )
+    for sig in signals:
+        print(sig)
+
+    if ctx.is_whole_repo:
         if findings_by_file:
             print(f"\n[SIGNALS DETECTED in {len(findings_by_file)} file(s)]")
             for target, f_list in findings_by_file.items():
@@ -130,8 +168,8 @@ def main() -> None:
         else:
             print("No Law 3 utility boundary violations or Law 5 naming issues detected across scanned files.")
     else:
-        for target in targets:
-            print(f" * {target} [{format_line_ranges(changed_lines.get(target))}]")
+        for target in ctx.targets:
+            print(f" * {target} [{format_line_ranges(ctx.changed_lines.get(target))}]")
             for msg in findings_by_file.get(target, []):
                 print(f"   {msg}")
 
@@ -288,27 +326,40 @@ def format_line_ranges(line_nums: set[int] | None) -> str:
     return ", ".join(ranges)
 
 
-def scan_invariants_ledger(files: list[Path]) -> None:
-    ledger_path = Path(".dotc/system-invariants.md")
-    if not ledger_path.is_file():
-        return
-
-    print("[INVARIANTS LEDGER] Found .dotc/system-invariants.md — load AGHANIM'S SHARD in Stage 1.")
-    try:
-        content = ledger_path.read_text(encoding="utf-8", errors="ignore")
-    except Exception:
-        return
-
-    dominator_tokens: set[str] = set()
-    for line in content.splitlines():
+def extract_dominator_tokens(ledger_text: str) -> set[str]:
+    tokens: set[str] = set()
+    for line in ledger_text.splitlines():
         if any(kw in line.lower() for kw in ("dominator", "gatekeeper")):
             for token in re.findall(r"`([^`]+)`", line):
                 cleaned = token.strip().strip("/")
-                if cleaned and len(cleaned) >= 3:
-                    dominator_tokens.add(cleaned.lower())
+                if not cleaned:
+                    continue
+                is_path_or_symbol = (
+                    "/" in cleaned
+                    or "." in cleaned
+                    or ("_" in cleaned and len(cleaned) >= 5)
+                    or (len(cleaned) >= 5 and any(c.isupper() for c in cleaned) and any(c.islower() for c in cleaned))
+                )
+                if is_path_or_symbol:
+                    tokens.add(cleaned.lower())
+    return tokens
 
+
+def scan_invariants_ledger(
+    files: list[Path], ledger_path: Path = Path(".dotc/system-invariants.md")
+) -> list[str]:
+    if not ledger_path.is_file():
+        return []
+
+    signals = ["[INVARIANTS LEDGER] Found .dotc/system-invariants.md — load AGHANIM'S SHARD in Stage 1."]
+    try:
+        content = ledger_path.read_text(encoding="utf-8", errors="ignore")
+    except Exception:
+        return signals
+
+    dominator_tokens = extract_dominator_tokens(content)
     if not dominator_tokens:
-        return
+        return signals
 
     touched = [
         str(p)
@@ -317,13 +368,14 @@ def scan_invariants_ledger(files: list[Path]) -> None:
     ]
     if touched:
         sample = ", ".join(touched[:5])
-        print(
+        signals.append(
             f"[DOMINATOR TOUCHED] {sample} matches Dominator/Gatekeeper in .dotc/system-invariants.md "
-            "— assemble EARTHSHAKER / BREWMASTER / VIPER."
+            "— assemble EARTHSHAKER / BREWMASTER / TEMPLAR ASSASSIN / BOUNTY HUNTER."
         )
+    return signals
 
 
-def scan_version_hazards(files: list[Path]) -> None:
+def scan_version_hazards(files: list[Path]) -> list[str]:
     legacy_files: list[str] = []
     gate_files: list[str] = []
 
@@ -353,14 +405,15 @@ def scan_version_hazards(files: list[Path]) -> None:
             gate_files.append(str(p))
 
     if legacy_files and gate_files:
-        print(
+        return [
             "\n[CROSS-VERSION HAZARD SIGNAL] Detected edits touching BOTH legacy/v1 components "
             f"({', '.join(legacy_files)}) AND shared gatekeeper/security components "
             f"({', '.join(gate_files)}).\n"
             " -> MANDATORY INVARIANT: Verify that shared gatekeepers/ActionBuilders do NOT leak modern "
             "error envelopes (e.g. 401/403/500 ApiResponse) into legacy wire contracts. "
             "Assemble BREWMASTER & EARTHSHAKER with priority on Legacy Error Envelope Isolation.\n"
-        )
+        ]
+    return []
 
 
 def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:

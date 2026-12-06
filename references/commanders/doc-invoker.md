@@ -15,22 +15,22 @@ Before drafting documentation:
 ## 2. Bot Lane Multi-Squad Roster (`references/heroes/doc-squads/`)
 Select **only** the Doc Squads and Heroes matching the user's documentation goal (usually 1 to 2 authoring Squads, 1 to 3 Heroes, plus Squad 4 for prose documents):
 
-- **🏛️ Doc Squad 1: Architecture & Decisions (`../heroes/doc-squads/squad-1-architecture/`):**
-  - Captain **`KEEPER OF THE LIGHT`** (`keeper-of-the-light.md`) — Assemble when creating or updating `ARCHITECTURE.md`, module boundary maps, visual **Mermaid Diagrams** (DAG, Sequence, State Machine), or end-to-end data flows.
-  - **`VOID SPIRIT`** (`void-spirit.md`) — Assemble when authoring **ADRs (Architecture Decision Records)**, RFC rationales, trade-off analyses, or high-signal in-code *"Why"* comments for complex domain constraints.
+- **🏛️ Doc Squad 1: Architecture & Decisions ([`squad-1-architecture.md`](../heroes/doc-squads/squad-1-architecture.md)):**
+  - Captain **`KEEPER OF THE LIGHT`** — Assemble when creating or updating `ARCHITECTURE.md`, module boundary maps, visual **Mermaid Diagrams** (DAG, Sequence, State Machine), or end-to-end data flows.
+  - **`VOID SPIRIT`** — Assemble when authoring **ADRs (Architecture Decision Records)**, RFC rationales, trade-off analyses, or high-signal in-code *"Why"* comments for complex domain constraints.
 
-- **📜 Doc Squad 2: Contracts & Recipes (`../heroes/doc-squads/squad-2-contracts/`):**
-  - Captain **`WARLOCK`** (`warlock.md`) — Assemble when writing or syncing **API Contracts & Schemas** (OpenAPI/Swagger, Request/Response/Error tables, Data Dictionaries, `.env.example`, or configuration references).
-  - **`SHADOW SHAMAN`** (`shadow-shaman.md`) — Assemble when writing **Consumer Integration Cookbooks**, multi-step caller flows, Bruno/Postman collections, or copy-pasteable `cURL` recipes (covering both happy and error paths).
+- **📜 Doc Squad 2: Contracts & Recipes ([`squad-2-contracts.md`](../heroes/doc-squads/squad-2-contracts.md)):**
+  - Captain **`WARLOCK`** — Assemble when writing or syncing **API Contracts & Schemas** (OpenAPI/Swagger, Request/Response/Error tables, Data Dictionaries, `.env.example`, or configuration references).
+  - **`SHADOW SHAMAN`** — Assemble when writing **Consumer Integration Cookbooks**, multi-step caller flows, Bruno/Postman collections, or copy-pasteable `cURL` recipes (covering both happy and error paths).
 
-- **🛠️ Doc Squad 3: Operations & Release (`../heroes/doc-squads/squad-3-operations/`):**
-  - Captain **`CHEN`** (`chen.md`) — Assemble when writing or updating **`README.md`**, developer onboarding quickstarts, local environment setup, or build/test commands.
-  - **`OMNIKNIGHT`** (`omniknight.md`) — Assemble when writing **Operational Runbooks**, production alert triage tables (`Symptom -> Root Cause -> Actionable Fix`), key rotation playbooks, or incident rollback SOPs.
-  - **`ZEUS`** (`zeus.md`) — Assemble when generating **Pull Request Descriptions**, `CHANGELOG.md` entries, Release Notes, or Breaking Change / Rollout & Migration Guides from a branch or `git diff`.
+- **🛠️ Doc Squad 3: Operations & Release ([`squad-3-operations.md`](../heroes/doc-squads/squad-3-operations.md)):**
+  - Captain **`CHEN`** — Assemble when writing or updating **`README.md`**, developer onboarding quickstarts, local environment setup, or build/test commands.
+  - **`OMNIKNIGHT`** — Assemble when writing **Operational Runbooks**, production alert triage tables (`Symptom -> Root Cause -> Actionable Fix`), key rotation playbooks, or incident rollback SOPs.
+  - **`ZEUS`** — Assemble when generating **Pull Request Descriptions**, `CHANGELOG.md` entries, Release Notes, or Breaking Change / Rollout & Migration Guides from a branch or `git diff`.
 
-- **💎 Doc Squad 4: Language & Presentation (`../heroes/doc-squads/squad-4-polish/`):**
-  - Captain **`CRYSTAL MAIDEN`** (`crystal-maiden.md`) — Assemble for every document people read as prose (skip machine-readable outputs such as OpenAPI YAML or `.env.example`); she polishes wording on the full draft after the authoring heroes finish.
-  - **`ENCHANTRESS`** (`enchantress.md`) — Assemble with `CRYSTAL MAIDEN`; she formats the full draft (headings, numbering, tables, code blocks) after the wording polish.
+- **💎 Doc Squad 4: Language & Presentation ([`squad-4-polish.md`](../heroes/doc-squads/squad-4-polish.md)):**
+  - Captain **`CRYSTAL MAIDEN`** — Assemble for every document people read as prose (skip machine-readable outputs such as OpenAPI YAML or `.env.example`); she polishes wording on the full draft after the authoring heroes finish.
+  - **`ENCHANTRESS`** — Assemble with `CRYSTAL MAIDEN`; she formats the full draft (headings, numbering, tables, code blocks) after the wording polish.
 
 ## 3. Purpose & Audience (Every Document)
 Buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../items/gem-of-true-sight.md)) and state what the audience will do with the document.
@@ -52,5 +52,5 @@ Before any hero writes, name who reads the document and what they can open besid
    - **Audience:** [Reader — what they can open besides this document (e.g., `partner integrators — no repository access`). Existing document: add the §3 mismatches found, or `no mismatches`]
    - **Active Doc Squads & Heroes:** [List each active Doc Squad and the specific Heroes assembled within it; for a Hero Kit hero, add the abilities its triggers fire, e.g. `ENCHANTRESS (Passive + Active 2 + Ultimate)`]
    - **Outline:** [New document: the chapter and appendix skeleton each hero writes into. Existing document: the deviations from Aghanim's Scepter rules, or `no deviations`]
-2. **Stage 2 · Teamfight:** read only the assembled heroes' files, in parallel, and compose or surgically update the documentation within the outline; when Squad 4 is assembled, `CRYSTAL MAIDEN` polishes the wording using **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)) and then `ENCHANTRESS` formats the full draft last.
+2. **Stage 2 · Teamfight:** read only the assembled squad files, in parallel (applying only the assembled heroes inside each file), and compose or surgically update the documentation within the outline; when Squad 4 is assembled, `CRYSTAL MAIDEN` polishes the wording using **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)) and then `ENCHANTRESS` formats the full draft last.
 3. **Stage 3 · Deny:** pass the draft and manifest through **`SILENCER`** (`./doc-silencer.md`) before presenting or writing the final output.

@@ -17,40 +17,40 @@ Before selecting squads, buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../
 ## 2. Conditional Squad & Hero Selection Matrix
 Select additional Squads (and pick only the relevant Heroes within each Squad) **ONLY** when the diff exhibits these signals:
 
-- **🪨 Squad 1: Topology & Style (`../heroes/review-squads/squad-1-topology/`):**
-  - Captain **`EARTHSHAKER`** (`earthshaker.md`): Module boundaries, 4-Axis partitioning, DAG cycles, Dominator gatekeepers, and polymorphic ingress error adapters. When reviewing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `EARTHSHAKER` and `MAGNUS`.
-  - **`TIMBERSAW`** (`timbersaw.md`): Assemble when `util/` or `common/` files are added/modified, or when pure helper extraction is needed.
-  - **`MAGNUS`** (`magnus.md`): Assemble when new classes, methods, or multi-field DTO mappings are written (Stepdown Rule & Cross-Layer Symmetry).
-  - **`SVEN`** (`sven.md`): Assemble when new identifiers/methods are declared or `[LAW-5 HINT]` triggers in preflight scan.
-  - **`MORPHLING`** (`morphling.md`): Assemble when modifying existing brownfield files (Local style homogeneity & surgical diff discipline).
+- **🪨 Squad 1: Topology & Style ([`squad-1-topology.md`](../heroes/review-squads/squad-1-topology.md)):**
+  - Captain **`EARTHSHAKER`**: Module boundaries, 4-Axis partitioning, DAG cycles, Dominator gatekeepers, and polymorphic ingress error adapters. When reviewing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `EARTHSHAKER` and `MAGNUS`.
+  - **`TIMBERSAW`**: Assemble when `util/` or `common/` files are added/modified, or when pure helper extraction is needed.
+  - **`MAGNUS`**: Assemble when new classes, methods, or multi-field DTO mappings are written (Stepdown Rule & Cross-Layer Symmetry).
+  - **`SVEN`**: Assemble when new identifiers/methods are declared or `[LAW-5 HINT]` triggers in preflight scan.
+  - **`MORPHLING`**: Assemble when modifying existing brownfield files (Local style homogeneity & surgical diff discipline).
 
-- **⚡ Squad 2: State & Contract (`../heroes/review-squads/squad-2-state/`):**
-  - Captain **`ARC WARDEN`** (`arc-warden.md`): Subgraph State Isolation (Law 4) & explicit context injection.
-  - **`MEDUSA`** (`medusa.md`): Immutability, unintended reference mutation hazards, and schema-first domain modeling.
-  - **`FACELESS VOID`** (`faceless-void.md`): Domain calculation edge cases, `0`/negative/empty/`null`/`Option` boundaries, "Parse, Don't Validate", cross-file collaborator contract grounding, and test-branch realism.
-  - **`BREWMASTER`** (`brewmaster.md`): Assemble when modifying existing DTOs, API payloads, DB columns, serialized state, or when modifying routes/controllers/shared security middleware affecting legacy or multi-version APIs (Dual-Stack Wire Isolation & Error Envelopes).
+- **⚡ Squad 2: State & Contract ([`squad-2-state.md`](../heroes/review-squads/squad-2-state.md)):**
+  - Captain **`ARC WARDEN`**: Subgraph State Isolation (Law 4) & explicit context injection.
+  - **`MEDUSA`**: Immutability, unintended reference mutation hazards, and schema-first domain modeling.
+  - **`FACELESS VOID`**: Domain calculation edge cases, `0`/negative/empty/`null`/`Option` boundaries, "Parse, Don't Validate", cross-file collaborator contract grounding, and test-branch realism.
+  - **`BREWMASTER`**: Assemble when modifying existing DTOs, API payloads, DB columns, serialized state, or when modifying routes/controllers/shared security middleware affecting legacy or multi-version APIs (Dual-Stack Wire Isolation & Error Envelopes).
 
-- **👑 Squad 3: Fault & Concurrency (`../heroes/review-squads/squad-3-fault/`) — Assemble IF async, I/O, DB transactions, retries, or resource handles are touched:**
-  - Captain **`WRAITH KING`** (`wraith-king.md`): Explicit fault propagation, swallowed exception detection, and DB transaction atomicity.
-  - **`WEAVER`** (`weaver.md`): Race conditions, shared mutable state, non-blocking async/event-loop determinism, and retry idempotency.
-  - **`ABADDON`** (`abaddon.md`): Outbound network/IPC timeouts, circuit breakers, and fallback determinism.
-  - **`PHOENIX`** (`phoenix.md`): File/stream/socket/connection lifecycle cleanup and leak prevention.
+- **👑 Squad 3: Fault & Concurrency ([`squad-3-fault.md`](../heroes/review-squads/squad-3-fault.md)) — Assemble IF async, I/O, DB transactions, retries, or resource handles are touched:**
+  - Captain **`WRAITH KING`**: Explicit fault propagation, swallowed exception detection, and DB transaction atomicity.
+  - **`WEAVER`**: Race conditions, shared mutable state, non-blocking async/event-loop determinism, and retry idempotency.
+  - **`ABADDON`**: Outbound network/IPC timeouts, circuit breakers, and fallback determinism.
+  - **`PHOENIX`**: File/stream/socket/connection lifecycle cleanup and leak prevention.
 
-- **🗡️ Squad 4: Security & Hygiene (`../heroes/review-squads/squad-4-security/`) — Assemble IF controllers, auth, raw queries, secrets/PII, or external URLs are touched:**
-  - Captain **`TEMPLAR ASSASSIN`** (`templar-assassin.md`): Ingress schema/range validation and SQL/command/template injection defense.
-  - **`BOUNTY HUNTER`** (`bounty-hunter.md`): AuthN/AuthZ enforcement, resource ownership (IDOR), and tenant isolation.
-  - **`SHADOW FIEND`** (`shadow-fiend.md`): Hardcoded secrets, sensitive memory residency, and PII/credential redaction in logs/sinks. When assembling SHADOW FIEND, buy **`GLIMMER CAPE`** ([glimmer-cape.md](../items/glimmer-cape.md)) and hand it to SHADOW FIEND.
-  - **`NYX ASSASSIN`** (`nyx-assassin.md`): SSRF, unsafe deserialization, and untrusted outbound/webhook pitfalls.
+- **🗡️ Squad 4: Security & Hygiene ([`squad-4-security.md`](../heroes/review-squads/squad-4-security.md)) — Assemble IF controllers, auth, raw queries, secrets/PII, or external URLs are touched:**
+  - Captain **`TEMPLAR ASSASSIN`**: Ingress schema/range validation and SQL/command/template injection defense.
+  - **`BOUNTY HUNTER`**: AuthN/AuthZ enforcement, resource ownership (IDOR), and tenant isolation.
+  - **`SHADOW FIEND`**: Hardcoded secrets, sensitive memory residency, and PII/credential redaction in logs/sinks. When assembling SHADOW FIEND, buy **`GLIMMER CAPE`** ([glimmer-cape.md](../items/glimmer-cape.md)) and hand it to SHADOW FIEND.
+  - **`NYX ASSASSIN`**: SSRF, unsafe deserialization, and untrusted outbound/webhook pitfalls.
 
-- **🚀 Squad 5: Scale & Telemetry (`../heroes/review-squads/squad-5-scale/`) — Assemble IF DB queries, loops, large collections, caching, or layer boundaries are touched:**
-  - Captain **`TINKER`** (`tinker.md`): N+1 queries, unindexed filters, and algorithmic complexity bottlenecks.
-  - **`CLOCKWERK`** (`clockwerk.md`): 10-second production triage logs at Dominator boundaries, correlation IDs, and log-spam prevention.
-  - **`ALCHEMIST`** (`alchemist.md`): Memory footprint, streaming vs. full-memory loading, and hot-loop allocations.
-  - **`GYROCOPTER`** (`gyrocopter.md`): Unbounded queries, missing pagination limits, and cache invalidation correctness.
+- **🚀 Squad 5: Scale & Telemetry ([`squad-5-scale.md`](../heroes/review-squads/squad-5-scale.md)) — Assemble IF DB queries, loops, large collections, caching, or layer boundaries are touched:**
+  - Captain **`TINKER`**: N+1 queries, unindexed filters, and algorithmic complexity bottlenecks.
+  - **`CLOCKWERK`**: 10-second production triage logs at Dominator boundaries, correlation IDs, and log-spam prevention.
+  - **`ALCHEMIST`**: Memory footprint, streaming vs. full-memory loading, and hot-loop allocations.
+  - **`GYROCOPTER`**: Unbounded queries, missing pagination limits, and cache invalidation correctness.
 
-- **🟩 Squad 6: Spec & Drift Radar (`../heroes/review-squads/squad-6-drift/`) — Assemble IF public routes, schemas, env keys, architecture flows, or comments change:**
-  - Captain **`RUBICK`** (`rubick.md`): Cross-check diff against `scripts/doc_candidate_finder.py` to pinpoint out-of-sync specs/configs/docs.
-  - **`GRIMSTROKE`** (`grimstroke.md`): Flag redundant/stale inline comments and enforce High-Signal "Why" comments only.
+- **🟩 Squad 6: Spec & Drift Radar ([`squad-6-drift.md`](../heroes/review-squads/squad-6-drift.md)) — Assemble IF public routes, schemas, env keys, architecture flows, or comments change:**
+  - Captain **`RUBICK`**: Cross-check diff against `scripts/doc_candidate_finder.py` to pinpoint out-of-sync specs/configs/docs.
+  - **`GRIMSTROKE`**: Flag redundant/stale inline comments and enforce High-Signal "Why" comments only.
 
 ## 3. Stage 1 Manifest (Passed to Stage 3 Footer)
 Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass it to `DOOM` so it appears at the bottom of the final verdict (collapsed) rather than before the answer:
@@ -60,9 +60,9 @@ Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass
 - **Assembled Squads & Heroes:** [List each active Squad and the specific Heroes assembled within it; for a Hero Kit hero, add the abilities its triggers fire, e.g. `SHADOW FIEND (Passive + Active 2)`]
 
 ## 4. Stage 2 · Teamfight — Review Squad Inspection
-Load **ONLY** the hero files assembled in §1–§2. When `RUBICK` is assembled, also run `python3 <skill_dir>/scripts/doc_candidate_finder.py`.
+Load **ONLY** the squad files assembled in §1–§2 (and apply only the assembled heroes inside each file). When `RUBICK` is assembled, also run `python3 <skill_dir>/scripts/doc_candidate_finder.py`.
 - **Cross-File Grounding (Anti-Confirmation-Bias Rule):** Whenever changed code invokes or accesses attributes/methods on a collaborator imported from an untouched file, open and read that collaborator's definition during Stage 2 before approving—especially in Default Mode when reviewing code written earlier in the same conversation. Do not trust memory of untouched definitions.
-- **⚡ Default Mode (Standard Review — In-Context):** read the assembled hero files in parallel in the main agent and evaluate the changed code through each hero's checklist, keeping the full conversation context.
+- **⚡ Default Mode (Standard Review — In-Context):** read the assembled squad files in parallel in the main agent and evaluate the changed code through each assembled hero's checklist, keeping the full conversation context.
 - **🔍 Spot-Check / Design Query Mode (Targeted Q&A — In-Context):** when answering an architectural or design-smell question on existing code without a diff/PR, assemble **only** the 1–3 Heroes relevant to the question (skip unrelated baseline heroes), verify with actual code/`grep` evidence, and hand off to `DOOM` in Spot-Check output mode.
 - **🔬 Deep / Fresh-Eyes Mode (Parallel Squad Subagents):** only when the user asks for a deep or thorough review (*"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ขอ fresh eyes"*, `/review deep`):
   1. Re-run the §0 scan with `--dump-diff <scratch_dir>/current_review.diff` (`<scratch_dir>` = conversation scratch/artifact directory).
@@ -70,7 +70,7 @@ Load **ONLY** the hero files assembled in §1–§2. When `RUBICK` is assembled,
      - **Antigravity:** `invoke_subagent` (`TypeName: "research"`, `Model: "inherit"`).
      - **Claude Code:** `Agent` tool (`subagent_type: "general-purpose"`, omit `model` so it inherits the parent model).
      - Every Squad Subagent is a **read-only reviewer**: state in its prompt that it must NOT edit, write, or delete any file.
-  3. Pass each Squad Subagent: (a) a 1–2 sentence **Conversation Context Summary** that includes the manifest's **Purpose** line, (b) the absolute path to `00-ancient-laws.md` plus the absolute paths of the **assembled Hero files in its Squad**, (c) the path to `<scratch_dir>/current_review.diff` (or changed file paths if diff dump failed) plus the diff range the preflight scan reported (e.g., `main...HEAD`, `HEAD~1..HEAD`), (d) the instruction to report only findings on changed lines credited to the specific Hero in its Squad, except a hero Ultimate that reads beyond the diff (e.g., `SHADOW FIEND`'s history sweep), and (e) this strict reply contract:
+  3. Pass each Squad Subagent: (a) a 1–2 sentence **Conversation Context Summary** that includes the manifest's **Purpose** line, (b) the absolute path to `00-ancient-laws.md` plus the absolute path of its **Squad file** and the exact **assembled Hero names** to apply inside it, (c) the path to `<scratch_dir>/current_review.diff` (or changed file paths if diff dump failed) plus the diff range the preflight scan reported (e.g., `main...HEAD`, `HEAD~1..HEAD`), (d) the instruction to report only findings on changed lines credited to the specific Hero in its Squad, except a hero Ultimate that reads beyond the diff (e.g., `SHADOW FIEND`'s history sweep), and (e) this strict reply contract:
      - Reply exactly `NO_ISSUES_FOUND` if clean.
      - Otherwise reply with one finding per line, no preamble or summary:
        `[HERO_NAME] | <BLOCKER|SHOULD FIX|MAP SYNC> | <file_path>:<line> (or <commit>:<file_path> for a history finding) | <law or check violated> | <failure scenario> | <suggested fix (inline snippet or 1-line description)>`

@@ -1,6 +1,6 @@
-# DIFFUSAL BLADE — Anti-Slop & High-Signal Catalog (Shared Item, bought by ELDER TITAN for Blueprints, DOOM for Review Reports, and INVOKER for CRYSTAL MAIDEN and SILENCER)
+# DIFFUSAL BLADE — Anti-Slop & High-Signal Catalog (Shared Item, bought by ANCIENT APPARITION for Blueprints, DOOM for Review Reports, and INVOKER for CRYSTAL MAIDEN and SILENCER)
 
-One shared catalog of AI slop and padding patterns so all three lanes purge fluff, over-explaining, and robotic phrasing. **ELDER TITAN** buys it when authoring blueprints, **DOOM** when filtering review findings, and **INVOKER** for **CRYSTAL MAIDEN** and **SILENCER** on every technical document.
+One shared catalog of AI slop and padding patterns so all three lanes purge fluff, over-explaining, and robotic phrasing. **ANCIENT APPARITION** buys it when validating blueprints, **DOOM** when filtering review findings, and **INVOKER** for **CRYSTAL MAIDEN** and **SILENCER** on every technical document.
 
 ## 1. Slop Antipattern Catalog
 
