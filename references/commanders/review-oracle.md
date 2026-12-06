@@ -78,7 +78,7 @@ Load **ONLY** the squad files assembled in §1–§2 (and apply only the assembl
   3. Pass each Squad Subagent: (a) a 1–2 sentence **Conversation Context Summary** that includes the manifest's **Purpose** line, (b) the absolute path to `00-ancient-laws.md` plus the absolute path of its **Squad file** and the exact **assembled Hero names** to apply inside it, (c) the path to `<scratch_dir>/current_review.diff` (or changed file paths if diff dump failed) plus the diff range the preflight scan reported (e.g., `main...HEAD`, `HEAD~1..HEAD`), (d) the instruction to report only findings on changed lines credited to the specific Hero in its Squad, except a hero Ultimate that reads beyond the diff (e.g., `SHADOW FIEND`'s history sweep), and (e) this strict reply contract:
      - Reply exactly `NO_ISSUES_FOUND` if clean.
      - Otherwise reply with one finding per line, no preamble or summary:
-       `[HERO_NAME] | <BLOCKER|SHOULD FIX|MAP SYNC> | <file_path>:<line> (or <commit>:<file_path> for a history finding) | <law or check violated> | <failure scenario> | <suggested fix (inline snippet or 1-line description)>`
+       `[HERO_NAME] | <BLOCKER|SHOULD FIX|NIT|MAP SYNC> | <file_path>:<line> (or <commit>:<file_path> for a history finding) | <law or check violated> | <failure scenario> | <suggested fix (inline snippet or 1-line description)>`
   4. Wait for all Squad Subagents, then feed every returned finding line verbatim into Stage 3. If a subagent fails or returns malformed output, run that Squad in-context (Default Mode).
 
 ## 5. Stage 3 · Deny — Hand Off to `DOOM`

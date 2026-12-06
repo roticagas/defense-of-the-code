@@ -42,7 +42,9 @@ Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/
 Optionally include a short numbered **Flow Check** (1 line per layer/file, hero tag at the end — omit on trivial 1-file diffs):
 1. **Layer/File (`file_path`):** What was verified in 1 concise line *(HERO_NAME)*
 
-**When findings survive** (omit any section `🔴`, `🟡`, or `🗺️` with zero items — never invent filler):
+*(If non-blocking `💡 NIT` items survive, you may still append the capped `### 💡 NIT` section below `🟢 APPROVED`.)*
+
+**When findings survive** (omit any section `🔴`, `🟡`, `💡`, or `🗺️` with zero items — never invent filler):
 - When **3 or more** findings survive across `🔴`/`🟡`, start with a compact **Summary Table** (`Severity | File:Line | Issue | Status`) so the user can scan the whole review in seconds.
 - Format each finding with **scannable sub-lines** instead of one dense run-on paragraph:
 
@@ -57,6 +59,10 @@ Optionally include a short numbered **Flow Check** (1 line per layer/file, hero 
   - **Issue:** Specific structural or readability violation (1 line).
   - **Evidence:** Traced caller/test/law impact.
   - **Fix:** Ready-to-paste refactored code block.
+
+### 💡 NIT · Optional Polish (Non-Blocking, Max 3)
+- Keep only genuine, concrete micro-improvements on **changed lines** (e.g., cleaner local naming, minor early-return/simplification, dead local, or typo in a new comment/log) that survive Rules 1–9. Never block approval, omit in `Prototype/Script`, `Spot-Check`, `Re-Verify`, and `Whole-Repo Audit` modes, and **cap at 3 items** per review:
+- **`file_path:line`** · `[HERO_NAME]` — 1-line optional suggestion.
 
 ### 🗺️ MAP SYNC · Docs & Configs to Update
 - Exact project files that require updating to match the code changes (omit this section if none).
