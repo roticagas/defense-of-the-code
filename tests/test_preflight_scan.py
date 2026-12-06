@@ -86,6 +86,22 @@ class TestPreflightScan(unittest.TestCase):
             self.assertIn("TEMPLAR ASSASSIN", joined)
             self.assertNotIn("VIPER", joined)
 
+    def test_scan_repo_standards_discovers_known_files(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(ps.scan_repo_standards(root), [])
+
+            (root / "REVIEW.md").write_text("# Review\n", encoding="utf-8")
+            (root / ".github").mkdir()
+            (root / ".github" / "CONTRIBUTING.md").write_text("# Contributing\n", encoding="utf-8")
+
+            signals = ps.scan_repo_standards(root)
+            self.assertEqual(len(signals), 1)
+            self.assertIn("[REPO STANDARDS]", signals[0])
+            self.assertIn("REVIEW.md", signals[0])
+            self.assertIn(".github/CONTRIBUTING.md", signals[0])
+            self.assertNotIn("CODING_STANDARDS.md", signals[0])
+
     def test_scan_version_hazards(self) -> None:
         signals = ps.scan_version_hazards(
             [Path("app/controllers/v1/OrderController.scala"), Path("app/security/JwtFilter.scala")]

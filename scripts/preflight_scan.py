@@ -118,6 +118,7 @@ def main() -> None:
     total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
     signals = [
         *scan_invariants_ledger(ctx.targets),
+        *scan_repo_standards(),
         *scan_version_hazards(ctx.targets),
         *scan_supply_chain_signals(ctx.targets),
         *scan_diff_shape(ctx, total_changed),
@@ -413,6 +414,28 @@ def scan_invariants_ledger(
             "— assemble EARTHSHAKER / BREWMASTER / TEMPLAR ASSASSIN / BOUNTY HUNTER."
         )
     return signals
+
+
+REPO_STANDARD_FILES = (
+    "REVIEW.md",
+    "CODING_STANDARDS.md",
+    "CONTRIBUTING.md",
+    ".github/CONTRIBUTING.md",
+    "CLAUDE.md",
+    "AGENTS.md",
+)
+
+
+def scan_repo_standards(root: Path = Path(".")) -> list[str]:
+    """Discover repo-level review/coding standard files at the repository root."""
+    found = [rel for rel in REPO_STANDARD_FILES if (root / rel).is_file()]
+    if not found:
+        return []
+    joined = ", ".join(found)
+    return [
+        f"[REPO STANDARDS] Found {joined} — read repo rules in Stage 1 "
+        "(repo conventions override generic style defaults)."
+    ]
 
 
 def scan_version_hazards(files: list[Path]) -> list[str]:
