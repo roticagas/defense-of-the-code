@@ -93,6 +93,38 @@ class TestPreflightScan(unittest.TestCase):
         self.assertEqual(len(signals), 1)
         self.assertIn("[CROSS-VERSION HAZARD SIGNAL]", signals[0])
 
+    def test_scan_supply_chain_signals(self) -> None:
+        files = [
+            Path("src/app.py"),
+            Path("package-lock.json"),
+            Path(".github/workflows/ci.yml"),
+            Path(".env.example"),
+            Path(".env.production"),
+        ]
+        signals = ps.scan_supply_chain_signals(files)
+        self.assertEqual(len(signals), 1)
+        self.assertIn("[SUPPLY CHAIN / INFRA SIGNAL]", signals[0])
+        self.assertIn("package-lock.json", signals[0])
+        self.assertIn(".github/workflows/ci.yml", signals[0])
+        self.assertIn(".env.production", signals[0])
+        self.assertNotIn(".env.example", signals[0])
+
+    def test_scan_diff_shape_triggers_on_large_or_multi_new_files(self) -> None:
+        targets = [Path(f"src/mod_{i}.py") for i in range(6)]
+        changed = {p: (None if i < 3 else {1, 2}) for i, p in enumerate(targets)}
+        ctx = ps.ScanContext(targets, changed, "HEAD", "working tree (HEAD)", False)
+        signals = ps.scan_diff_shape(ctx, total_changed=120)
+        self.assertEqual(len(signals), 1)
+        self.assertIn("[DIFF SHAPE / AI-WAVE SIGNAL]", signals[0])
+        self.assertIn("3 new/full", signals[0])
+
+    def test_scan_diff_shape_skips_whole_repo_and_small_diffs(self) -> None:
+        targets = [Path("src/a.py"), Path("src/b.py")]
+        ctx_small = ps.ScanContext(targets, {p: {1, 2} for p in targets}, "HEAD", "working tree", False)
+        ctx_whole = ps.ScanContext(targets, {p: None for p in targets}, "HEAD", "whole-repo", True)
+        self.assertEqual(ps.scan_diff_shape(ctx_small, total_changed=20), [])
+        self.assertEqual(ps.scan_diff_shape(ctx_whole, total_changed=900), [])
+
 
 if __name__ == "__main__":
     unittest.main()

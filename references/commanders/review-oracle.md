@@ -8,9 +8,10 @@ Run the scan from the target repository root. It falls back to `HEAD~1..HEAD` wh
 - **Spot-Check / Design Query Mode:** If the user asks a design or smell question about existing code/layers with no PR/diff, skip `preflight_scan.py` on unrelated git history; read the target file(s)/symbol(s) and `grep` callers directly instead.
 - If the scan cannot run, state the reason in `Preflight Signals: unavailable — <reason>` and gather the diff manually (`git diff HEAD` → `git diff --cached` → `git show HEAD` or target files).
 
-## 1. Mandatory Baseline Squads
+## 1. Mandatory Baseline Squads & Scope Calibration
 Before selecting squads, buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../items/gem-of-true-sight.md)) and state what the change is meant to do. If `.dotc/system-invariants.md` exists (or `[INVARIANTS LEDGER]` appears in preflight), also buy **`AGHANIM'S SHARD`** ([aghanims-shard.md](../items/aghanims-shard.md)) and load the relevant topology/invariants before assembling squads.
-- **Standard Code Changes:** Always assemble **Squad 1: Topology & Style** (led by **`EARTHSHAKER`**) and **Squad 2: State & Contract** (led by **`ARC WARDEN`**).
+- **Prototype / Script Scope Calibration:** If the user marks the target as a **prototype, spike, or one-off script** (or it is an isolated utility script not wired into production routes/services), set `Review Scope: Prototype/Script` in the manifest and assemble only **Squad 2** (`ARC WARDEN`, `FACELESS VOID`) plus **Squad 3** or **Squad 4** only when I/O, secrets, or untrusted input are touched (skip `EARTHSHAKER` multi-axis/DAG policing and Law 5/6 style rules unless requested).
+- **Standard Code Changes (Default — Production Core):** Always assemble **Squad 1: Topology & Style** (led by **`EARTHSHAKER`**) and **Squad 2: State & Contract** (led by **`ARC WARDEN`**).
 - **Specification / Schema-Only Changes (`.md`, `.yaml`, `.proto`, `.sql` with no procedural code):** Assemble **Squad 2: State & Contract** (`ARC WARDEN`, `BREWMASTER`) and **Squad 6: Spec & Drift Radar** (`RUBICK`, `GRIMSTROKE`) as the baseline, plus **Squad 3** or **Squad 4** if the spec defines async/retry workflows or security protocols.
 - **Whole-Repo / Subsystem Audit (All-Lane Pipeline via [audit-all-lanes.md](./audit-all-lanes.md)):** Assemble **Squad 1** (`EARTHSHAKER`), **Squad 2** (`ARC WARDEN`, `FACELESS VOID`), **Squad 3** (`WRAITH KING`, `WEAVER`), and **Squad 4** (`TEMPLAR ASSASSIN`, `SHADOW FIEND`), evaluated against the Phase 1 Invariants Baseline.
 
@@ -36,11 +37,11 @@ Select additional Squads (and pick only the relevant Heroes within each Squad) *
   - **`ABADDON`**: Outbound network/IPC timeouts, circuit breakers, and fallback determinism.
   - **`PHOENIX`**: File/stream/socket/connection lifecycle cleanup and leak prevention.
 
-- **🗡️ Squad 4: Security & Hygiene ([`squad-4-security.md`](../heroes/review-squads/squad-4-security.md)) — Assemble IF controllers, auth, raw queries, secrets/PII, or external URLs are touched:**
+- **🗡️ Squad 4: Security & Hygiene ([`squad-4-security.md`](../heroes/review-squads/squad-4-security.md)) — Assemble IF controllers, auth, raw queries, secrets/PII, external URLs, or `[SUPPLY CHAIN / INFRA SIGNAL]` are touched:**
   - Captain **`TEMPLAR ASSASSIN`**: Ingress schema/range validation and SQL/command/template injection defense.
   - **`BOUNTY HUNTER`**: AuthN/AuthZ enforcement, resource ownership (IDOR), and tenant isolation.
   - **`SHADOW FIEND`**: Hardcoded secrets, sensitive memory residency, and PII/credential redaction in logs/sinks. When assembling SHADOW FIEND, buy **`GLIMMER CAPE`** ([glimmer-cape.md](../items/glimmer-cape.md)) and hand it to SHADOW FIEND.
-  - **`NYX ASSASSIN`**: SSRF, unsafe deserialization, and untrusted outbound/webhook pitfalls.
+  - **`NYX ASSASSIN`**: SSRF, unsafe deserialization, untrusted outbound/webhook pitfalls, and dependency/CI/container supply-chain hygiene (version/SHA pinning, install hooks, container privileges).
 
 - **🚀 Squad 5: Scale & Telemetry ([`squad-5-scale.md`](../heroes/review-squads/squad-5-scale.md)) — Assemble IF DB queries, loops, large collections, caching, or layer boundaries are touched:**
   - Captain **`TINKER`**: N+1 queries, unindexed filters, and algorithmic complexity bottlenecks.
@@ -48,13 +49,16 @@ Select additional Squads (and pick only the relevant Heroes within each Squad) *
   - **`ALCHEMIST`**: Memory footprint, streaming vs. full-memory loading, and hot-loop allocations.
   - **`GYROCOPTER`**: Unbounded queries, missing pagination limits, and cache invalidation correctness.
 
-- **🟩 Squad 6: Spec & Drift Radar ([`squad-6-drift.md`](../heroes/review-squads/squad-6-drift.md)) — Assemble IF public routes, schemas, env keys, architecture flows, or comments change:**
+- **🟩 Squad 6: Spec & Drift Radar ([`squad-6-drift.md`](../heroes/review-squads/squad-6-drift.md)) — Assemble IF public routes, schemas, env keys, architecture flows, comments, or `[SUPPLY CHAIN / INFRA SIGNAL]` change:**
   - Captain **`RUBICK`**: Cross-check diff against `scripts/doc_candidate_finder.py` to pinpoint out-of-sync specs/configs/docs.
   - **`GRIMSTROKE`**: Flag redundant/stale inline comments and enforce High-Signal "Why" comments only.
+
+- **AI-Wave Preflight Signal (`[DIFF SHAPE / AI-WAVE SIGNAL]`):** When `preflight_scan.py` flags a large or multi-new-file wave, prioritize checking for duplicate helpers/wrappers against existing repo collaborators, broad error swallowing, and over-mocked tests (apply `DIFFUSAL BLADE`'s Structural AI Slop signals in Stage 2/3), and consider Deep Mode or layer-by-layer review.
 
 ## 3. Stage 1 Manifest (Passed to Stage 3 Footer)
 Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass it to `DOOM` so it appears at the bottom of the final verdict (collapsed) rather than before the answer:
 - **Purpose:** [What the change is meant to do, from the conversation, PR description or commit messages]
+- **Review Scope:** [Production Core | Prototype/Script] *(include when Prototype/Script applies)*
 - **Affected Zones:** [e.g., Flow Orchestrator, Egress Gateway, Leaf Utility]
 - **Preflight Signals:** [Summary from `preflight_scan.py`]
 - **Assembled Squads & Heroes:** [List each active Squad and the specific Heroes assembled within it; for a Hero Kit hero, add the abilities its triggers fire, e.g. `SHADOW FIEND (Passive + Active 2)`]
@@ -62,6 +66,7 @@ Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass
 ## 4. Stage 2 · Teamfight — Review Squad Inspection
 Load **ONLY** the squad files assembled in §1–§2 (and apply only the assembled heroes inside each file). When `RUBICK` is assembled, also run `python3 <skill_dir>/scripts/doc_candidate_finder.py`.
 - **Cross-File Grounding (Anti-Confirmation-Bias Rule):** Whenever changed code invokes or accesses attributes/methods on a collaborator imported from an untouched file, open and read that collaborator's definition during Stage 2 before approving—especially in Default Mode when reviewing code written earlier in the same conversation. Do not trust memory of untouched definitions.
+- **Caller Vision (Blast Radius Check):** Whenever changed code alters a public method signature, shared DTO/schema field, or shared config/env key, `grep` for callers and consumers in untouched files during Stage 2 so breaking downstream call sites are caught even outside the diff.
 - **⚡ Default Mode (Standard Review — In-Context):** read the assembled squad files in parallel in the main agent and evaluate the changed code through each assembled hero's checklist, keeping the full conversation context.
 - **🔍 Spot-Check / Design Query Mode (Targeted Q&A — In-Context):** when answering an architectural or design-smell question on existing code without a diff/PR, assemble **only** the 1–3 Heroes relevant to the question (skip unrelated baseline heroes), verify with actual code/`grep` evidence, and hand off to `DOOM` in Spot-Check output mode.
 - **🔬 Deep / Fresh-Eyes Mode (Parallel Squad Subagents):** only when the user asks for a deep or thorough review (*"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ขอ fresh eyes"*, `/review deep`):

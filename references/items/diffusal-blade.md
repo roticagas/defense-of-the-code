@@ -13,13 +13,24 @@ One shared catalog of AI slop and padding patterns so all three lanes purge fluf
 | **Throat-Clearing Intro/Outro** | Preamble paragraphs and summarizing conclusions (*"In modern distributed architectures, it is crucial to..."*, *"This document provides a comprehensive overview of..."*, *"In conclusion, these changes ensure..."*). | Delete completely. Start immediately with concrete system facts, tables, or architecture diagrams. |
 | **Leaked Repository References** | Referencing internal git branch names, PR numbers, or local repository markdown paths (`[BREAKING_CHANGES.md](../BREAKING_CHANGES.md)`) in external deliverable or partner integration docs. | Link only to public specs or inline the relevant facts directly; keep internal repo paths in internal developer docs only. |
 
-## 2. How Each Lane Uses It
+## 2. Structural AI Slop (Code Review Signals)
+
+When reviewing fast-generated or AI-assisted code (`ORACLE` / `DOOM` in Mid Lane, especially on `[DIFF SHAPE / AI-WAVE SIGNAL]`), flag these concrete structural slop patterns when backed by code evidence:
+
+| Structural Slop Signal | What It Looks Like | High-Signal Fix |
+| :--- | :--- | :--- |
+| **1-to-1 Redundant Wrapper** | Single-implementation interface or pass-through wrapper class/function added with no polymorphism or boundary isolation need. | Inline or call the concrete collaborator directly (YAGNI). |
+| **Broad Error Swallowing** | Catching `Exception`/`Throwable`/bare `except` only to `return null`/`None`, empty list, or log without propagating or preserving failure context. | Narrow the caught exception or propagate/translate explicitly at the boundary. |
+| **Duplicate Helper Ignoring Existing Code** | Re-implementing a utility, mapper, or service method that already exists in `util/` or a sibling collaborator. | Reuse or extend the existing helper/collaborator (Law 1 Brownfield Guard). |
+| **Over-Mocked Self-Fulfilling Tests** | Unit tests mocking the unit under test or every collaborator until only mock wiring is asserted. | Test real domain logic/state transitions with minimal boundary doubles. |
+
+## 3. How Each Lane Uses It
 
 - **🔨 Top Lane (`ELDER TITAN` & `ANCIENT APPARITION`):** Keep architecture blueprints, ADR rationales, and schemas stripped of corporate buzzwords, throat-clearing preambles, and pedagogical tutorials. State module boundaries, contracts, and trade-offs directly.
-- **🔮 Mid Lane (`DOOM`):** Keep review findings and blocker descriptions crisp, factual, and actionable. Point directly to file, line, and hazard without lecturing on basic programming principles or conversational filler.
+- **🔮 Mid Lane (`DOOM`):** Keep review findings and blocker descriptions crisp, factual, and actionable (free of lecturing, filler, or dual-language echoes), and apply the Structural AI Slop signals above when pruning or highlighting AI-wave defects.
 - **📖 Bot Lane (`INVOKER` → `CRYSTAL MAIDEN` & `SILENCER`):** `CRYSTAL MAIDEN` purges catalog antipatterns while polishing draft prose. `SILENCER` enforces the catalog under Rule 1 as the final gate before presenting or writing any documentation.
 
-## 3. The Unslop Rule: Signal Over Story
+## 4. The Unslop Rule: Signal Over Story
 
 If a sentence or phrase does not specify:
 1. **Observable behavior or contract** (what the system guarantees)

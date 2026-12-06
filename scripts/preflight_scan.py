@@ -61,6 +61,40 @@ TEST_SUFFIX_RE = re.compile(r"(?:_test\.\w+|_spec\.rb|(?:Test|Tests|Spec|Suite)\
 HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
 
+SUPPLY_CHAIN_FILENAMES = {
+    "package.json",
+    "package-lock.json",
+    "pnpm-lock.yaml",
+    "yarn.lock",
+    "bun.lockb",
+    "pyproject.toml",
+    "poetry.lock",
+    "uv.lock",
+    "pipfile",
+    "pipfile.lock",
+    "build.sbt",
+    "pom.xml",
+    "build.gradle",
+    "build.gradle.kts",
+    "cargo.toml",
+    "cargo.lock",
+    "go.mod",
+    "go.sum",
+    "gemfile",
+    "gemfile.lock",
+    "pubspec.yaml",
+    "pubspec.lock",
+    ".gitlab-ci.yml",
+}
+REQUIREMENTS_RE = re.compile(r"^requirements.*\.txt$")
+DOCKERFILE_RE = re.compile(r"^(?:dockerfile(?:\..*)?|docker-compose.*\.ya?ml)$")
+ENV_FILE_RE = re.compile(r"^\.env(?:\..+)?$")
+ENV_SAFE_EXAMPLES = {".env.example", ".env.template", ".env.sample"}
+LARGE_DIFF_LINES_THRESHOLD = 400
+LARGE_DIFF_FILES_THRESHOLD = 6
+LARGE_DIFF_NEW_FILES_THRESHOLD = 3
+
+
 @dataclass(frozen=True)
 class ScanContext:
     targets: list[Path]
@@ -81,12 +115,15 @@ def main() -> None:
     if args.dump_diff:
         dump_unified_diff(Path(args.dump_diff), ctx.targets, ctx.changed_lines, ctx.diff_ref)
 
+    total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
     signals = [
         *scan_invariants_ledger(ctx.targets),
         *scan_version_hazards(ctx.targets),
+        *scan_supply_chain_signals(ctx.targets),
+        *scan_diff_shape(ctx, total_changed),
     ]
     findings_by_file = scan_targets(ctx)
-    render_report(ctx, signals, findings_by_file)
+    render_report(ctx, signals, findings_by_file, total_changed)
 
 
 def parse_args() -> argparse.Namespace:
@@ -149,8 +186,11 @@ def scan_targets(ctx: ScanContext) -> dict[Path, list[str]]:
     return findings_by_file
 
 
-def render_report(ctx: ScanContext, signals: list[str], findings_by_file: dict[Path, list[str]]) -> None:
-    total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
+def render_report(
+    ctx: ScanContext, signals: list[str], findings_by_file: dict[Path, list[str]], total_changed: int | None = None
+) -> None:
+    if total_changed is None:
+        total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
     unit = "total" if ctx.is_whole_repo else "changed"
     print(
         f"=== Preflight Scan on {len(ctx.targets)} file(s) [{ctx.mode_label} | ~{total_changed} {unit} line(s)] ==="
@@ -414,6 +454,49 @@ def scan_version_hazards(files: list[Path]) -> list[str]:
             "Assemble BREWMASTER & EARTHSHAKER with priority on Legacy Error Envelope Isolation.\n"
         ]
     return []
+
+
+def is_supply_chain_or_infra_file(path: Path) -> bool:
+    name_lower = path.name.lower()
+    parts_lower = [part.lower() for part in path.parts]
+
+    if name_lower in SUPPLY_CHAIN_FILENAMES:
+        return True
+    if REQUIREMENTS_RE.match(name_lower) or DOCKERFILE_RE.match(name_lower):
+        return True
+    if ENV_FILE_RE.match(name_lower) and name_lower not in ENV_SAFE_EXAMPLES:
+        return True
+    if len(parts_lower) >= 3 and parts_lower[0] == ".github" and parts_lower[1] == "workflows":
+        return True
+    return False
+
+
+def scan_supply_chain_signals(files: list[Path]) -> list[str]:
+    matched = [str(p) for p in files if is_supply_chain_or_infra_file(p)]
+    if not matched:
+        return []
+    sample = ", ".join(matched[:5])
+    suffix = f" (+{len(matched) - 5} more)" if len(matched) > 5 else ""
+    return [
+        f"[SUPPLY CHAIN / INFRA SIGNAL] {sample}{suffix} — verify dependency/action SHA pinning, "
+        "post-install hooks, container base/privileges, and env/config drift (assemble Squad 4 / RUBICK)."
+    ]
+
+
+def scan_diff_shape(ctx: ScanContext, total_changed: int) -> list[str]:
+    if ctx.is_whole_repo:
+        return []
+    new_files = sum(1 for p in ctx.targets if ctx.changed_lines.get(p) is None)
+    is_large = total_changed >= LARGE_DIFF_LINES_THRESHOLD or (
+        len(ctx.targets) >= LARGE_DIFF_FILES_THRESHOLD and new_files >= LARGE_DIFF_NEW_FILES_THRESHOLD
+    )
+    if not is_large:
+        return []
+    return [
+        f"[DIFF SHAPE / AI-WAVE SIGNAL] ~{total_changed} changed line(s) across {len(ctx.targets)} file(s) "
+        f"({new_files} new/full). Check for duplicate helpers/wrappers, swallowed errors, over-mocked tests, "
+        "and consider Deep Mode or layer-by-layer review."
+    ]
 
 
 def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:

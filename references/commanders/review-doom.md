@@ -12,6 +12,7 @@ Immediately **DISCARD** any Stage 2 finding that matches these criteria:
 6. **Discard Out-of-Scope Legacy Complaints & High-Churn Brownfield Demands:** Delete warnings targeting untouched lines outside the current diff unless the new changes directly break them (*Whole-Repo Audit Exception:* when running in Whole-Repo Audit mode via `audit-all-lanes.md`, Rule 6's untouched-line ban is waived for Architectural Invariants [Laws 1–7], Security Boundaries, and Critical Fault/Resilience defects; discard only cosmetic nitpicks, trivial formatting, and minor legacy naming variations). Never delete a `SHADOW FIEND` history finding (a secret committed and later removed inside the reviewed range): the secret is still leaked. Also delete demands to: (a) reorder pre-existing untouched methods in an existing file, (b) reorder existing `case class`/DTO/struct fields (which breaks positional callers), (c) extract a new `@Inject()` service for a minor addition that fits an existing collaborator (which breaks existing `*Spec` unit tests), or (d) rewrite an entire legacy `match`/`if-else` method when the diff only adds a small surgical branch.
 7. **Deduplicate Overlapping Findings:** If multiple Heroes flag the same lines, consolidate them into a single precise point credited to the most specific Hero.
 8. **Discard Off-Purpose Redesigns:** Delete suggestions that change what the code is for (new features, an alternative design) rather than how it does what the manifest's **Purpose** says. Never discard a correctness or security finding under this rule.
+9. **Respect Prototype/Script Scope:** When the manifest sets `Review Scope: Prototype/Script`, discard multi-axis architecture, Law 5/6 naming/stepdown, and brownfield structure complaints; keep only **Correctness, Security, and Resource/Leak** findings.
 
 **Purpose Check (`GEM OF TRUE SIGHT`):** If the change does not do what its **Purpose** says, add a `🔴 BLOCKER` credited to `[GEM OF TRUE SIGHT]` naming the gap.
 
@@ -74,6 +75,7 @@ Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.m
 <summary>🔮 ORACLE · Routing Manifest (Files · Squads & Heroes)</summary>
 
 - **Purpose:** ...
+- **Review Scope:** ... *(include when Prototype/Script applies)*
 - **Re-Verify Round:** ... *(include only in Re-Verify Mode)*
 - **Affected Zones:** ...
 - **Preflight Signals:** ...
