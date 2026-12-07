@@ -95,9 +95,10 @@ Call `/defense-of-the-code` (or `/dotc`) followed by natural language in English
 > <details>
 > <summary>🔮 ORACLE · Routing Manifest (collapsed at footer)</summary>
 >
-> - **Purpose:** Add inbound billing webhook handler and outbound callback notifier
+> - **Purpose (`[stated]`):** Add inbound billing webhook handler and outbound callback notifier
 > - **Preflight Signals:** `2 files changed (+68/-4)`, Python, external HTTP touched
 > - **Assembled Squads:** Squad 1 (`EARTHSHAKER (Passive)`), Squad 2 (`ARC WARDEN (Passive)`), Squad 3 (`ABADDON (Passive)`), Squad 4 (`NYX ASSASSIN`)
+> - **Verification Basis:** Static diff across 2 files verified; test suite not run
 >
 > </details>
 

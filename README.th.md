@@ -95,9 +95,10 @@ curl -fsSL https://raw.githubusercontent.com/roticagas/defense-of-the-code/main/
 > <details>
 > <summary>🔮 ORACLE · Routing Manifest (พับไว้ท้ายรายงาน)</summary>
 >
-> - **Purpose:** Add inbound billing webhook handler and outbound callback notifier
+> - **Purpose (`[stated]`):** Add inbound billing webhook handler and outbound callback notifier
 > - **Preflight Signals:** `2 files changed (+68/-4)`, Python, external HTTP touched
 > - **Assembled Squads:** Squad 1 (`EARTHSHAKER (Passive)`), Squad 2 (`ARC WARDEN (Passive)`), Squad 3 (`ABADDON (Passive)`), Squad 4 (`NYX ASSASSIN`)
+> - **Verification Basis:** ตรวจ static diff ครบ 2 ไฟล์ (ไม่ได้รัน test suite)
 >
 > </details>
 

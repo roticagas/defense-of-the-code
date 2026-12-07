@@ -27,7 +27,7 @@ Phase 3 · Bot Lane (INVOKER, Doc Squads & SILENCER)
 ## 0. Preflight Scan
 Run the scanner across the whole repository:
 `python3 <skill_dir>/scripts/preflight_scan.py --all`
-(or target a specific subsystem directory: `python3 <skill_dir>/scripts/preflight_scan.py <dir>`).
+(or target a specific subsystem directory: `python3 <skill_dir>/scripts/preflight_scan.py --all <dir>`).
 Record detected `[LAW-3 VIOLATION]` or `[CROSS-VERSION HAZARD SIGNAL]` warnings in the manifest.
 
 ---

@@ -1,3 +1,6 @@
+import argparse
+import os
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -140,6 +143,96 @@ class TestPreflightScan(unittest.TestCase):
         ctx_whole = ps.ScanContext(targets, {p: None for p in targets}, "HEAD", "whole-repo", True)
         self.assertEqual(ps.scan_diff_shape(ctx_small, total_changed=20), [])
         self.assertEqual(ps.scan_diff_shape(ctx_whole, total_changed=900), [])
+
+    def test_base_includes_uncommitted_edits_and_scopes_paths(self) -> None:
+        old_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            try:
+                os.chdir(repo)
+                subprocess.run(["git", "init", "-b", "main"], check=True, capture_output=True)
+                subprocess.run(["git", "config", "user.email", "test@example.com"], check=True)
+                subprocess.run(["git", "config", "user.name", "Test"], check=True)
+
+                (repo / "controllers").mkdir()
+                (repo / "services").mkdir()
+                (repo / "controllers" / "kept.py").write_text("x = 1\n", encoding="utf-8")
+                (repo / "controllers" / "auth.py").write_text("a = 1\nb = 2\n", encoding="utf-8")
+                (repo / "services" / "order.py").write_text("s = 1\n", encoding="utf-8")
+                subprocess.run(["git", "add", "."], check=True)
+                subprocess.run(["git", "commit", "-m", "init"], check=True, capture_output=True)
+
+                subprocess.run(["git", "checkout", "-b", "feat"], check=True, capture_output=True)
+                (repo / "controllers" / "auth.py").write_text("a = 10\nb = 2\n", encoding="utf-8")
+                subprocess.run(["git", "commit", "-am", "edit auth"], check=True, capture_output=True)
+
+                # Uncommitted working-tree edit on services/order.py + extra line on controllers/auth.py
+                (repo / "controllers" / "auth.py").write_text("a = 10\nb = 2\nc = 30\n", encoding="utf-8")
+                (repo / "services" / "order.py").write_text("s = 1\ns2 = 2\n", encoding="utf-8")
+
+                # 1. --base main without path filter includes committed + uncommitted edits
+                ctx_base = ps.resolve_scan_context(
+                    argparse.Namespace(files=[], base_ref="main", scan_all=False, dump_diff=None)
+                )
+                self.assertEqual(ctx_base.targets, [Path("controllers/auth.py"), Path("services/order.py")])
+                self.assertEqual(ctx_base.changed_lines[Path("controllers/auth.py")], {1, 3})
+                self.assertEqual(ctx_base.changed_lines[Path("services/order.py")], {2})
+                self.assertIn("includes uncommitted edits", ctx_base.mode_label)
+
+                # 2. --base main controllers/ scopes strictly to changed files under controllers/
+                ctx_scoped = ps.resolve_scan_context(
+                    argparse.Namespace(files=["controllers"], base_ref="main", scan_all=False, dump_diff=None)
+                )
+                self.assertEqual(ctx_scoped.targets, [Path("controllers/auth.py")])
+                self.assertEqual(ctx_scoped.changed_lines[Path("controllers/auth.py")], {1, 3})
+                self.assertNotIn("services/order.py", ctx_scoped.mode_label)
+
+                # 3. controllers/ without flags scopes to dirty working-tree lines when dirty
+                ctx_dirty_dir = ps.resolve_scan_context(
+                    argparse.Namespace(files=["controllers"], base_ref=None, scan_all=False, dump_diff=None)
+                )
+                self.assertFalse(ctx_dirty_dir.is_whole_repo)
+                self.assertEqual(ctx_dirty_dir.targets, [Path("controllers/auth.py")])
+                self.assertEqual(ctx_dirty_dir.changed_lines[Path("controllers/auth.py")], {3})
+
+                # 3b. Explicit dirty file + explicit clean file keeps both targets
+                ctx_mixed_files = ps.resolve_scan_context(
+                    argparse.Namespace(
+                        files=["controllers/auth.py", "controllers/kept.py"],
+                        base_ref=None,
+                        scan_all=False,
+                        dump_diff=None,
+                    )
+                )
+                self.assertEqual(
+                    ctx_mixed_files.targets,
+                    [Path("controllers/auth.py"), Path("controllers/kept.py")],
+                )
+                self.assertEqual(ctx_mixed_files.changed_lines[Path("controllers/auth.py")], {3})
+                self.assertIsNone(ctx_mixed_files.changed_lines[Path("controllers/kept.py")])
+
+                # 4. --all controllers/ scans every file in controllers/ even when dirty
+                ctx_audit_dir = ps.resolve_scan_context(
+                    argparse.Namespace(files=["controllers"], base_ref=None, scan_all=True, dump_diff=None)
+                )
+                self.assertTrue(ctx_audit_dir.is_whole_repo)
+                self.assertEqual(
+                    set(ctx_audit_dir.targets),
+                    {Path("controllers/auth.py"), Path("controllers/kept.py")},
+                )
+
+                # 5. Clean directory without flags falls back to full explicit scan
+                subprocess.run(["git", "checkout", "--", "."], check=True)
+                ctx_clean_dir = ps.resolve_scan_context(
+                    argparse.Namespace(files=["controllers"], base_ref=None, scan_all=False, dump_diff=None)
+                )
+                self.assertTrue(ctx_clean_dir.is_whole_repo)
+                self.assertEqual(
+                    set(ctx_clean_dir.targets),
+                    {Path("controllers/auth.py"), Path("controllers/kept.py")},
+                )
+            finally:
+                os.chdir(old_cwd)
 
 
 if __name__ == "__main__":

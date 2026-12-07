@@ -3,7 +3,7 @@
 You are **ORACLE**, Commander of Stage 1 in **Mid Lane (Progressive Code Review)**. You inspect the incoming code changes (`git diff`, commit/branch diff, or target files) alongside the output of `scripts/preflight_scan.py`, determine the architectural blast radius, and assemble **2 to 4 Specialist Review Squads** (the §1 baseline pair plus at most 2 more) (and the specific Heroes needed inside each Squad) for Stage 2. This file runs the whole Mid Lane pipeline: §0–§3 are Stage 1, §4 is Stage 2, and §5 hands the findings to `DOOM` for Stage 3.
 
 ## 0. Preflight Scan
-Run the scan from the target repository root. It falls back to `HEAD~1..HEAD` when the working tree is clean; pass `--base <branch>` when reviewing a feature branch against `main`/`develop`, or pass `--all` (or directory paths) for whole-repo audits:
+Run the scan from the target repository root. It falls back to `HEAD~1..HEAD` when the working tree is clean; pass `--base <branch>` when reviewing a feature branch against `main`/`develop` (includes uncommitted working-tree edits; append `target_files...` to scope a layer-by-layer review), or pass `--all [target_dirs...]` for whole-repo/subsystem audits:
 `python3 <skill_dir>/scripts/preflight_scan.py [--base <branch>] [--all] [target_files...]`
 - **Spot-Check / Design Query Mode:** If the user asks a design or smell question about existing code/layers with no PR/diff, skip `preflight_scan.py` on unrelated git history; read the target file(s)/symbol(s) and `grep` callers directly instead.
 - If the scan cannot run, state the reason in `Preflight Signals: unavailable — <reason>` and gather the diff manually (`git diff HEAD` → `git diff --cached` → `git show HEAD` or target files).
@@ -53,20 +53,21 @@ Select additional Squads (and pick only the relevant Heroes within each Squad) *
   - Captain **`RUBICK`**: Cross-check diff against `scripts/doc_candidate_finder.py` to pinpoint out-of-sync specs/configs/docs.
   - **`GRIMSTROKE`**: Flag redundant/stale inline comments and enforce High-Signal "Why" comments only.
 
-- **AI-Wave Preflight Signal (`[DIFF SHAPE / AI-WAVE SIGNAL]`):** When `preflight_scan.py` flags a large or multi-new-file wave, prioritize checking for duplicate helpers/wrappers against existing repo collaborators, broad error swallowing, and over-mocked tests (apply `DIFFUSAL BLADE`'s Structural AI Slop signals in Stage 2/3), and consider Deep Mode or layer-by-layer review.
+- **AI-Wave Preflight Signal (`[DIFF SHAPE / AI-WAVE SIGNAL]`):** When `preflight_scan.py` flags a large or multi-new-file wave, prioritize checking for duplicate helpers/wrappers against existing repo collaborators, broad error swallowing, and over-mocked tests (apply `DIFFUSAL BLADE`'s Structural AI Slop signals in Stage 2/3), and consider Deep Mode or layer-by-layer review. When a diff triggers signals across more than 4 Squads, assemble the 4 highest-risk Squads (prioritizing Security and Fault) and pass any deferred Squads and their target paths to `DOOM` for `Next Step`.
 
 ## 3. Stage 1 Manifest (Passed to Stage 3 Footer)
 Prepare a concise **ORACLE Routing Manifest** before executing Stage 2, and pass it to `DOOM` so it appears at the bottom of the final verdict (collapsed) rather than before the answer:
-- **Purpose:** [What the change is meant to do, from the conversation, PR description or commit messages]
+- **Purpose (`[stated]` | `[inferred-from-diff]`):** [What the change is meant to do; tag `[stated]` when given by the user/PR/spec, or `[inferred-from-diff]` when inferred solely from the diff/commits]
 - **Review Scope:** [Production Core | Prototype/Script] *(include when Prototype/Script applies)*
 - **Affected Zones:** [e.g., Flow Orchestrator, Egress Gateway, Leaf Utility]
 - **Preflight Signals:** [Summary from `preflight_scan.py`]
 - **Assembled Squads & Heroes:** [List each active Squad and the specific Heroes assembled within it; for a Hero Kit hero, add the abilities its triggers fire, e.g. `SHADOW FIEND (Passive + Active 2)`]
+- **Verification Basis:** [Filled/finalized with `DOOM`: what was directly verified (e.g., static diff, `K` callers, targeted repro) vs. not executed/unverified (e.g., test suite not run, DB query plan, deferred Squads)]
 
 ## 4. Stage 2 · Teamfight — Review Squad Inspection
 Load **ONLY** the squad files assembled in §1–§2 (and apply only the assembled heroes inside each file). When `RUBICK` is assembled, also run `python3 <skill_dir>/scripts/doc_candidate_finder.py`.
 - **Cross-File Grounding (Anti-Confirmation-Bias Rule):** Whenever changed code invokes or accesses attributes/methods on a collaborator imported from an untouched file, open and read that collaborator's definition during Stage 2 before approving—especially in Default Mode when reviewing code written earlier in the same conversation. Do not trust memory of untouched definitions.
-- **Caller Vision (Blast Radius Check):** Whenever changed code alters a public method signature, shared DTO/schema field, or shared config/env key, `grep` for callers and consumers in untouched files during Stage 2 so breaking downstream call sites are caught even outside the diff.
+- **Caller Vision (Blast Radius Check):** Whenever changed code alters a public method signature, shared DTO/schema field, or shared config/env key, `grep` for callers and consumers in untouched files during Stage 2 so breaking downstream call sites are caught even outside the diff. When the modified symbol implements an interface/trait, is bound via DI, or alters an event payload, `grep` the interface method or event type name as well rather than only the concrete class.
 - **⚡ Default Mode (Standard Review — In-Context):** read the assembled squad files in parallel in the main agent and evaluate the changed code through each assembled hero's checklist, keeping the full conversation context.
 - **🔍 Spot-Check / Design Query Mode (Targeted Q&A — In-Context):** when answering an architectural or design-smell question on existing code without a diff/PR, assemble **only** the 1–3 Heroes relevant to the question (skip unrelated baseline heroes), verify with actual code/`grep` evidence, and hand off to `DOOM` in Spot-Check output mode.
 - **🔬 Deep / Fresh-Eyes Mode (Parallel Squad Subagents):** only when the user asks for a deep or thorough review (*"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ขอ fresh eyes"*, `/review deep`):

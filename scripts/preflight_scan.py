@@ -8,8 +8,9 @@ Preflight scanner for ORACLE & EARTHSHAKER:
 4. Flags verbose function/method names on newly added/modified lines as soft hints (Law 5: ~2-3 lexeme guideline),
    automatically skipping unit test files and test_* methods.
 
-Note: --base compares committed history only (<base>...HEAD) plus untracked files;
-uncommitted edits to tracked files are not included in that mode.
+Note: --base diffs from merge-base(<base>, HEAD) directly against the working tree, so both
+committed branch changes and uncommitted local edits (plus untracked files) are included;
+pass optional target paths alongside --base (or working-tree mode) to scope layer-by-layer reviews.
 """
 from __future__ import annotations
 
@@ -109,7 +110,12 @@ def main() -> None:
     ctx = resolve_scan_context(args)
 
     if not ctx.targets:
-        print("No target files detected via working tree, latest commit (HEAD~1..HEAD), or CLI args.")
+        if args.base_ref or args.files:
+            scope = f" under {', '.join(args.files)}" if args.files else ""
+            base_note = f" against '{args.base_ref}'" if args.base_ref else ""
+            print(f"No target files detected{base_note}{scope}.")
+        else:
+            print("No target files detected via working tree, latest commit (HEAD~1..HEAD), or CLI args.")
         sys.exit(0)
 
     if args.dump_diff:
@@ -133,21 +139,47 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--base", dest="base_ref", help="Compare against a base branch/ref (e.g., main, origin/develop)")
     parser.add_argument("--all", action="store_true", dest="scan_all", help="Scan entire repository/codebase (All-Lane Whole-Repo Audit mode)")
     parser.add_argument("--dump-diff", dest="dump_diff", help="Write unified diff snapshot to this file path")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.scan_all and args.base_ref:
+        parser.error("--all and --base cannot be combined.")
+    return args
 
 
 def resolve_scan_context(args: argparse.Namespace) -> ScanContext:
-    if args.files:
-        targets = resolve_cli_targets(args.files)
-        changed_lines: dict[Path, set[int] | None] = {p: None for p in targets}
-        is_whole_repo = any(Path(arg).is_dir() for arg in args.files)
-        return ScanContext(targets, changed_lines, "HEAD", "explicit CLI targets", is_whole_repo)
-
     if args.scan_all:
+        if args.files:
+            targets = resolve_cli_targets(args.files)
+            changed_lines: dict[Path, set[int] | None] = {p: None for p in targets}
+            label = f"subsystem audit (--all: {', '.join(args.files)})"
+            return ScanContext(targets, changed_lines, "HEAD", label, True)
         targets, changed_lines, diff_ref, mode_label = collect_repo_targets()
         return ScanContext(targets, changed_lines, diff_ref, mode_label, True)
 
-    targets, changed_lines, diff_ref, mode_label = collect_changed_targets(args.base_ref)
+    if args.base_ref:
+        targets, changed_lines, diff_ref, mode_label = collect_changed_targets(
+            args.base_ref, path_filters=args.files or None
+        )
+        return ScanContext(targets, changed_lines, diff_ref, mode_label, False)
+
+    if args.files:
+        targets, changed_lines, diff_ref, mode_label = collect_changed_targets(
+            None, path_filters=args.files, allow_head_fallback=False
+        )
+        if targets:
+            seen_resolved = {p.resolve() for p in targets}
+            for raw in args.files:
+                explicit_file = Path(raw)
+                if explicit_file.is_file() and explicit_file.resolve() not in seen_resolved:
+                    seen_resolved.add(explicit_file.resolve())
+                    targets.append(explicit_file)
+                    changed_lines[explicit_file] = None
+            return ScanContext(targets, changed_lines, diff_ref, mode_label, False)
+        targets = resolve_cli_targets(args.files)
+        changed_lines = {p: None for p in targets}
+        is_whole_repo = any(Path(arg).is_dir() for arg in args.files)
+        return ScanContext(targets, changed_lines, "HEAD", "explicit CLI targets", is_whole_repo)
+
+    targets, changed_lines, diff_ref, mode_label = collect_changed_targets(None)
     return ScanContext(targets, changed_lines, diff_ref, mode_label, False)
 
 
@@ -233,17 +265,34 @@ def collect_repo_targets() -> tuple[list[Path], dict[Path, set[int] | None], str
     return files, changed_lines, diff_ref, mode_label
 
 
-def collect_changed_targets(base_ref: str | None = None) -> tuple[list[Path], dict[Path, set[int] | None], str, str]:
+def collect_changed_targets(
+    base_ref: str | None = None,
+    path_filters: list[str] | None = None,
+    allow_head_fallback: bool = True,
+) -> tuple[list[Path], dict[Path, set[int] | None], str, str]:
     if base_ref:
-        if not run_git(["merge-base", base_ref, "HEAD"]).strip():
+        merge_base = run_git(["merge-base", base_ref, "HEAD"]).strip()
+        if not merge_base:
             sys.exit(
                 f"Error: no merge base between '{base_ref}' and HEAD. "
                 f"Check the ref exists locally (e.g. origin/{base_ref}) and the clone is not shallow."
             )
-        diff_ref = f"{base_ref}...HEAD"
-        mode_label = f"branch diff ({diff_ref})"
+        diff_ref = merge_base
         tracked_out = run_git(["diff", "--name-only", diff_ref])
         untracked_out = run_git(["ls-files", "--others", "--exclude-standard"])
+        dirty_in_scope = [
+            d
+            for raw in run_git(["diff", "--name-only", "HEAD"]).splitlines()
+            if (d := raw.strip())
+            and Path(d).is_file()
+            and (not path_filters or matches_cli_paths(Path(d), path_filters))
+        ]
+        if dirty_in_scope:
+            sample = ", ".join(dirty_in_scope[:3])
+            extra = f" +{len(dirty_in_scope) - 3} more" if len(dirty_in_scope) > 3 else ""
+            mode_label = f"branch diff vs {base_ref} (includes uncommitted edits: {sample}{extra})"
+        else:
+            mode_label = f"branch diff ({base_ref}...HEAD)"
     else:
         tracked_out = run_git(["diff", "--name-only", "HEAD"])
         diff_ref = "HEAD"
@@ -257,7 +306,7 @@ def collect_changed_targets(base_ref: str | None = None) -> tuple[list[Path], di
 
         untracked_out = run_git(["ls-files", "--others", "--exclude-standard"])
 
-        if not tracked_out.strip() and not untracked_out.strip():
+        if allow_head_fallback and not tracked_out.strip() and not untracked_out.strip():
             tracked_out = run_git(["diff", "--name-only", "HEAD~1", "HEAD"])
             if tracked_out.strip():
                 diff_ref = "HEAD~1..HEAD"
@@ -269,19 +318,31 @@ def collect_changed_targets(base_ref: str | None = None) -> tuple[list[Path], di
 
     for line in tracked_out.splitlines():
         p = Path(line.strip())
-        if p.is_file() and p not in seen:
+        if p.is_file() and p not in seen and (not path_filters or matches_cli_paths(p, path_filters)):
             seen.add(p)
             files.append(p)
             changed_lines[p] = parse_modified_lines(p, diff_ref)
 
     for line in untracked_out.splitlines():
         p = Path(line.strip())
-        if p.is_file() and p not in seen:
+        if p.is_file() and p not in seen and (not path_filters or matches_cli_paths(p, path_filters)):
             seen.add(p)
             files.append(p)
             changed_lines[p] = None
 
+    if path_filters:
+        mode_label = f"{mode_label} [scoped: {', '.join(path_filters)}]"
+
     return files, changed_lines, diff_ref, mode_label
+
+
+def matches_cli_paths(candidate: Path, cli_paths: list[str]) -> bool:
+    cand_resolved = candidate.resolve()
+    for raw in cli_paths:
+        target_resolved = Path(raw).resolve()
+        if cand_resolved == target_resolved or target_resolved in cand_resolved.parents:
+            return True
+    return False
 
 
 def run_git(args: list[str]) -> str:

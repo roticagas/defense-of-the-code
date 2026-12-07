@@ -39,10 +39,11 @@ Concrete examples of validated outputs from each lane (showing `DOOM`'s Verifica
 <details>
 <summary>🔮 ORACLE · Routing Manifest (Files · Squads & Heroes)</summary>
 
-- **Purpose:** Add inbound billing webhook handler and outbound callback notifier
+- **Purpose (`[stated]`):** Add inbound billing webhook handler and outbound callback notifier
 - **Affected Zones:** Ingress Webhook Handler, Egress HTTP Client
 - **Preflight Signals:** `2 files changed (+68/-4)`, Python, external HTTP touched
 - **Assembled Squads & Heroes:** Squad 1 (`EARTHSHAKER (Passive)`), Squad 2 (`ARC WARDEN (Passive)`, `FACELESS VOID (Passive)`), Squad 3 (`ABADDON (Passive)`), Squad 4 (`NYX ASSASSIN`)
+- **Verification Basis:** Static diff across 2 files & collaborator contracts verified; test suite not run
 
 </details>
 
