@@ -5,7 +5,7 @@
 </div>
 
 <p align="center">
-  <a href="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml"><img src="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml/badge.svg" alt="Validate Skill"></a>
+  <a href="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml"><img src="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml/badge.svg?branch=main" alt="Validate Skill"></a>
   <img src="https://img.shields.io/badge/version-2.1.0-blue" alt="Version 2.1.0">
   <img src="https://img.shields.io/badge/platforms-Antigravity%20%7C%20Claude%20Code-black" alt="Platforms: Antigravity | Claude Code">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
