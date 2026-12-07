@@ -66,6 +66,8 @@ def run_all_checks(root: Path) -> list[ValidationIssue]:
         *check_inventory_slots(root),
         *check_cross_lane_refs(root),
         *check_slash_commands(root),
+        *check_hero_kits(root),
+        *check_prompt_hygiene(root),
     ]
 
 
@@ -255,6 +257,53 @@ def check_slash_commands(root: Path) -> list[ValidationIssue]:
                     ValidationIssue("SLASH_CMD", "SKILL.md", f"Lane Routing explicit command list missing '{cmd}'")
                 )
 
+    return issues
+
+
+def check_hero_kits(root: Path) -> list[ValidationIssue]:
+    issues: list[ValidationIssue] = []
+    squad_files = sorted((root / "references" / "heroes").glob("*-squads/squad-*.md"))
+    for squad_file in squad_files:
+        text = squad_file.read_text(encoding="utf-8")
+        matches = list(HERO_HEADER_RE.finditer(text))
+        for idx, match in enumerate(matches):
+            hero_name = match.group(1).strip()
+            start = match.end()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(text)
+            section = text[start:end]
+            if "### Kit" not in section:
+                continue
+            rel_path = str(squad_file.relative_to(root))
+            passives = re.findall(r"^- \*\*🟢 Passive\b", section, re.MULTILINE)
+            actives = re.findall(r"^- \*\*🔵 Active\b.*$", section, re.MULTILINE)
+            ultimates = re.findall(r"^- \*\*🟣 Ultimate\b.*$", section, re.MULTILINE)
+            if len(passives) != 1:
+                issues.append(ValidationIssue("HERO_KIT", rel_path, f"{hero_name}: expected 1 Passive, found {len(passives)}"))
+            if not 1 <= len(actives) <= 3:
+                issues.append(ValidationIssue("HERO_KIT", rel_path, f"{hero_name}: expected 1–3 Actives, found {len(actives)}"))
+            if len(ultimates) > 1:
+                issues.append(ValidationIssue("HERO_KIT", rel_path, f"{hero_name}: expected 0–1 Ultimate, found {len(ultimates)}"))
+            for line in actives + ultimates:
+                if "*trigger:" not in line:
+                    issues.append(ValidationIssue("HERO_KIT", rel_path, f"{hero_name}: Active/Ultimate missing '*trigger:' clause"))
+    return issues
+
+
+def check_prompt_hygiene(root: Path) -> list[ValidationIssue]:
+    issues: list[ValidationIssue] = []
+    md_files = [
+        p
+        for p in [root / "SKILL.md", root / "README.md", *sorted((root / "references").rglob("*.md"))]
+        if p.is_file()
+    ]
+    for md_path in md_files:
+        text = md_path.read_text(encoding="utf-8")
+        cleaned = INLINE_CODE_RE.sub("", FENCED_BLOCK_RE.sub("", text))
+        rel_path = str(md_path.relative_to(root))
+        if "$\\rightarrow$" in cleaned:
+            issues.append(ValidationIssue("PROMPT_HYGIENE", rel_path, "Use Unicode '→' instead of LaTeX '$\\rightarrow$'"))
+        if "$N$" in cleaned:
+            issues.append(ValidationIssue("PROMPT_HYGIENE", rel_path, "Use backticked '`N`' instead of LaTeX '$N$'"))
     return issues
 
 

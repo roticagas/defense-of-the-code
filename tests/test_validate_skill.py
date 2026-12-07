@@ -65,6 +65,22 @@ class TestValidateSkill(unittest.TestCase):
             self.assertTrue(any("/audit" in d for d in details))
             self.assertTrue(any("anchor not found" in d for d in details))
 
+    def test_detects_invalid_hero_kit_and_latex_hygiene(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            squad_dir = root / "references" / "heroes" / "review-squads"
+            squad_dir.mkdir(parents=True)
+            (squad_dir / "squad-1-topology.md").write_text(
+                "## EARTHSHAKER — Captain\n\n### Kit\n- **🔵 Active 1 — Fissure:** missing trigger.\n",
+                encoding="utf-8",
+            )
+            (root / "SKILL.md").write_text("Flow A $\\rightarrow$ B for node $N$.\n", encoding="utf-8")
+            kit_issues = vs.check_hero_kits(root)
+            self.assertTrue(any("expected 1 Passive" in i.detail for i in kit_issues))
+            self.assertTrue(any("missing '*trigger:'" in i.detail for i in kit_issues))
+            hygiene_issues = vs.check_prompt_hygiene(root)
+            self.assertEqual(len(hygiene_issues), 2)
+
     def test_real_repo_passes_all_checks(self) -> None:
         issues = vs.run_all_checks(REPO_ROOT)
         self.assertEqual(issues, [], f"Unexpected validation issues: {issues}")

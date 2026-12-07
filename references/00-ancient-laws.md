@@ -26,7 +26,7 @@ These 7 principles define the architectural invariants of the codebase. Every re
 
 ## Law 4: Subgraph State Isolation & Explicit Context Injection
 - **Zero Sequential Coupling:** No module, service, or UI view/controller may rely on hidden global singletons or implicit state mutated by prior execution steps (`Steps 1..N-1`).
-- **Explicit Context Injection:** Every component must declare its required state context explicitly at its entry interface (e.g., constructor injection, explicit state parameters, or `self` context struct) so any arbitrary node $N$ in the execution graph can be instantiated, tested, or executed in complete isolation.
+- **Explicit Context Injection:** Every component must declare its required state context explicitly at its entry interface (e.g., constructor injection, explicit state parameters, or `self` context struct) so any arbitrary node `N` in the execution graph can be instantiated, tested, or executed in complete isolation.
 
 ## Law 5: Lexical Conciseness (~2–3 Lexemes) & Idiomatic Casing Hierarchy
 - **Lexical Conciseness Guideline:** Aim for function, method, and variable identifiers composed of **roughly 2 to 3 core lexemes (words)**. Treat >3 core words as a *Single-Responsibility smell detector* rather than a rigid cap: if an identifier is verbose because the function performs multiple tasks, decompose the function; if 4 words are required for domain precision (or test scenario descriptions), permit them.

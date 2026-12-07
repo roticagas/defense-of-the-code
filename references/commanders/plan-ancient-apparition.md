@@ -27,14 +27,14 @@ Follow **Inverted Pyramid + Flow Order** so the user can scan the answer first a
 > **TL;DR:** [1–2 sentences: overall architectural verdict + key decision or confirmation needed, if any]
 
 ### 🧭 1. Orthogonal Module Partitioning & Placement (`DARK SEER` / `TREANT PROTECTOR`)
-A `Axis | Responsibility | File/Module` table ordered **top-down by request/data flow** (Ingress $\rightarrow$ UseCase/Core $\rightarrow$ Egress $\rightarrow$ Tests), plus a short Mermaid flowchart for Standard Feature scope and above (a 1-line placement statement suffices for a Surgical Edit), and any stateless Leaf Utilities (`Fan-Out = 0`).
+A `Axis | Responsibility | File/Module` table ordered **top-down by request/data flow** (Ingress → UseCase/Core → Egress → Tests), plus a short Mermaid flowchart for Standard Feature scope and above (a 1-line placement statement suffices for a Surgical Edit), and any stateless Leaf Utilities (`Fan-Out = 0`).
 
 ### 📝 2. Linear Stepdown Skeleton, Schemas & Wire Contracts (`KUNKKA` / `TINY` / `LONE DRUID`)
 File/class/schema skeleton ordered in the **same flow sequence as Part 1**, with the `public` orchestrator at the top and `private` helpers ordered in `1 -> 2 -> 3` execution sequence using concise `~2–3` lexeme identifiers. Method bodies are stubs, not full implementation — only data-class/schema field lists and wire response envelopes show real content.
 
 ### 🧪 3. State Isolation, Resilience & Rollout Contract (`ENIGMA` / `DISRUPTOR` / `CHAOS KNIGHT` / `VIPER` / `UNDERLORD`)
 Short sub-bullets (1 line per concern, omitting sub-bullets that were not assembled):
-- **Isolation & Tests:** Explicit state context and mockable boundaries to test Node $N$ in isolation.
+- **Isolation & Tests:** Explicit state context and mockable boundaries to test Node `N` in isolation.
 - **Resilience / Concurrency / Auth / Rollout:** Only the applicable policies.
 
 ### ❄️ SHATTERED (Purged Over-Engineering)

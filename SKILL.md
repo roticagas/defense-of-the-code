@@ -31,24 +31,24 @@ Before pushing any lane, read and internalize the 7 architectural laws in:
 
 ## The 3 Lanes (Natural Language Intent Routing)
 
-Every lane follows a symmetrical 3-stage pipeline: **Stage 1 · Assemble — Lane Commander (Router) $\rightarrow$ Stage 2 · Teamfight — Specialist Multi-Squads (`1 Squad = 1 File`) $\rightarrow$ Stage 3 · Deny — Final Filter (Arbiter)**, with **zero hero overlap** across all 3 lanes (48 unique heroes across 14 squads).
+Every lane follows a symmetrical 3-stage pipeline: **Stage 1 · Assemble — Lane Commander (Router) → Stage 2 · Teamfight — Specialist Multi-Squads (`1 Squad = 1 File`) → Stage 3 · Deny — Final Filter (Arbiter)**, with **zero hero overlap** across all 3 lanes (48 unique heroes across 14 squads).
 
 When the user invokes `/defense-of-the-code <natural language request>` (or `/dotc <natural language request>`), infer the lane from their conversational phrasing:
-- **🔨 Top Lane — Plan / Blueprint Intent** (e.g., *"ช่วยออกแบบหน่อย"*, *"วางแผนโค้ดต่อจากที่คุยกัน"*, *"ออกแบบโครงสร้าง"*, `/blueprint`) $\rightarrow$ Led by **`ELDER TITAN`**.
-- **🔮 Mid Lane (⚡ Default) — Standard Review Intent** (e.g., *"รีวิวโค้ดให้หน่อย"*, *"เช็ค PR นี้ที"*, *"ตรวจไฟล์ที่เพิ่งแก้"*, `/review`) $\rightarrow$ Led by **`ORACLE`** (In-Context Squads).
-- **🔮 Mid Lane (🔍 Spot-Check) — Design Query / Smell Check Intent** (e.g., *"ตรงนี้แปลกไหม"*, *"command เรียกกันเองได้ไหม"*, *"วิเคราะห์ฟังก์ชันนี้หน่อย"*) $\rightarrow$ Led by **`ORACLE`** (Targeted Heroes, no PR diff required).
-- **🔮 Mid Lane (🔬 Deep) — Deep / Fresh-Eyes Review Intent** (e.g., *"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ตรวจลึกๆ ทุกจุด"*, *"fresh eyes"*, `/review deep`) $\rightarrow$ Led by **`ORACLE`** (Parallel Squad Subagents).
-- **📖 Bot Lane — Documentation & Sync Intent** (e.g., *"เขียน doc"*, *"อัปเดตเอกสารตามโค้ด"*, *"สรุป PR"*, *"วาด diagram"*, *"เขียน ADR"*, *"ตรวจ/รีวิวเอกสาร (โครงสร้าง, หัวข้อ, สารบัญ)"*, `/doc`) $\rightarrow$ Led by **`INVOKER`**.
-- **⚔️ All-Lane — Whole-Repo Architecture & Health Audit Intent** (e.g., *"รีวิวทั้ง repo"*, *"ตรวจทั้งโปรเจกต์"*, *"วิเคราะห์ทั้งระบบ 3 เลน"*, *"audit codebase"*, `/audit`) $\rightarrow$ Runs the 3-Lane Sequential Pipeline (Top $\rightarrow$ Mid $\rightarrow$ Bot) led by **`audit-all-lanes.md`** ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)).
+- **🔨 Top Lane — Plan / Blueprint Intent** (e.g., *"ช่วยออกแบบหน่อย"*, *"วางแผนโค้ดต่อจากที่คุยกัน"*, *"ออกแบบโครงสร้าง"*, `/blueprint`) → Led by **`ELDER TITAN`**.
+- **🔮 Mid Lane (⚡ Default) — Standard Review Intent** (e.g., *"รีวิวโค้ดให้หน่อย"*, *"เช็ค PR นี้ที"*, *"ตรวจไฟล์ที่เพิ่งแก้"*, `/review`) → Led by **`ORACLE`** (In-Context Squads).
+- **🔮 Mid Lane (🔍 Spot-Check) — Design Query / Smell Check Intent** (e.g., *"ตรงนี้แปลกไหม"*, *"command เรียกกันเองได้ไหม"*, *"วิเคราะห์ฟังก์ชันนี้หน่อย"*) → Led by **`ORACLE`** (Targeted Heroes, no PR diff required).
+- **🔮 Mid Lane (🔬 Deep) — Deep / Fresh-Eyes Review Intent** (e.g., *"รีวิวละเอียด"*, *"รีวิวแบบเข้มๆ"*, *"ตรวจลึกๆ ทุกจุด"*, *"fresh eyes"*, `/review deep`) → Led by **`ORACLE`** (Parallel Squad Subagents).
+- **📖 Bot Lane — Documentation & Sync Intent** (e.g., *"เขียน doc"*, *"อัปเดตเอกสารตามโค้ด"*, *"สรุป PR"*, *"วาด diagram"*, *"เขียน ADR"*, *"ตรวจ/รีวิวเอกสาร (โครงสร้าง, หัวข้อ, สารบัญ)"*, `/doc`) → Led by **`INVOKER`**.
+- **⚔️ All-Lane — Whole-Repo Architecture & Health Audit Intent** (e.g., *"รีวิวทั้ง repo"*, *"ตรวจทั้งโปรเจกต์"*, *"วิเคราะห์ทั้งระบบ 3 เลน"*, *"audit codebase"*, `/audit`) → Runs the 3-Lane Sequential Pipeline (Top → Mid → Bot) led by **`audit-all-lanes.md`** ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)).
 
 #### Lane Routing (when phrasing alone is not enough)
 1. **Target decides first:**
-   - Whole repository, entire project health, or running all 3 lanes together (*"รีวิวทั้ง repo"*, *"ตรวจทั้งโปรเจกต์"*, *"3 เลน"*, `/audit`) $\rightarrow$ All-Lane Audit ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)).
-   - A diff, PR, branch or source files to review $\rightarrow$ Mid Lane, even when every changed file is `.md` (ORACLE has a spec-only baseline for that). Writing about a PR (*"สรุป PR"*) stays Bot Lane.
-   - A design question or spot-check on existing code/architecture (*"ตรงนี้แปลกไหม"*, *"ควรแยกไหม"*, *"วิเคราะห์ ... หน่อย"*) with no diff/PR $\rightarrow$ Mid Lane (Spot-Check Mode).
-   - Agent instruction files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, a skill's `references/`) are the agent's code $\rightarrow$ Mid Lane.
-   - Any other standalone document (`.md`, `docs/`, spec) or a request about a document's structure, headings or table of contents $\rightarrow$ Bot Lane (a verb like *"รีวิว"* or *"ตรวจ"* does not move it to Mid Lane).
-   - *"ออกแบบ/วางแผน"* before code exists $\rightarrow$ Top Lane.
+   - Whole repository, entire project health, or running all 3 lanes together (*"รีวิวทั้ง repo"*, *"ตรวจทั้งโปรเจกต์"*, *"3 เลน"*, `/audit`) → All-Lane Audit ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)).
+   - A diff, PR, branch or source files to review → Mid Lane, even when every changed file is `.md` (ORACLE has a spec-only baseline for that). Writing about a PR (*"สรุป PR"*) stays Bot Lane.
+   - A design question or spot-check on existing code/architecture (*"ตรงนี้แปลกไหม"*, *"ควรแยกไหม"*, *"วิเคราะห์ ... หน่อย"*) with no diff/PR → Mid Lane (Spot-Check Mode).
+   - Agent instruction files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, a skill's `references/`) are the agent's code → Mid Lane.
+   - Any other standalone document (`.md`, `docs/`, spec) or a request about a document's structure, headings or table of contents → Bot Lane (a verb like *"รีวิว"* or *"ตรวจ"* does not move it to Mid Lane).
+   - *"ออกแบบ/วางแผน"* before code exists → Top Lane.
 2. **Ask only if two or more lanes still fit** (e.g., *"เช็คว่า doc ตรงกับโค้ดไหม"* — document structure vs. code drift). Ask **one** question with 2–3 options, recommended option first, each stating what it does and which lane runs it. Do not start any lane until answered.
    - **How to ask (platform-neutral):** write the question as plain text with numbered options in the user's language and wait for the reply; if the host offers a structured question tool (e.g., `AskUserQuestion` in Claude Code), it may be used instead. Never depend on a tool that only one platform provides.
    - **If the user cannot be asked** (non-interactive or headless run): run the recommended option and state the assumed lane in the first line of the output.
@@ -72,10 +72,10 @@ An **item** is a procedure a Lane Commander buys and either uses itself or hands
 | 📘 **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](./references/items/tome-of-knowledge.md)) | `ANCIENT APPARITION`, `DOOM`, `SILENCER` | Non-trivial Stage 3 outputs with real stress points, intent checks, systemic takeaways, or knowledge gaps |
 | 🔹 **`AGHANIM'S SHARD`** ([aghanims-shard.md](./references/items/aghanims-shard.md)) *(slot-free)* | `ELDER TITAN`, `ORACLE`, `INVOKER` | When `.dotc/system-invariants.md` exists in the repo, or during All-Lane Audit |
 
-#### Hero Kit (Pilot: `CRYSTAL MAIDEN`, `ENCHANTRESS`, `SHADOW FIEND`)
-A converted hero's rules are grouped by **when they run**: the 🟢 **Passive** applies every time the hero is assembled; each 🔵 **Active** and the 🟣 **Ultimate** run only when the trigger they name is present in the input. In the manifest, list each hero with the abilities it triggered, e.g. `SHADOW FIEND (Passive + Active 2)`. Heroes not yet converted keep their numbered rule list, and every rule in it applies whenever the hero is assembled.
+#### Hero Kit (Trigger-Gated Rules)
+Heroes with a `### Kit` section group rules by **when they run**: 🟢 **Passive** always runs; 🔵 **Active** and 🟣 **Ultimate** run only when their named trigger appears in the input (list triggered abilities in the manifest, e.g. `SHADOW FIEND (Passive + Active 2)`). Heroes with numbered checklists run every rule when assembled.
 
-> **Changing the skill itself** (adding or retiring a hero, an item or a Hero Kit ability): read [authoring.md](./references/authoring.md) first.
+> **Modifying the skill** (heroes, items, Hero Kits): read [authoring.md](./references/authoring.md) first.
 
 ---
 
@@ -87,7 +87,7 @@ Once the lane is fixed, read its Stage 1 commander file first. It holds the lane
 | 🔨 **Top Lane — Architectural Blueprint** | `ELDER TITAN` ([plan-elder-titan.md](./references/commanders/plan-elder-titan.md)) | 4 Plan Squads (`references/heroes/plan-squads/`) | `ANCIENT APPARITION` ([plan-ancient-apparition.md](./references/commanders/plan-ancient-apparition.md)) |
 | 🔮 **Mid Lane — Progressive Code Review** | `ORACLE` ([review-oracle.md](./references/commanders/review-oracle.md)) | 6 Review Squads (`references/heroes/review-squads/`), Default / Spot-Check / Deep / Re-Verify | `DOOM` ([review-doom.md](./references/commanders/review-doom.md)) |
 | 📖 **Bot Lane — Documentation & Knowledge Sync** | `INVOKER` ([doc-invoker.md](./references/commanders/doc-invoker.md)) | 4 Doc Squads (`references/heroes/doc-squads/`) | `SILENCER` ([doc-silencer.md](./references/commanders/doc-silencer.md)) |
-| ⚔️ **All-Lane — Whole-Repo Health Audit** | `audit-all-lanes.md` ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)) | Top $\rightarrow$ Mid $\rightarrow$ Bot (3-Phase Sequential Pipeline) | `DOOM` + `SILENCER` |
+| ⚔️ **All-Lane — Whole-Repo Health Audit** | `audit-all-lanes.md` ([audit-all-lanes.md](./references/commanders/audit-all-lanes.md)) | Top → Mid → Bot (3-Phase Sequential Pipeline) | `DOOM` + `SILENCER` |
 
 > **Strict Read-Only Guard (Mid Lane):** During code review, NEVER modify or overwrite any target project files automatically. Present `DOOM`'s verdict and wait for the user to explicitly specify which findings to apply.
 >

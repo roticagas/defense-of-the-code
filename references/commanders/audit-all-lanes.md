@@ -52,7 +52,7 @@ Instead of planning a forward feature, ELDER TITAN performs **Reverse Architectu
 ---
 
 ## Phase 2 · Mid Lane: Architectural & Code Quality Audit
-Commander: **`ORACLE`** ([review-oracle.md](./review-oracle.md)) $\rightarrow$ Arbiter: **`DOOM`** ([review-doom.md](./review-doom.md))  
+Commander: **`ORACLE`** ([review-oracle.md](./review-oracle.md)) → Arbiter: **`DOOM`** ([review-doom.md](./review-doom.md))  
 Assembled Squads: **Review Squad 1** (`EARTHSHAKER`), **Squad 2** (`ARC WARDEN`, `FACELESS VOID`), **Squad 3** (`WRAITH KING`, `WEAVER`), and **Squad 4** (`TEMPLAR ASSASSIN`, `SHADOW FIEND`).
 
 Evaluate the codebase against the 7 Ancient Laws and the Phase 1 Invariants Baseline:
@@ -68,7 +68,7 @@ Evaluate the codebase against the 7 Ancient Laws and the Phase 1 Invariants Base
 ---
 
 ## Phase 3 · Bot Lane: Knowledge & Spec Drift Radar
-Commander: **`INVOKER`** ([doc-invoker.md](./doc-invoker.md)) $\rightarrow$ Arbiter: **`SILENCER`** ([doc-silencer.md](./doc-silencer.md))  
+Commander: **`INVOKER`** ([doc-invoker.md](./doc-invoker.md)) → Arbiter: **`SILENCER`** ([doc-silencer.md](./doc-silencer.md))  
 Assembled Squads: **Doc Squad 1** (`KEEPER OF THE LIGHT`, `VOID SPIRIT`), **Doc Squad 2** (`WARLOCK`), and **Doc Squad 3** (`CHEN`).
 
 Compare the Phase 1 Invariants Baseline and Phase 2 Audit Findings against existing project documentation:

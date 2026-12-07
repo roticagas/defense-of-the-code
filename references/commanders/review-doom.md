@@ -30,7 +30,7 @@ Stage 2 heroes judge the diff against a checklist; DOOM checks that each survivi
 ## Final Verdict Output Format
 Present the surviving findings in the **user's conversation language** (keeping technical terms and code identifiers in English), concise and direct. Buy **`DIFFUSAL BLADE`** ([diffusal-blade.md](../items/diffusal-blade.md)): keep explanations crisp and free of pedagogical lecturing, filler, or dual-language echoes.
 
-Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/execution flow or file** (Ingress $\rightarrow$ UseCase/Domain $\rightarrow$ Egress $\rightarrow$ Tests) rather than by hero category so the user can read top-to-bottom without jumping.
+Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/execution flow or file** (Ingress → UseCase/Domain → Egress → Tests) rather than by hero category so the user can read top-to-bottom without jumping.
 
 **Spot-Check / Design Query Mode (no PR/diff):**
 - Do **NOT** emit `🟢 APPROVED · THE ANCIENT STANDS` or a PR Summary Table.

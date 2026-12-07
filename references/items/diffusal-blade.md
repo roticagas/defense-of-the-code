@@ -37,4 +37,4 @@ If a sentence or phrase does not specify:
 2. **Technical delta** (what specifically changed)
 3. **Actionable caller instructions** (what the engineer or caller must do)
 
-...and instead explains basic theory, tells a narrative backstory, or justifies administrative policy $\rightarrow$ **PURGE IT**.
+...and instead explains basic theory, tells a narrative backstory, or justifies administrative policy → **PURGE IT**.

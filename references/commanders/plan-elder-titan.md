@@ -17,12 +17,12 @@ Select **only** the Squads and Heroes needed for this task:
 
 - **🪨 Plan Squad 1: Topology & Skeleton ([`squad-1-topology.md`](../heroes/plan-squads/squad-1-topology.md)):**
   - Captain **`DARK SEER`** — *Mandatory for new modules/flows:* 4-Axis + Core Orthogonal Partitioning, Acyclic DAG Topology, and Pure Leaf Utilities (`Fan-Out = 0`).
-  - **`KUNKKA`** — *Mandatory:* Linear Stepdown Skeleton (`public` entry at top $\rightarrow$ `1 -> 2 -> 3` `private` helpers) and concise `~2–3` lexeme naming. When designing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `KUNKKA` and `TINY`.
+  - **`KUNKKA`** — *Mandatory:* Linear Stepdown Skeleton (`public` entry at top → `1 -> 2 -> 3` `private` helpers) and concise `~2–3` lexeme naming. When designing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `KUNKKA` and `TINY`.
   - **`TREANT PROTECTOR`** — *Assemble for Brownfield / Existing Codebases:* Surgical integration strategy (reuse existing axis collaborators, avoid breaking `*Spec` unit tests via constructor churn).
 
 - **⚡ Plan Squad 2: Domain, Data & Contracts ([`squad-2-domain.md`](../heroes/plan-squads/squad-2-domain.md)):**
   - Captain **`TINY`** — *Assemble when DB schemas, DTOs, or wire payloads change:* Schema-first domain modeling and Cross-Layer Structural Symmetry.
-  - **`ENIGMA`** — *Mandatory for standard+ features:* Subgraph State Isolation & Testability Contract (explicit inputs so Node $N$ runs/tests in isolation).
+  - **`ENIGMA`** — *Mandatory for standard+ features:* Subgraph State Isolation & Testability Contract (explicit inputs so Node `N` runs/tests in isolation).
   - **`LONE DRUID`** — *Assemble when touching legacy/v1 routes or shared gatekeepers:* Dual-stack wire contract isolation and explicit negative-path error envelopes (`400`/`401`/`403`/`429`/`500`).
 
 - **👑 Plan Squad 3: Resilience & Concurrency ([`squad-3-resilience.md`](../heroes/plan-squads/squad-3-resilience.md)) — Assemble IF external I/O, retries, batching, or concurrent workers are involved:**

@@ -26,7 +26,7 @@ After presenting or writing the documentation (deliverable or file summary first
 - **`<claim>`:** `<why it could not be verified>` (e.g., `env var PAYMENT_TIMEOUT_MS: not read anywhere in src/`)
 
 ### 🔒 MASKED (Secrets & Personal Data Replaced)
-- **`<section>`:** `<kind of value>` $\rightarrow$ `<placeholder used>` (never repeat the original value)
+- **`<section>`:** `<kind of value>` → `<placeholder used>` (never repeat the original value)
 
 ### ❓ QUESTIONED (Purpose Unclear)
 - **`<section>`:** What will the reader do with this? *(Best guess: `<guess>`)*
