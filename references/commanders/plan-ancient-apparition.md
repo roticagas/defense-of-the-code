@@ -35,7 +35,9 @@ File/class/schema skeleton ordered in the **same flow sequence as Part 1**, with
 ### 🧪 3. State Isolation, Resilience & Rollout Contract (`ENIGMA` / `DISRUPTOR` / `CHAOS KNIGHT` / `VIPER` / `UNDERLORD`)
 Short sub-bullets (1 line per concern, omitting sub-bullets that were not assembled):
 - **Isolation & Tests:** Explicit state context and mockable boundaries to test Node `N` in isolation.
+- **Key Test Cases:** *(Standard+ scope; omit on Surgical Edits)* 3–5 concise `Given -> When -> Expect` scenarios covering happy path, boundary/invalid input, and failure envelopes.
 - **Resilience / Concurrency / Auth / Rollout:** Only the applicable policies.
+- **Implementation Slices:** *(Large / Cross-Boundary scope only; omit otherwise)* Ordered vertical slices (`PR 1 → PR 2 → ...`), each delivering an end-to-end testable increment.
 
 ### ❄️ SHATTERED (Purged Over-Engineering)
 One short line per element removed by checklist item 1 or 6, or refactored by item 2 — `<element> — <reason>` (e.g., `PaymentStrategy interface — single implementation, no second provider planned`). Omit this section entirely if nothing was purged; never invent filler.
@@ -53,4 +55,4 @@ Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.m
 
 </details>
 
-Wait for user confirmation before writing full implementation code.
+Wait for user confirmation before writing full implementation code. On **Standard** or **Large / Cross-Boundary** blueprints, also offer to save the confirmed blueprint to `.dotc/specs/<feature>.md` if the user wants cross-session continuity or spec-drift tracking during `/review`.

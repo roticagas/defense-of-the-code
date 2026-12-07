@@ -64,7 +64,7 @@ An **item** is a procedure a Lane Commander buys and either uses itself or hands
 | Item | Bought by | Condition |
 | :--- | :--- | :--- |
 | 💠 **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](./references/items/gem-of-true-sight.md)) | `ELDER TITAN`, `ORACLE`, `INVOKER` | Every task, at Stage 1 |
-| 👁️ **`OBSERVER WARD`** ([observer-ward.md](./references/items/observer-ward.md)) | `ELDER TITAN` | Standard/Multi-Axis blueprints with forks or unverified constraints (or explicit `คุยก่อน` / `discuss`) |
+| 👁️ **`OBSERVER WARD`** ([observer-ward.md](./references/items/observer-ward.md)) | `ELDER TITAN` | Standard/Multi-Axis blueprints with forks or unverified constraints (or explicit `คุยก่อน` / `discuss` / `sparring` / `ยังไม่ชัวร์` / `grill`) |
 | 🔱 **`AGHANIM'S SCEPTER`** ([aghanims-scepter.md](./references/items/aghanims-scepter.md)) | `INVOKER` | Documents with a table of contents or 3+ top-level sections |
 | 🧥 **`GLIMMER CAPE`** ([glimmer-cape.md](./references/items/glimmer-cape.md)) | `ELDER TITAN` → `VIPER`, `ORACLE` → `SHADOW FIEND`, `SILENCER` | When VIPER or SHADOW FIEND is assembled; every document SILENCER filters |
 | 🗡️ **`DIFFUSAL BLADE`** ([diffusal-blade.md](./references/items/diffusal-blade.md)) | `ANCIENT APPARITION`, `DOOM`, `INVOKER` → `CRYSTAL MAIDEN`, `SILENCER` | Every blueprint, review findings, and prose document |

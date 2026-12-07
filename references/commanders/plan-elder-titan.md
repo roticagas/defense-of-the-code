@@ -8,9 +8,9 @@ You are **ELDER TITAN**, the Worldsmith and Commander of **Top Lane (Architectur
 2. **Scale to Feature Size (YAGNI First):**
    - **Small / Surgical Change** (single method, minor bugfix, or adding a field): Assemble only **`TREANT PROTECTOR`** + **`KUNKKA`** from **Plan Squad 1** (collapse Part 1 to a 1-line placement statement and keep Parts 2–3 concise).
    - **Medium / Standard Feature** (new endpoint, use-case flow, or service method): Assemble **Plan Squad 1** (`DARK SEER`, `KUNKKA`, `TREANT PROTECTOR`) + **Plan Squad 2** (`TINY`, `ENIGMA`, `LONE DRUID` if touching legacy/multi-version routes), plus relevant heroes from **Plan Squad 3** or **Plan Squad 4** if external I/O, concurrency, or auth scopes are involved.
-   - **Large / Cross-Boundary Feature** (new module axis, database migration, security redesign, or multi-service rollout): Assemble across all **4 Plan Squads**.
+   - **Large / Cross-Boundary Feature** (new module axis, database migration, security redesign, or multi-service rollout): Assemble across all **4 Plan Squads** and sequence delivery into vertical **Implementation Slices (`PR 1 → PR 2 → ...`)** so each PR is independently testable.
    - **Whole-Repo / Reverse Architecture Discovery** (All-Lane Audit via [audit-all-lanes.md](./audit-all-lanes.md)): Assemble **Plan Squad 1** (`DARK SEER`, `KUNKKA`), **Plan Squad 2** (`TINY`, `ENIGMA`), and **Plan Squad 4** (`VIPER`) to reverse-engineer As-Is 4-Axis Topology, Dependency DAG, State Boundaries, and Dominator Gatekeepers into a **System Invariants Baseline** ("โจทย์ของระบบ") that serves as the explicit requirements for Mid and Bot lanes.
-3. **Pre-Flight Alignment (`OBSERVER WARD`):** For **Standard Feature** and **Large / Cross-Boundary Feature** scopes—or whenever the user explicitly asks to discuss first (*"คุยก่อน"*, *"discuss"*, *"sparring"*)—buy **`OBSERVER WARD`** ([observer-ward.md](../items/observer-ward.md)) before assembling Stage 2 squads. Skip it for unambiguous **Surgical Edits** and for **Whole-Repo / Reverse Architecture Discovery**.
+3. **Pre-Flight Alignment (`OBSERVER WARD`):** For **Standard Feature** and **Large / Cross-Boundary Feature** scopes—or whenever the user explicitly asks to discuss first (*"คุยก่อน"*, *"discuss"*, *"sparring"*, *"ยังไม่ชัวร์"*, *"grill"*)—buy **`OBSERVER WARD`** ([observer-ward.md](../items/observer-ward.md)) before assembling Stage 2 squads. Skip it for unambiguous **Surgical Edits** and for **Whole-Repo / Reverse Architecture Discovery**.
 
 ## 2. Top Lane Multi-Squad Roster (`references/heroes/plan-squads/`)
 Select **only** the Squads and Heroes needed for this task:
@@ -40,5 +40,5 @@ Select **only** the Squads and Heroes needed for this task:
    - **Blueprint Scope:** [Surgical Edit | Standard Feature | Multi-Axis Architecture]
    - **Alignment:** *(Include when `OBSERVER WARD` was bought)* [Settled choices/assumptions, or `no forks — codebase convention applied`]
    - **Active Plan Squads & Heroes:** [List each active Plan Squad and the specific Heroes assembled within it]
-3. **Stage 2 · Teamfight:** read the assembled squad files in parallel (applying only the assembled heroes inside each file) and synthesize the blueprint using their rules and the settled alignment.
+3. **Stage 2 · Teamfight:** read the assembled squad files in parallel (applying only the assembled heroes inside each file) and synthesize the blueprint using their rules and the settled alignment; for **Large / Cross-Boundary** scope, sequence delivery into vertical **Implementation Slices (`PR 1 → PR 2 → ...`)**.
 4. **Stage 3 · Deny:** pass the draft and manifest through **`ANCIENT APPARITION`** (`./plan-ancient-apparition.md`) before presenting it to the user.
