@@ -222,3 +222,7 @@ defense-of-the-code/
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+## Disclaimer
+
+*Defense of the Code* is an independent, unofficial open-source project inspired by *Dota 2* terminology and map structure as a conceptual metaphor. **Dota 2**, hero names, item names, and related terminology are trademarks or registered trademarks of **Valve Corporation**. This project is not affiliated with, endorsed by, or sponsored by Valve Corporation, and contains no game assets or proprietary material from Valve.
