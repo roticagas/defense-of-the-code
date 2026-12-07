@@ -75,7 +75,7 @@ def check_markdown_links(root: Path) -> list[ValidationIssue]:
     issues: list[ValidationIssue] = []
     md_files = [
         p
-        for p in [root / "SKILL.md", root / "README.md", *sorted((root / "references").rglob("*.md"))]
+        for p in [root / "SKILL.md", root / "README.md", root / "README.th.md", *sorted((root / "references").rglob("*.md"))]
         if p.is_file()
     ]
     for md_path in md_files:
@@ -293,7 +293,7 @@ def check_prompt_hygiene(root: Path) -> list[ValidationIssue]:
     issues: list[ValidationIssue] = []
     md_files = [
         p
-        for p in [root / "SKILL.md", root / "README.md", *sorted((root / "references").rglob("*.md"))]
+        for p in [root / "SKILL.md", root / "README.md", root / "README.th.md", *sorted((root / "references").rglob("*.md"))]
         if p.is_file()
     ]
     for md_path in md_files:

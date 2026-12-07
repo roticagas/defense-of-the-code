@@ -1,13 +1,25 @@
-# 🏰 Defense of the Code (`defense-of-the-code`)
+<div align="center">
+  <h1>Defense of the Code</h1>
+  <p><strong>Progressive 3-Lane Skill for Software Architecture, Code Review &amp; Technical Documentation</strong></p>
+  <p>Stop stuffing 500-line checklists into one prompt. Load only the specialist rules your task triggers—with deterministic preflight scanning, evidence-backed review verdicts, and built-in anti-slop filtering.</p>
+</div>
 
-> **3-Lane Architecture Blueprint, Progressive Code Review & Technical Documentation Skill สำหรับ Google Antigravity และ Claude Code**
-> ออกแบบและตรวจโค้ดตามปรัชญา **The Middle Path** — สเกลความซับซ้อนให้สมดุลกับปัญหาจริง ผ่านระบบ **3 Lanes (`14 Squads`, `48 Heroes`, `1 Squad = 1 File`)** ที่แยกบทบาท Planner, Reviewer, และ Doc Writer ออกจากกันชัดเจน พร้อมด่านกรองท้ายเลนที่ตัด nitpick และ AI slop ทิ้งก่อนถึงมือคุณ
+<p align="center">
+  <a href="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml"><img src="https://github.com/roticagas/defense-of-the-code/actions/workflows/validate.yml/badge.svg" alt="Validate Skill"></a>
+  <img src="https://img.shields.io/badge/version-2.1.0-blue" alt="Version 2.1.0">
+  <img src="https://img.shields.io/badge/platforms-Antigravity%20%7C%20Claude%20Code-black" alt="Platforms: Antigravity | Claude Code">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License"></a>
+</p>
+
+<p align="center">
+  <strong>English</strong> | <a href="README.th.md">ภาษาไทย</a>
+</p>
 
 ---
 
-## ⚡ Quickstart
+## Quickstart
 
-### 1. ติดตั้ง
+### 1. Install
 
 ```bash
 # Google Antigravity (Global: ~/.gemini/config/skills/)
@@ -18,178 +30,195 @@ curl -fsSL https://raw.githubusercontent.com/roticagas/defense-of-the-code/main/
 ```
 
 <details>
-<summary>ตัวเลือกการติดตั้งเพิ่มเติม (Workspace / Plugin / Uninstall)</summary>
+<summary>More installation options (Workspace, Antigravity Plugin, Uninstall)</summary>
 
-| แพลตฟอร์ม | ติดตั้งทุกโปรเจกต์ | ติดตั้งเฉพาะโปรเจกต์ |
+| Platform | Global Install | Workspace Install |
 | :--- | :--- | :--- |
 | **Google Antigravity** | `./install.sh` → `~/.gemini/config/skills/` | `./install.sh --workspace [DIR]` → `[DIR]/.agents/skills/` |
 | **Claude Code** | `./install.sh --claude` → `~/.claude/skills/` | `./install.sh --claude --workspace [DIR]` → `[DIR]/.claude/skills/` |
 
-- รันจาก repo ที่ clone ไว้จะสร้างเป็น **symlink** (แก้ไฟล์ใน repo แล้วมีผลทันที) ส่วนรันผ่าน `curl` จะ `git clone` ลงปลายทาง
-- **Claude Code:** สร้าง alias skill `/dotc` ให้อัตโนมัติ (ข้ามถ้ามี `dotc` เดิมอยู่แล้ว) และต้องเปิด session ใหม่เพื่อให้โหลด skill
-- `--plugin` ใช้ได้เฉพาะ Antigravity (`~/.gemini/config/plugins/`)
-- ถอนการติดตั้งด้วย `./uninstall.sh` พร้อม flag ชุดเดียวกัน (เช่น `./uninstall.sh --claude`)
+- Running `./install.sh` from a local clone creates a **symlink** (edits take effect immediately); running via `curl` clones the repo.
+- **Claude Code:** automatically installs the `/dotc` alias skill (skips if a non-DotC `dotc` skill already exists). Restart your session to load it.
+- `--plugin` is Antigravity-only (`~/.gemini/config/plugins/`).
+- Uninstall with `./uninstall.sh` using the same flags (e.g., `./uninstall.sh --claude`).
 
 </details>
 
-### 2. เรียกใช้งาน
+### 2. Invoke
 
-เรียก `/defense-of-the-code` (หรือ `/dotc`) ตามด้วยภาษาธรรมชาติ:
+Call `/defense-of-the-code` (or `/dotc`) followed by natural language in English or Thai:
 
-```text
-# 🔨 Top Lane — ออกแบบโครงสร้างก่อนเขียนโค้ด
-/dotc ช่วยออกแบบฟีเจอร์คำนวณภาษีต่อจากที่คุยกันเมื่อกี้หน่อย
-/blueprint
+| Task | Command | Mode / Behavior |
+| :--- | :--- | :--- |
+| **Architecture Blueprint** | `/dotc design a webhook retry service` *(or `/blueprint`)* | Top Lane — aligns forks first, outputs stubbed blueprint, waits before coding |
+| **Standard Code Review** | `/dotc review my latest changes` *(or `/review`)* | Mid Lane — runs `preflight_scan.py`, read-only review, `CONFIRMED` / `PLAUSIBLE` tags |
+| **Spot-Check / Deep Review** | `/dotc is this service-to-controller call ok?` · `/review deep` | Mid Lane — targeted 1–3 hero Q&A, or parallel read-only squad subagents |
+| **Technical Docs & Sync** | `/dotc write a runbook for key rotation` *(or `/doc`)* | Bot Lane — grounded in real files (`Sources`), anti-slop & PII-masked output |
+| **Whole-Repo Audit** | `/dotc audit the entire repo` *(or `/audit`)* | All-Lane — sequential Top (Invariants) → Mid (Audit) → Bot (Doc Drift) |
 
-# 🔮 Mid Lane — รีวิวโค้ด (Read-Only)
-/dotc รีวิวโค้ดที่เพิ่งแก้ให้หน่อย                        # ⚡ Standard In-Context
-/dotc ตรงนี้แปลกไหม command เรียกกันเองได้ไหม              # 🔍 Spot-Check Design Query
-/dotc รีวิวละเอียดแบบเข้มๆ ขอ fresh eyes                 # 🔬 Deep Parallel Squad Subagents
-/review | /review deep
-
-# 📖 Bot Lane — เขียนและซิงก์เอกสาร
-/dotc ช่วยวาด Mermaid diagram สรุป architecture ของโมดูลนี้ให้หน่อย
-/dotc ช่วยเขียน Runbook สำหรับ triage error กับขั้นตอน rotate key
-/dotc ช่วยสรุป PR description จาก branch นี้ให้ที
-/doc
-
-# ⚔️ All-Lane — ตรวจสถาปัตยกรรมและสุขภาพทั้ง repo (Top → Mid → Bot)
-/dotc รีวิวทั้ง repo 3 เลน
-/audit
-```
-
-> **Claude Code:** ใช้ได้เฉพาะ `/defense-of-the-code` และ `/dotc` ตามด้วยภาษาธรรมชาติ — `/blueprint`, `/review`, `/doc`, `/audit` เป็นคำสั่งเฉพาะ Antigravity (ระบบจะเลือกเลนให้จากข้อความที่พิมพ์ตามหลังแทน)
-
-### 3. ตัวอย่างผลลัพธ์ (Sample Outputs & Evals)
-
-ดูตัวอย่างผลลัพธ์จริงทั้ง 3 เลนและชุดทดสอบ routing ได้ที่ [examples/sample-outputs.md](./examples/sample-outputs.md) และ [examples/routing-evals.md](./examples/routing-evals.md)
+> **Claude Code:** use `/defense-of-the-code` or `/dotc` with natural language (`/blueprint`, `/review`, `/doc`, `/audit` are Antigravity shortcuts).
 
 ---
 
-## 🎯 แนวคิดการออกแบบ
+## Why Defense of the Code?
 
-ปัญหาคลาสสิกของการใช้ AI ช่วยออกแบบ รีวิว หรือเขียนเอกสาร คือ:
-1. **ยัดทุกกฎใส่ Prompt เดียวตลอดเวลา:** Context บวม เปลือง Token และ AI โฟกัสหลุด
-2. **ซอย Subagent แยกทุกกฎย่อย:** รีวิวหนึ่งรอบต้องแตก 15–20 Subagent เปลืองค่าอ่าน Diff ซ้ำซ้อน
-3. **ปนบทบาท Read-only Reviewer กับ Writer:** คำสั่งในไฟล์เดียวกันตีกันเอง
-4. **ไม่มีตัวกรองท้ายท่อ:** AI มักเค้น nitpick, แนะนำท่ายากเกินจำเป็น (YAGNI), หรือเขียนเอกสารน้ำท่วมทุ่ง
+| Generic AI Prompt | Defense of the Code (`v2.1`) |
+| :--- | :--- |
+| Dumps every rule into one massive prompt, diluting focus | **Progressive Disclosure (`1 Squad = 1 File` + Hero Kits):** loads ~95 lines at entry, then pulls only the 2–4 squads and trigger-gated abilities your diff actually needs |
+| Hallucinates bugs or floods PRs with style nitpicks | **Preflight + Verification Gate (`preflight_scan.py` + `DOOM`):** scans diff shape & AI-wave signals first, then requires line-level trace or read-only repro (`CONFIRMED` vs `PLAUSIBLE`) |
+| Hijacks normal chat or silently rewrites your files | **Explicit-Only & Read-Only Guard:** never auto-activates (`disable-model-invocation: true`), never edits files during review, and caps fix-verify loops at 2 rounds |
+| Generates verbose docs, dual-language echoes, and 1-to-1 wrappers | **Built-In Anti-Slop (`DIFFUSAL BLADE` + `SILENCER`):** strips throat-clearing fluff, lecturing, and speculative YAGNI abstractions across all 3 lanes |
 
-**`defense-of-the-code` (v2.1)** จึงแบ่งงานเป็น **Symmetrical 3-Stage Pipeline** ในทั้ง 3 เลน:
+---
 
-> **Stage 1 · Assemble — แม่ทัพประจำเลน → Stage 2 · Teamfight — Squad เฉพาะทาง (`1 Squad = 1 File`) → Stage 3 · Deny — ผู้กรองปิดท้าย**
+## See It In Action
 
-> **🔭 Purpose First:** ก่อนเริ่มงานทุกเลน แม่ทัพจะใช้ **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](./references/items/gem-of-true-sight.md)) ระบุจุดประสงค์ของงานก่อน (ดึงจากบทสนทนา, PR หรือ commit ก่อน ถามกลับเฉพาะเมื่อไม่มีที่ไหนบอก) และผู้กรอง Stage 3 จะตัดสิ่งที่ไม่ตอบจุดประสงค์นั้นทิ้ง
+<details open>
+<summary>Sample Mid-Lane Review Verdict (read-only, evidence-backed)</summary>
+
+> ### 🔴 BLOCKER · Critical Defects & Security
+> - **`src/webhook/handler.py:42`** · `CONFIRMED` · `[NYX ASSASSIN]`
+>   - **Issue:** Inbound webhook handler parses `request.json` and mutates billing state without verifying `X-Signature-256`.
+>   - **Evidence:** Traced `POST /webhooks/billing` (`routes.py:14`) → `handle_billing_event()` (`handler.py:42`); no HMAC guard on route or middleware.
+>   - **Fix:**
+>     ```python
+>     if not verify_hmac_sha256(request.raw_body, request.headers.get("X-Signature-256"), secret):
+>         return Response(status=401)
+>     ```
+>
+> ### 🟡 SHOULD FIX · Structure & Contracts
+> - **`src/webhook/client.py:19`** · `CONFIRMED` · `[ABADDON]`
+>   - **Issue:** Outbound `requests.post()` has no `timeout`, allowing hung workers when downstream stalls.
+>   - **Evidence:** `client.py:19` invokes `requests.post(callback_url, json=payload)` without `timeout=...`.
+>   - **Fix:** `requests.post(callback_url, json=payload, timeout=(3.0, 10.0))`
+>
+> <details>
+> <summary>🔮 ORACLE · Routing Manifest (collapsed at footer)</summary>
+>
+> - **Purpose:** Add inbound billing webhook handler and outbound callback notifier
+> - **Preflight Signals:** `2 files changed (+68/-4)`, Python, external HTTP touched
+> - **Assembled Squads:** Squad 1 (`EARTHSHAKER (Passive)`), Squad 2 (`ARC WARDEN (Passive)`), Squad 3 (`ABADDON (Passive)`), Squad 4 (`NYX ASSASSIN`)
+>
+> </details>
+
+</details>
+
+More examples and routing test cases: [examples/sample-outputs.md](./examples/sample-outputs.md) · [examples/routing-evals.md](./examples/routing-evals.md)
+
+---
+
+## How It Works
+
+Modeled after Dota 2's 3-lane map so **Planner**, **Reviewer**, and **Doc Writer** never collide in the same prompt. Every lane follows a symmetrical 3-stage pipeline under **The Middle Path** (proportional complexity—rejecting both spaghetti code and speculative YAGNI abstractions):
 
 ```mermaid
-flowchart TD
-    USER["📥 /dotc + คำสั่งภาษาธรรมชาติ"] --> ANCIENTS["🏛️ THE ANCIENTS<br/>(00-ancient-laws.md)"]
-    
-    ANCIENTS -->|"🔨 Top Lane: ออกแบบโครงสร้าง"| TITAN["ELDER TITAN<br/>(Top Lane Commander)"]
-    ANCIENTS -->|"🔮 Mid Lane: รีวิวโค้ด"| ORACLE["ORACLE<br/>(Mid Lane Triage Commander)"]
-    ANCIENTS -->|"📖 Bot Lane: สร้าง/ซิงก์เอกสาร"| INVOKER["INVOKER<br/>(Bot Lane Commander)"]
-
-    TITAN -->|"รวมพลตามขนาดงาน"| PS["🧭 4 Plan Squads (10 Heroes)<br/>1. Topology & Skeleton<br/>2. Domain, Data & Contracts<br/>3. Resilience & Concurrency<br/>4. Security & Rollout"]
-    PS --> AA["❄️ ANCIENT APPARITION<br/>(Cold Pragmatism & YAGNI Filter)"]
-
-    ORACLE -->|"รวมพล 2–4 Squads<br/>(1 Squad = 1 Subagent ในโหมด Deep)"| RS["⚔️ 6 Review Squads (23 Heroes)<br/>1. Topology & Style · 2. State & Contract<br/>3. Fault & Concurrency · 4. Security & Hygiene<br/>5. Scale & Telemetry · 6. Spec & Drift Radar"]
-    RS --> DOOM["🔥 DOOM<br/>(Silence Filter & Verification Gate)"]
-
-    INVOKER -->|"รวมพลตามชนิดเอกสาร"| DS["📜 4 Doc Squads (9 Heroes)<br/>1. Architecture & Decisions<br/>2. Contracts & Recipes<br/>3. Operations & Release<br/>4. Language & Presentation"]
-    DS --> SILENCER["🤫 SILENCER<br/>(Global Silence Anti-Bloat Filter)"]
+flowchart LR
+    U["/dotc + request"] --> S1["Stage 1 · Assemble<br/>Commander + Purpose + Preflight"]
+    S1 --> S2["Stage 2 · Teamfight<br/>Load 2–4 Triggered Squads"]
+    S2 --> S3["Stage 3 · Deny<br/>Verify, Prune Slop & Arbitrate"]
 ```
 
----
-
-## 📜 THE ANCIENTS — กฎสถาปัตยกรรม 7 ข้อ
-
-รายละเอียดฉบับเต็มอยู่ใน [`references/00-ancient-laws.md`](./references/00-ancient-laws.md):
-
-1. **🧭 Orthogonal Decomposition:** แยกส่วนรับผิดชอบเป็นแกนที่ตั้งฉากกัน (ไม่เกิน 4 แกนรอบข้าง + 1 แกนกลาง) และเมื่อต่อเติมระบบเดิม (เช่น Guice `@Inject()` ใน Scala Play) ให้เพิ่มเมธอดใน Collaborator เดิมเพื่อไม่ให้ Constructor เปลี่ยนจน Unit Test (`*Spec`) พังทั้งระบบ
-2. **🕸️ Acyclic Call Topology & Dominator Enforcement:** ห้ามเกิด Circular Dependency (`A -> B -> A`), ห้ามลัดข้าม Dominator Gatekeeper, และหาก Dominator ดูแลหลาย API Version ต้องแยกการตรวจสิทธิ์ออกจากการจัด Format Error (ห้ามทำ Modern Error Envelope รั่วใส่ Legacy Route)
-3. **🪨 Leaf-Node Pure Utilities (`Fan-Out = 0`):** ฟังก์ชันใน `util/` หรือ `common/` ต้องไร้สถานะ 100% ทุกชั้นเรียกใช้ได้อิสระ แต่ห้าม Import หรือเรียก Service, Controller หรือ Repository เด็ดขาด
-4. **🧪 Subgraph State Isolation:** ทุกคอมโพเนนต์ต้องรับ State Context ผ่านอินเทอร์เฟซขาเข้าอย่างชัดเจน เพื่อให้ตัดโหนด `N` ออกมาเขียน Unit Test หรือรันแยกเดี่ยวได้โดยไม่ต้องรันขั้นตอน `1..N-1`
-5. **✂️ Lexical Conciseness & Casing Hierarchy:** ตั้งชื่อให้กระชับภายใน ~2–3 คำหลัก (ใช้เป็นตัวจับกลิ่น SRP) และยึดลำดับตัวอักษรตาม **(1) สไตล์เดิมของไฟล์ → (2) มาตรฐานของภาษา → (3) `snake_case`**
-6. **📝 Linear Stepdown Ordering & Structural Symmetry:** เรียงเมธอดใหม่จาก `public` ลงมา `private` (`1 -> 2 -> 3`) และเรียงฟิลด์ใน Type ใหม่ให้สมมาตรกันข้ามเลเยอร์ (ห้ามสลับลำดับเมธอดหรือฟิลด์ของ `case class`/DTO เดิมในไฟล์เก่า)
-7. **🦎 Contextual Homogeneity & Surgical Edits:** โค้ดที่แก้ในไฟล์เดิมต้องกลมกลืนกับเมธอดรอบข้าง และแก้เฉพาะจุดแบบ Surgical Edit
+| Lane | Stage 1 · Assemble | Stage 2 · Teamfight | Stage 3 · Deny |
+| :--- | :--- | :--- | :--- |
+| 🔨 **Top Lane — Plan** | `ELDER TITAN` | 4 Plan Squads (10 Heroes) | `ANCIENT APPARITION` *(YAGNI Filter)* |
+| 🔮 **Mid Lane — Review** | `ORACLE` + `preflight_scan.py` | 6 Review Squads (23 Heroes) | `DOOM` *(Verification Gate)* |
+| 📖 **Bot Lane — Docs** | `INVOKER` + `doc_candidate_finder.py` | 4 Doc Squads (9 Heroes) | `SILENCER` *(Anti-Bloat Filter)* |
+| ⚔️ **All-Lane — Audit** | `audit-all-lanes.md` | Sequential Top → Mid → Bot | `DOOM` + `SILENCER` |
 
 ---
 
-## ⚔️ ทำเนียบแม่ทัพและ Squads (`14 Squads`, `48 Heroes`)
+## Compatibility & Requirements
 
-### 🔨 Top Lane: Architectural Blueprint (4 Plan Squads, 10 Heroes)
-- **Stage 1 · Assemble:** 🔨 **`ELDER TITAN`** ([`plan-elder-titan.md`](./references/commanders/plan-elder-titan.md))
-- **Stage 3 · Deny:** ❄️ **`ANCIENT APPARITION`** ([`plan-ancient-apparition.md`](./references/commanders/plan-ancient-apparition.md))
+- **Platforms:** Google Antigravity (`~/.gemini/config/skills/` or `--plugin`) and Claude Code (`~/.claude/skills/`).
+- **Runtime Dependencies:** `git` (for diff scanning) and `Python 3.10+` (standard library only, zero `pip` packages) for `scripts/preflight_scan.py` and `scripts/doc_candidate_finder.py`.
+- **Graceful Fallback:** if Python is unavailable, `ORACLE` and `INVOKER` fall back to direct `git diff` and file inspection automatically.
+
+---
+
+## Reference Details
+
+<details>
+<summary>The Ancients — 7 Core Architectural Laws (00-ancient-laws.md)</summary>
+
+1. **Orthogonal Decomposition (4-Axis + Core & Brownfield Constructor Guard):** partition responsibilities across orthogonal axes and extend existing DI collaborators rather than breaking `*Spec` constructors.
+2. **Acyclic Call Topology & Dominator Enforcement:** strict DAG (no `A -> B -> A`), no bypassing gatekeepers, and version-specific error envelopes for legacy routes.
+3. **Leaf-Node Pure Utilities (`Fan-Out = 0`):** `util/` and `common/` are 100% stateless with zero imports of services, controllers, or repositories.
+4. **Subgraph State Isolation:** explicit context injection so any node `N` can run and be unit-tested in isolation without steps `1..N-1`.
+5. **Lexical Conciseness & Casing Hierarchy:** ~2–3 core lexemes as an SRP smell detector; casing follows local file → language idiom → `snake_case`.
+6. **Linear Stepdown Ordering & Structural Symmetry:** new code reads top-down (`public` → `1 -> 2 -> 3` helpers) with aligned cross-layer fields (never reorder untouched brownfield code).
+7. **Contextual Homogeneity & Surgical Edits:** match surrounding idioms and keep brownfield diffs minimal.
+
+Full specification: [references/00-ancient-laws.md](./references/00-ancient-laws.md)
+
+</details>
+
+<details>
+<summary>Full Roster (`14 Squads`, `48 Heroes` — zero overlap across lanes)</summary>
+
+### Top Lane: Architectural Blueprint (4 Plan Squads, 10 Heroes)
+- **Commanders:** `ELDER TITAN` ([plan-elder-titan.md](./references/commanders/plan-elder-titan.md)) → `ANCIENT APPARITION` ([plan-ancient-apparition.md](./references/commanders/plan-ancient-apparition.md))
 
 | Plan Squad (`plan-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Topology & Skeleton** (`squad-1-topology.md`) | 🌀 **DARK SEER** *(4-Axis, DAG & Leaf Utilities)* | • ⚓ **KUNKKA** *(Stepdown Skeleton & Naming)*<br>• 🌳 **TREANT PROTECTOR** *(Brownfield Surgical Plan & `*Spec` Guard)* |
-| **2. Domain, Data & Contracts** (`squad-2-domain.md`) | 🪨 **TINY** *(Schema-First & Field Symmetry)* | • 🌌 **ENIGMA** *(State Isolation & Unit-Test Contract)*<br>• 🐻 **LONE DRUID** *(Dual-Stack Wire Contracts & Error Envelopes)* |
-| **3. Resilience & Concurrency** (`squad-3-resilience.md`) | ⛈️ **DISRUPTOR** *(Failure Modes, Timeouts & Retries)* | • 🐎 **CHAOS KNIGHT** *(Multi-Instance Safety, Idempotency & Locking)* |
-| **4. Security & Rollout** (`squad-4-rollout.md`) | 🧪 **VIPER** *(AuthN/AuthZ Matrix & PII Redaction)* | • 🕳️ **UNDERLORD** *(Expand-Contract DB Migration & Rollout)* |
+| **1. Topology & Skeleton** (`squad-1-topology.md`) | **DARK SEER** *(4-Axis, DAG, Leaf Utils)* | **KUNKKA** *(Stepdown, Naming)* · **TREANT PROTECTOR** *(Brownfield Guard)* |
+| **2. Domain, Data & Contracts** (`squad-2-domain.md`) | **TINY** *(Schema-First, Symmetry)* | **ENIGMA** *(State Isolation)* · **LONE DRUID** *(Dual-Stack Wire Envelopes)* |
+| **3. Resilience & Concurrency** (`squad-3-resilience.md`) | **DISRUPTOR** *(Timeouts, Retries)* | **CHAOS KNIGHT** *(Idempotency, Locking)* |
+| **4. Security & Rollout** (`squad-4-rollout.md`) | **VIPER** *(AuthN/AuthZ, PII)* | **UNDERLORD** *(Expand-Contract Migrations)* |
 
-### 🔮 Mid Lane: Progressive Code Review (6 Review Squads, 23 Heroes)
-- **Stage 1 · Assemble:** 🔮 **`ORACLE`** ([`review-oracle.md`](./references/commanders/review-oracle.md)) — รัน `preflight_scan.py` และเลือก **2–4 Squads** (รองรับ **Default**, **Spot-Check**, **Deep**, และ **Bounded Fix-Verify Loop** สูงสุด 2 รอบ)
-- **Stage 3 · Deny:** 🔥 **`DOOM`** ([`review-doom.md`](./references/commanders/review-doom.md)) — ตัด Nitpick และ YAGNI ทิ้ง แล้วรัน **Verification Gate**: ทุก finding ต้องมีหลักฐาน (trace หรือ read-only repro) พร้อมป้าย `CONFIRMED` / `PLAUSIBLE`
+### Mid Lane: Progressive Code Review (6 Review Squads, 23 Heroes)
+- **Commanders:** `ORACLE` ([review-oracle.md](./references/commanders/review-oracle.md)) → `DOOM` ([review-doom.md](./references/commanders/review-doom.md))
 
 | Review Squad (`review-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Topology & Style** (`squad-1-topology.md`) | ⛰️ **EARTHSHAKER** *(4-Axis, DAG & Polymorphic Gate)* | • 🪚 **TIMBERSAW** *(Leaf Utility `Fan-Out = 0`)*<br>• 🦏 **MAGNUS** *(Stepdown & Symmetry)*<br>• 🗡️ **SVEN** *(Naming & Casing)*<br>• 🌊 **MORPHLING** *(Brownfield Guard & Style)* |
-| **2. State & Contract** (`squad-2-state.md`) | ⚡ **ARC WARDEN** *(State Isolation)* | • 🐍 **MEDUSA** *(Immutability & Domain Model)*<br>• ⏳ **FACELESS VOID** *(Boundary & Null/Option Safety)*<br>• 🍺 **BREWMASTER** *(Backward Compatibility & Legacy Envelope)* |
-| **3. Fault & Concurrency** (`squad-3-fault.md`) | 👑 **WRAITH KING** *(Fault & Atomicity)* | • 🪲 **WEAVER** *(Race Conditions, Async & Idempotency)*<br>• 🛡️ **ABADDON** *(Timeouts & Backpressure)*<br>• 🔥 **PHOENIX** *(Resource Lifecycle & Leak Prevention)* |
-| **4. Security & Hygiene** (`squad-4-security.md`) | 🌸 **TEMPLAR ASSASSIN** *(Ingress & Injection)* | • 🎯 **BOUNTY HUNTER** *(AuthN/AuthZ & IDOR)*<br>• 👹 **SHADOW FIEND** *(Secrets & PII Masking)*<br>• 🦂 **NYX ASSASSIN** *(SSRF & Deserialization)* |
-| **5. Scale & Telemetry** (`squad-5-scale.md`) | 🚀 **TINKER** *(N+1 & Query Scale)* | • ⚙️ **CLOCKWERK** *(Triage Logs & Trace ID)*<br>• 🧪 **ALCHEMIST** *(Memory & Streaming)*<br>• 🚁 **GYROCOPTER** *(Pagination & Cache Hygiene)* |
-| **6. Spec & Drift Radar** (`squad-6-drift.md`) | 🧙‍♂️ **RUBICK** *(Spec/Config Drift)* | • 🖌️ **GRIMSTROKE** *(Stale Comment Purge & Why Comments)* |
+| **1. Topology & Style** (`squad-1-topology.md`) | **EARTHSHAKER** *(DAG, Boundaries)* | **TIMBERSAW** *(Fan-Out=0)* · **MAGNUS** *(Stepdown)* · **SVEN** *(Naming)* · **MORPHLING** *(Brownfield)* |
+| **2. State & Contract** (`squad-2-state.md`) | **ARC WARDEN** *(State Isolation)* | **MEDUSA** *(Immutability)* · **FACELESS VOID** *(Boundaries, Tests)* · **BREWMASTER** *(Wire Compat)* |
+| **3. Fault & Concurrency** (`squad-3-fault.md`) | **WRAITH KING** *(Atomicity, Faults)* | **WEAVER** *(Races, Async)* · **ABADDON** *(Timeouts, Backpressure)* · **PHOENIX** *(Resource Leaks)* |
+| **4. Security & Hygiene** (`squad-4-security.md`) | **TEMPLAR ASSASSIN** *(Injection)* | **BOUNTY HUNTER** *(Auth/IDOR)* · **SHADOW FIEND** *(Secrets/PII)* · **NYX ASSASSIN** *(SSRF/Supply Chain)* |
+| **5. Scale & Telemetry** (`squad-5-scale.md`) | **TINKER** *(N+1, Complexity)* | **CLOCKWERK** *(Triage Logs)* · **ALCHEMIST** *(Memory)* · **GYROCOPTER** *(Pagination/Cache)* |
+| **6. Spec & Drift Radar** (`squad-6-drift.md`) | **RUBICK** *(Spec/Config Drift)* | **GRIMSTROKE** *(Stale Comments)* |
 
-### 📖 Bot Lane: Documentation & Knowledge Sync (4 Doc Squads, 9 Heroes)
-- **Stage 1 · Assemble:** 📖 **`INVOKER`** ([`doc-invoker.md`](./references/commanders/doc-invoker.md)) — ระบุ Audience, บันทึก **Sources** และวางโครงเอกสารด้วย `AGHANIM'S SCEPTER` เมื่อมี 3+ หัวข้อหลัก
-- **Stage 3 · Deny:** 🤫 **`SILENCER`** ([`doc-silencer.md`](./references/commanders/doc-silencer.md)) — บังคับใช้ *Global Silence* ตัดเกริ่นนำขยะ, แปลงข้อความยาวเป็นตาราง/Mermaid, บังคับ One Fact One Place, และแทน secret/PII ด้วยค่าตัวอย่างปลอม
+### Bot Lane: Documentation & Knowledge Sync (4 Doc Squads, 9 Heroes)
+- **Commanders:** `INVOKER` ([doc-invoker.md](./references/commanders/doc-invoker.md)) → `SILENCER` ([doc-silencer.md](./references/commanders/doc-silencer.md))
 
 | Doc Squad (`doc-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Architecture & Decisions** (`squad-1-architecture.md`) | 💡 **KEEPER OF THE LIGHT** *(`ARCHITECTURE.md` & Mermaid)* | • 🟣 **VOID SPIRIT** *(ADRs, RFCs & Why Comments)* |
-| **2. Contracts & Recipes** (`squad-2-contracts.md`) | 📕 **WARLOCK** *(API Contracts, Schemas & `.env.example`)* | • 🐍 **SHADOW SHAMAN** *(Cookbooks, Bruno/Postman & `cURL`)* |
-| **3. Operations & Release** (`squad-3-operations.md`) | 🦌 **CHEN** *(`README.md` & Onboarding)* | • 🛡️ **OMNIKNIGHT** *(Runbooks, Triage & Incident SOPs)*<br>• ⚡ **ZEUS** *(PR Summaries, `CHANGELOG.md` & Migration Guides)* |
-| **4. Language & Presentation** (`squad-4-polish.md`) | 💎 **CRYSTAL MAIDEN** *(Wording Polish & Unslop)* | • 🦋 **ENCHANTRESS** *(Heading Numbering, Tables & Render Check)* |
+| **1. Architecture & Decisions** (`squad-1-architecture.md`) | **KEEPER OF THE LIGHT** *(Diagrams)* | **VOID SPIRIT** *(ADRs, RFCs)* |
+| **2. Contracts & Recipes** (`squad-2-contracts.md`) | **WARLOCK** *(API/Env Contracts)* | **SHADOW SHAMAN** *(Cookbooks, cURL)* |
+| **3. Operations & Release** (`squad-3-operations.md`) | **CHEN** *(README, Onboarding)* | **OMNIKNIGHT** *(Runbooks)* · **ZEUS** *(PRs, CHANGELOG)* |
+| **4. Language & Presentation** (`squad-4-polish.md`) | **CRYSTAL MAIDEN** *(Wording, Unslop)* | **ENCHANTRESS** *(Formatting, Render)* |
 
-### ⚔️ All-Lane: Whole-Repo Health Audit ([`audit-all-lanes.md`](./references/commanders/audit-all-lanes.md))
-รันแบบ **3-Phase Sequential Pipeline** เมื่อสั่ง `/audit` เพื่อแก้ปัญหา *การรีวิวโดยไม่มีโจทย์*:
-1. **Phase 1 · Top Lane:** `ELDER TITAN` สกัดแผนผัง As-Is ออกมาเป็น **System Invariants Baseline**
-2. **Phase 2 · Mid Lane:** `ORACLE` และ `DOOM` ตรวจทั้ง repo เทียบกับ Invariants จาก Phase 1
-3. **Phase 3 · Bot Lane:** `INVOKER` และ `SILENCER` เทียบผลกับเอกสารใน repo เพื่อชี้เป้า Stale Docs และ Undocumented Invariants
+</details>
 
----
+<details>
+<summary>Items, Hero Kit & Repository Layout</summary>
 
-## 🎒 Items & Hero Kit
-
-- **Items (`references/items/`):** ขั้นตอนที่ใช้เฉพาะบางงานหรือแชร์ข้ามเลน (จำกัดเลนละไม่เกิน 6 ชิ้น + `AGHANIM'S SHARD` แบบ slot-free) ดูตารางเงื่อนไขทั้งหมดใน [SKILL.md](./SKILL.md#items-referencesitems-1-item--1-file)
-- **Hero Kit (`Passive / Active / Ultimate`):** ฮีโร่ที่แปลงแล้วจะทำงานเฉพาะสกิลที่ตรงกับสัญญาณใน input และแสดงชื่อสกิลที่ใช้ใน manifest เช่น `SHADOW FIEND (Passive + Active 2)` ดูรายละเอียดการออกแบบใน [authoring.md](./references/authoring.md)
-
----
-
-## 📂 โครงสร้างไฟล์ใน Repository
+- **Items (`references/items/`):** conditional or cross-lane procedures (capped at 6 slotted items per lane + slot-free `AGHANIM'S SHARD`). See the full table in [SKILL.md](./SKILL.md#items-referencesitems-1-item--1-file).
+- **Hero Kit (`Passive / Active / Ultimate`):** trigger-gated abilities documented in [references/authoring.md](./references/authoring.md).
 
 ```text
 defense-of-the-code/
 ├── SKILL.md                        # Entrypoint & 3-Lane Intent Router
-├── plugin.json                     # Plugin Manifest สำหรับ Antigravity
-├── install.sh / uninstall.sh       # สคริปต์ติดตั้งและถอนการติดตั้ง (Antigravity / --claude)
-├── templates/claude-dotc-alias.md  # แม่แบบ /dotc alias สำหรับ Claude Code
-├── examples/                       # ตัวอย่างผลลัพธ์จริงและ Routing Evals (ไม่โหลดตอน runtime)
+├── plugin.json                     # Antigravity Plugin Manifest
+├── install.sh / uninstall.sh       # Installer (Antigravity / --claude)
+├── templates/claude-dotc-alias.md  # Claude Code /dotc alias template
+├── examples/                       # Golden sample outputs & routing evals
 ├── scripts/
-│   ├── preflight_scan.py           # สแกน git diff, Invariants Ledger, Law 3 & Law 5 Hints
-│   ├── doc_candidate_finder.py     # กวาดหาไฟล์ Spec/Doc/Config ในโปรเจกต์
-│   └── validate_skill.py           # ตรวจ links, hero counts, item slots, Hero Kits, cross-lane refs
-├── tests/                          # Unit tests (stdlib unittest)
+│   ├── preflight_scan.py           # Diff shape, Invariants Ledger, Law 3 & 5 hints
+│   ├── doc_candidate_finder.py     # Spec/Doc/Config discovery
+│   └── validate_skill.py           # Consistency validator (links, counts, Hero Kits, hygiene)
+├── tests/                          # stdlib unittest suite
 └── references/
-    ├── 00-ancient-laws.md          # กฎสถาปัตยกรรม 7 ข้อ
-    ├── authoring.md                # กฎสำหรับแก้ไขตัว skill เอง
-    ├── commanders/                 # แม่ทัพเปิดเลน, ผู้กรองปิดท้าย และ All-Lane Orchestrator
-    ├── items/                      # Shared & conditional items (8 files)
-    └── heroes/                     # 14 Squads (1 Squad = 1 File, 42 Squad Heroes)
+    ├── 00-ancient-laws.md          # 7 architectural laws
+    ├── authoring.md                # Skill authoring rules
+    ├── commanders/                 # 6 Lane Commanders + All-Lane Orchestrator
+    ├── items/                      # 8 shared/conditional items
+    └── heroes/                     # 14 Squads (1 Squad = 1 File)
 ```
+
+</details>
 
 ---
 
-## 📄 License
+## License
 
-This project is licensed under the [MIT License](LICENSE).
+MIT — see [LICENSE](LICENSE).
