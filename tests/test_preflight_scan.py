@@ -112,6 +112,10 @@ class TestPreflightScan(unittest.TestCase):
         self.assertEqual(len(signals), 1)
         self.assertIn("[CROSS-VERSION HAZARD SIGNAL]", signals[0])
 
+        root_v1_signals = ps.scan_version_hazards([Path("v1/routes.py"), Path("auth/guard.py")])
+        self.assertEqual(len(root_v1_signals), 1)
+        self.assertIn("[CROSS-VERSION HAZARD SIGNAL]", root_v1_signals[0])
+
     def test_scan_supply_chain_signals(self) -> None:
         files = [
             Path("src/app.py"),
@@ -323,6 +327,34 @@ class TestPreflightScan(unittest.TestCase):
                 self.assertIn("[BLAST RADIUS HINT]", signals[0])
                 self.assertIn("compute_bill", signals[0])
                 self.assertIn("BREWMASTER", signals[0])
+            finally:
+                os.chdir(old_cwd)
+
+    def test_extract_func_name_and_subdirectory_diff(self) -> None:
+        self.assertEqual(ps.extract_func_name("def run():", min_length=4), None)
+        self.assertEqual(ps.extract_func_name("def __init__(self):"), None)
+        self.assertEqual(ps.extract_func_name("def test_alpha():"), None)
+        self.assertEqual(ps.extract_func_name("def compute_bill(x):", min_length=4), "compute_bill")
+
+        old_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            try:
+                os.chdir(repo)
+                subprocess.run(["git", "init", "-b", "main"], check=True, capture_output=True)
+                subprocess.run(["git", "config", "user.email", "test@example.com"], check=True)
+                subprocess.run(["git", "config", "user.name", "Test"], check=True)
+
+                (repo / "sub").mkdir()
+                (repo / "sub" / "mod.py").write_text("a = 1\n", encoding="utf-8")
+                subprocess.run(["git", "add", "."], check=True)
+                subprocess.run(["git", "commit", "-m", "init"], check=True, capture_output=True)
+
+                (repo / "sub" / "mod.py").write_text("a = 1\nb = 2\n", encoding="utf-8")
+                os.chdir(repo / "sub")
+                targets, changed, _, _ = ps.collect_changed_targets(None)
+                self.assertEqual(targets, [Path("mod.py")])
+                self.assertEqual(changed[Path("mod.py")], {2})
             finally:
                 os.chdir(old_cwd)
 

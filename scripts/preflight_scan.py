@@ -298,11 +298,11 @@ def collect_changed_targets(
                 f"Check the ref exists locally (e.g. origin/{base_ref}) and the clone is not shallow."
             )
         diff_ref = merge_base
-        tracked_out = run_git(["diff", "--name-only", diff_ref])
+        tracked_out = run_git(["diff", "--relative", "--name-only", diff_ref])
         untracked_out = run_git(["ls-files", "--others", "--exclude-standard"])
         dirty_in_scope = [
             d
-            for raw in run_git(["diff", "--name-only", "HEAD"]).splitlines()
+            for raw in run_git(["diff", "--relative", "--name-only", "HEAD"]).splitlines()
             if (d := raw.strip())
             and Path(d).is_file()
             and (not path_filters or matches_cli_paths(Path(d), path_filters))
@@ -314,12 +314,12 @@ def collect_changed_targets(
         else:
             mode_label = f"branch diff ({base_ref}...HEAD)"
     else:
-        tracked_out = run_git(["diff", "--name-only", "HEAD"])
+        tracked_out = run_git(["diff", "--relative", "--name-only", "HEAD"])
         diff_ref = "HEAD"
         mode_label = "working tree (HEAD)"
 
         if not tracked_out.strip():
-            tracked_out = run_git(["diff", "--name-only", "--cached"])
+            tracked_out = run_git(["diff", "--relative", "--name-only", "--cached"])
             if tracked_out.strip():
                 diff_ref = "--cached"
                 mode_label = "staged (--cached)"
@@ -327,7 +327,7 @@ def collect_changed_targets(
         untracked_out = run_git(["ls-files", "--others", "--exclude-standard"])
 
         if allow_head_fallback and not tracked_out.strip() and not untracked_out.strip():
-            tracked_out = run_git(["diff", "--name-only", "HEAD~1", "HEAD"])
+            tracked_out = run_git(["diff", "--relative", "--name-only", "HEAD~1", "HEAD"])
             if tracked_out.strip():
                 diff_ref = "HEAD~1..HEAD"
                 mode_label = "latest commit (HEAD~1..HEAD)"
@@ -365,18 +365,26 @@ def matches_cli_paths(candidate: Path, cli_paths: list[str]) -> bool:
     return False
 
 
-def run_git(args: list[str]) -> str:
+def run_git(args: list[str], timeout: int = 15) -> str:
     try:
         # quotePath=false keeps non-ASCII (e.g. Thai) file names unescaped so Path() can find them.
-        return subprocess.check_output(
-            ["git", "-c", "core.quotePath=false", *args], text=True, stderr=subprocess.DEVNULL
+        proc = subprocess.run(
+            ["git", "-c", "core.quotePath=false", *args],
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=True,
         )
-    except Exception:
+        return proc.stdout
+    except (subprocess.CalledProcessError, OSError, subprocess.TimeoutExpired) as exc:
+        stderr_msg = getattr(exc, "stderr", "") or str(exc)
+        if stderr_msg.strip():
+            print(f"[preflight_scan] git {' '.join(args[:2])} warning: {stderr_msg.strip()}", file=sys.stderr)
         return ""
 
 
 def parse_modified_lines(path: Path, diff_ref: str) -> set[int] | None:
-    diff_out = run_git(["diff", "-U0", diff_ref, "--", str(path)])
+    diff_out = run_git(["diff", "--relative", "-U0", diff_ref, "--", str(path)])
 
     if not diff_out.strip():
         return None
@@ -398,7 +406,7 @@ def dump_unified_diff(
     chunks: list[str] = []
     for p in files:
         if changed_lines.get(p) is not None:
-            file_diff = run_git(["diff", diff_ref, "--", str(p)])
+            file_diff = run_git(["diff", "--relative", diff_ref, "--", str(p)])
             if file_diff.strip():
                 chunks.append(file_diff)
         elif p.is_file():
@@ -530,18 +538,8 @@ def scan_blast_radius(ctx: ScanContext) -> list[str]:
         for idx, line in enumerate(lines, start=1):
             if idx not in active_lines:
                 continue
-            match = FUNC_PATTERN.search(line)
-            if not match:
-                continue
-            func_name = next((g for g in match.groups() if g), None)
-            if (
-                not func_name
-                or len(func_name) < 4
-                or func_name in IGNORED_KEYWORDS
-                or func_name.startswith("__")
-                or func_name.lower().startswith("test_")
-                or func_name in seen_names
-            ):
+            func_name = extract_func_name(line, min_length=4)
+            if not func_name or func_name in seen_names:
                 continue
             seen_names.add(func_name)
             candidate_names.append(func_name)
@@ -593,12 +591,11 @@ def scan_version_hazards(files: list[Path]) -> list[str]:
     for p in files:
         parts_lower = [part.lower() for part in p.parts]
         name_lower = p.name.lower()
-        path_str = str(p).lower()
 
         is_legacy = (
             "legacy" in parts_lower
             or any("legacy" in part for part in parts_lower)
-            or "/v1/" in path_str
+            or "v1" in parts_lower
             or name_lower.startswith("legacy")
         )
         is_gate = (
@@ -711,16 +708,8 @@ def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:
                 "verify with WRAITH KING."
             )
 
-        match = FUNC_PATTERN.search(line)
-        if match:
-            func_name = next((g for g in match.groups() if g), None)
-            if not func_name or func_name in IGNORED_KEYWORDS:
-                continue
-            if func_name.startswith("__") and func_name.endswith("__"):
-                continue
-            if func_name.lower().startswith("test_"):
-                continue
-
+        func_name = extract_func_name(line)
+        if func_name:
             words = split_words(func_name)
             core_words = (
                 words[1:]
@@ -735,6 +724,21 @@ def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:
                 )
 
     return findings
+
+
+def extract_func_name(line: str, min_length: int = 1) -> str | None:
+    """Extract a non-test, non-keyword function name from a declaration line."""
+    match = FUNC_PATTERN.search(line)
+    if not match:
+        return None
+    func_name = next((g for g in match.groups() if g), None)
+    if not func_name or len(func_name) < min_length or func_name in IGNORED_KEYWORDS:
+        return None
+    if func_name.startswith("__") and func_name.endswith("__"):
+        return None
+    if func_name.lower().startswith("test_"):
+        return None
+    return func_name
 
 
 def is_test_file(path: Path) -> bool:
