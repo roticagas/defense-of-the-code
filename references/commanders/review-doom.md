@@ -34,7 +34,7 @@ Lead with the **Verdict** first (Inverted Pyramid) and order items **by request/
 
 **Spot-Check / Design Query Mode (no PR/diff):**
 - Do **NOT** emit `🟢 APPROVED · THE ANCIENT STANDS` or a PR Summary Table.
-- Lead with a direct 1-line answer/verdict grounded in `00-ancient-laws.md`, followed by concise numbered evidence (file/line/`grep` callers) and concrete options only if a change is warranted. Keep the collapsed `<details>🔮 ORACLE · Routing Manifest</details>` footer compact.
+- Lead with a direct 1-line answer/verdict grounded in `ancient-laws.md`, followed by concise numbered evidence (file/line/`grep` callers) and concrete options only if a change is warranted. Keep the collapsed `<details>🔮 ORACLE · Routing Manifest</details>` footer compact.
 
 **When no `🔴 BLOCKER` or `🟡 SHOULD FIX` items survive:**
 > **🟢 APPROVED · THE ANCIENT STANDS** — [1-line summary of what was verified and what was not run, e.g., static flow & 3 callers verified; test suite not run]

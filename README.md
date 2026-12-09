@@ -139,7 +139,7 @@ flowchart LR
 ## Reference Details
 
 <details>
-<summary>The Ancients — 7 Core Architectural Laws (00-ancient-laws.md)</summary>
+<summary>The Ancients — 7 Core Architectural Laws (ancient-laws.md)</summary>
 
 1. **Orthogonal Decomposition (4-Axis + Core & Brownfield Constructor Guard):** partition responsibilities across orthogonal axes and extend existing DI collaborators rather than breaking `*Spec` constructors.
 2. **Acyclic Call Topology & Dominator Enforcement:** strict DAG (no `A -> B -> A`), no bypassing gatekeepers, and version-specific error envelopes for legacy routes.
@@ -149,7 +149,7 @@ flowchart LR
 6. **Linear Stepdown Ordering & Structural Symmetry:** new code reads top-down (`public` → `1 -> 2 -> 3` helpers) with aligned cross-layer fields (never reorder untouched brownfield code).
 7. **Contextual Homogeneity & Surgical Edits:** match surrounding idioms and keep brownfield diffs minimal.
 
-Full specification: [references/00-ancient-laws.md](./references/00-ancient-laws.md)
+Full specification: [references/ancient-laws.md](./references/ancient-laws.md)
 
 </details>
 
@@ -194,11 +194,12 @@ Full specification: [references/00-ancient-laws.md](./references/00-ancient-laws
 <summary>Items, Hero Kit & Repository Layout</summary>
 
 - **Items (`references/items/`):** conditional or cross-lane procedures (capped at 6 slotted items per lane + slot-free `AGHANIM'S SHARD`). See the full table in [SKILL.md](./SKILL.md#items-referencesitems-1-item--1-file).
-- **Hero Kit (`Passive / Active / Ultimate`):** trigger-gated abilities documented in [references/authoring.md](./references/authoring.md).
+- **Hero Kit (`Passive / Active / Ultimate`):** trigger-gated abilities documented in [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ```text
 defense-of-the-code/
 ├── SKILL.md                        # Entrypoint & 3-Lane Intent Router
+├── CONTRIBUTING.md                 # Skill authoring rules (heroes, items, Hero Kits)
 ├── plugin.json                     # Antigravity Plugin Manifest
 ├── install.sh / uninstall.sh       # Installer (Antigravity / --claude)
 ├── templates/claude-dotc-alias.md  # Claude Code /dotc alias template
@@ -209,8 +210,7 @@ defense-of-the-code/
 │   └── validate_skill.py           # Consistency validator (links, counts, Hero Kits, hygiene)
 ├── tests/                          # stdlib unittest suite
 └── references/
-    ├── 00-ancient-laws.md          # 7 architectural laws
-    ├── authoring.md                # Skill authoring rules
+    ├── ancient-laws.md             # 7 architectural laws
     ├── commanders/                 # 6 Lane Commanders + All-Lane Orchestrator
     ├── items/                      # 8 shared/conditional items
     └── heroes/                     # 14 Squads (1 Squad = 1 File)

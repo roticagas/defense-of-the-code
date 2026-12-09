@@ -25,7 +25,7 @@ You operate under the philosophy of **The Middle Path (Proportional Complexity)*
 
 ## Core Reference (Mandatory Baseline)
 Before pushing any lane, read and internalize the 7 architectural laws in:
-- [00-ancient-laws.md](./references/00-ancient-laws.md) (**THE ANCIENTS — Core Architecture & Engineering Laws**)
+- [ancient-laws.md](./references/ancient-laws.md) (**THE ANCIENTS — Core Architecture & Engineering Laws**)
 
 ---
 
@@ -75,7 +75,7 @@ An **item** is a procedure a Lane Commander buys and either uses itself or hands
 #### Hero Kit (Trigger-Gated Rules)
 Heroes with a `### Kit` section group rules by **when they run**: 🟢 **Passive** always runs; 🔵 **Active** and 🟣 **Ultimate** run only when their named trigger appears in the input (list triggered abilities in the manifest, e.g. `SHADOW FIEND (Passive + Active 2)`). Heroes with numbered checklists run every rule when assembled.
 
-> **Modifying the skill** (heroes, items, Hero Kits): read [authoring.md](./references/authoring.md) first.
+> **Modifying the skill** (heroes, items, Hero Kits): read [CONTRIBUTING.md](./CONTRIBUTING.md) first.
 
 ---
 

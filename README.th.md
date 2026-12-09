@@ -139,7 +139,7 @@ flowchart LR
 ## รายละเอียดอ้างอิง
 
 <details>
-<summary>The Ancients — กฎสถาปัตยกรรม 7 ข้อ (00-ancient-laws.md)</summary>
+<summary>The Ancients — กฎสถาปัตยกรรม 7 ข้อ (ancient-laws.md)</summary>
 
 1. **Orthogonal Decomposition:** แยกแกนความรับผิดชอบให้ตั้งฉากกัน และต่อเติมใน DI Collaborator เดิมเพื่อไม่ให้ `*Spec` พังทั้งระบบ
 2. **Acyclic Call Topology & Dominator Enforcement:** ห้าม circular dependency (`A -> B -> A`), ห้ามลัดข้าม gatekeeper และแยก error envelope ให้ legacy route
@@ -149,7 +149,7 @@ flowchart LR
 6. **Linear Stepdown Ordering & Structural Symmetry:** โค้ดใหม่อ่านจากบนลงล่าง (`public` → `1 -> 2 -> 3` helpers) และเรียงฟิลด์ตรงกันข้ามเลเยอร์ (ห้ามสลับของเดิมในไฟล์เก่า)
 7. **Contextual Homogeneity & Surgical Edits:** กลมกลืนกับโค้ดรอบข้างและแก้เฉพาะจุด
 
-อ่านฉบับเต็ม: [references/00-ancient-laws.md](./references/00-ancient-laws.md)
+อ่านฉบับเต็ม: [references/ancient-laws.md](./references/ancient-laws.md)
 
 </details>
 
@@ -164,11 +164,12 @@ flowchart LR
 <summary>Items, Hero Kit และโครงสร้างโฟลเดอร์</summary>
 
 - **Items (`references/items/`):** ขั้นตอนที่ใช้เฉพาะบางงานหรือแชร์ข้ามเลน (เลนละไม่เกิน 6 ชิ้น + `AGHANIM'S SHARD` แบบ slot-free) ดูตารางเงื่อนไขใน [SKILL.md](./SKILL.md#items-referencesitems-1-item--1-file)
-- **Hero Kit (`Passive / Active / Ultimate`):** กฎแบบ trigger-gated ดูรายละเอียดใน [references/authoring.md](./references/authoring.md)
+- **Hero Kit (`Passive / Active / Ultimate`):** กฎแบบ trigger-gated ดูรายละเอียดใน [CONTRIBUTING.md](./CONTRIBUTING.md)
 
 ```text
 defense-of-the-code/
 ├── SKILL.md                        # Entrypoint & 3-Lane Intent Router
+├── CONTRIBUTING.md                 # กฎสำหรับแก้ไขตัว skill เอง
 ├── plugin.json                     # Antigravity Plugin Manifest
 ├── install.sh / uninstall.sh       # สคริปต์ติดตั้ง (Antigravity / --claude)
 ├── templates/claude-dotc-alias.md  # แม่แบบ /dotc alias สำหรับ Claude Code
@@ -179,8 +180,7 @@ defense-of-the-code/
 │   └── validate_skill.py           # ตรวจ links, hero counts, Hero Kits, prompt hygiene
 ├── tests/                          # Unit tests (stdlib unittest)
 └── references/
-    ├── 00-ancient-laws.md          # กฎสถาปัตยกรรม 7 ข้อ
-    ├── authoring.md                # กฎสำหรับแก้ไขตัว skill เอง
+    ├── ancient-laws.md             # กฎสถาปัตยกรรม 7 ข้อ
     ├── commanders/                 # 6 Lane Commanders + All-Lane Orchestrator
     ├── items/                      # 8 shared/conditional items
     └── heroes/                     # 14 Squads (1 Squad = 1 File)
