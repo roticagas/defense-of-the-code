@@ -55,4 +55,4 @@ Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.m
 
 </details>
 
-Wait for user confirmation before writing full implementation code. On **Standard** or **Large / Cross-Boundary** blueprints, also offer to save the confirmed blueprint to `.dotc/specs/<feature>.md` if the user wants cross-session continuity or spec-drift tracking during `/review`.
+Wait for user confirmation before writing full implementation code. On **Standard** or **Large / Cross-Boundary** blueprints, also offer to save the confirmed blueprint to `.dotc/specs/<feature>.md` (only when the user accepts—never silently) as a compact spec (**Purpose**, **Module Map**, **Contracts/Wire Shapes**, **Key Test Cases**) so `preflight_scan.py` (`[SPECS LEDGER]`) and Mid Lane (`ORACLE` + `RUBICK`) can verify Spec-vs-Implementation automatically during `/review`.

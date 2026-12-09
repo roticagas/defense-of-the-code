@@ -234,6 +234,98 @@ class TestPreflightScan(unittest.TestCase):
             finally:
                 os.chdir(old_cwd)
 
+    def test_scan_specs_ledger(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            specs_dir = Path(tmp) / ".dotc" / "specs"
+            self.assertEqual(ps.scan_specs_ledger(specs_dir), [])
+            specs_dir.mkdir(parents=True)
+            (specs_dir / "webhook-retry.md").write_text("# Spec\n", encoding="utf-8")
+            signals = ps.scan_specs_ledger(specs_dir)
+            self.assertEqual(len(signals), 1)
+            self.assertIn("[SPECS LEDGER]", signals[0])
+            self.assertIn("webhook-retry.md", signals[0])
+            self.assertIn("RUBICK", signals[0])
+
+    def test_scan_file_swallowed_exceptions_and_test_skip_markers(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            src_file = Path(tmp) / "worker.py"
+            src_file.write_text(
+                "\n".join(
+                    [
+                        "try:",
+                        "    do_work()",
+                        "except Exception: pass",
+                        "try:",
+                        "    do_multiline()",
+                        "except RuntimeError:",
+                        "    pass",
+                        "try:",
+                        "    do_other()",
+                        "except ValueError as err:",
+                        "    raise RuntimeError(err)",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            findings = ps.scan_file(src_file, {3, 6, 10})
+            self.assertEqual(len(findings), 2)
+            self.assertIn("[FAULT HINT]", findings[0])
+            self.assertIn("worker.py:3", findings[0])
+            self.assertIn("worker.py:6", findings[1])
+            self.assertIn("WRAITH KING", findings[0])
+
+            js_file = Path(tmp) / "client.ts"
+            js_file.write_text("fetch('/x').catch(() => {})\n", encoding="utf-8")
+            js_findings = ps.scan_file(js_file, {1})
+            self.assertEqual(len(js_findings), 1)
+            self.assertIn("[FAULT HINT]", js_findings[0])
+
+            test_file = Path(tmp) / "test_worker.py"
+            test_file.write_text(
+                "\n".join(
+                    [
+                        "@pytest.mark.skip(reason='flaky')",
+                        "def test_ok():",
+                        "    sample = '@pytest.mark.skip(reason=\"fixture\")'",
+                        "    assert sample",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(ps.scan_file(test_file, None), [])
+            skip_findings = ps.scan_file(test_file, {1, 3})
+            self.assertEqual(len(skip_findings), 1)
+            self.assertIn("test_worker.py:1", skip_findings[0])
+            self.assertIn("[TEST INTEGRITY HINT]", skip_findings[0])
+
+    def test_scan_blast_radius_flags_heavily_referenced_modified_func(self) -> None:
+        old_cwd = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            try:
+                os.chdir(repo)
+                subprocess.run(["git", "init", "-b", "main"], check=True, capture_output=True)
+                subprocess.run(["git", "config", "user.email", "test@example.com"], check=True)
+                subprocess.run(["git", "config", "user.name", "Test"], check=True)
+
+                (repo / "core.py").write_text("def compute_bill(amount):\n    return amount\n", encoding="utf-8")
+                (repo / "a.py").write_text("from core import compute_bill\ncompute_bill(1)\n", encoding="utf-8")
+                (repo / "b.py").write_text("from core import compute_bill\ncompute_bill(2)\n", encoding="utf-8")
+                subprocess.run(["git", "add", "."], check=True)
+                subprocess.run(["git", "commit", "-m", "init"], check=True, capture_output=True)
+
+                (repo / "core.py").write_text(
+                    "def compute_bill(amount, tax=0):\n    return amount + tax\n", encoding="utf-8"
+                )
+                ctx = ps.ScanContext([Path("core.py")], {Path("core.py"): {1}}, "HEAD", "working tree", False)
+                signals = ps.scan_blast_radius(ctx)
+                self.assertEqual(len(signals), 1)
+                self.assertIn("[BLAST RADIUS HINT]", signals[0])
+                self.assertIn("compute_bill", signals[0])
+                self.assertIn("BREWMASTER", signals[0])
+            finally:
+                os.chdir(old_cwd)
+
 
 if __name__ == "__main__":
     unittest.main()

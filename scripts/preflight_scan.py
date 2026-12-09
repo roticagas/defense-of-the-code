@@ -59,6 +59,24 @@ FORBIDDEN_UTIL_IMPORTS = re.compile(
 # Case-sensitive on purpose: `FooTest.java` is a test, `Latest.java` / `Contest.java` are not.
 TEST_SUFFIX_RE = re.compile(r"(?:_test\.\w+|_spec\.rb|(?:Test|Tests|Spec|Suite)\.(?:java|kt|cs|swift|scala|groovy))$")
 
+SWALLOWED_EXCEPTION_RE = re.compile(
+    r"(?:^\s*except\s*:$"
+    r"|^\s*except\b[^:]*:\s*pass\b"
+    r"|\bcatch\s*\([^)]*\)\s*\{\s*\}"
+    r"|\.catch\(\s*\([^)]*\)\s*=>\s*(?:\{\s*\}|undefined|null)\s*\))"
+)
+PYTHON_EXCEPT_HEADER_RE = re.compile(r"^\s*except\b[^:]*:\s*(?:#.*)?$")
+PYTHON_PASS_LINE_RE = re.compile(r"^\s*pass\b\s*(?:#.*)?$")
+
+TEST_SKIP_RE = re.compile(
+    r"^\s*(?:@(?:Ignore|Disabled)\b"
+    r"|@pytest\.mark\.skip(?:if)?\b"
+    r"|@unittest\.skip(?:If|Unless)?\b"
+    r"|(?:describe|it|test|context)\.skip\s*\("
+    r"|(?:xdescribe|xit|xtest)\s*\("
+    r"|t\.Skip\s*\()"
+)
+
 HUNK_HEADER_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
 
 
@@ -124,10 +142,12 @@ def main() -> None:
     total_changed = count_changed_lines(ctx.targets, ctx.changed_lines)
     signals = [
         *scan_invariants_ledger(ctx.targets),
+        *scan_specs_ledger(),
         *scan_repo_standards(),
         *scan_version_hazards(ctx.targets),
         *scan_supply_chain_signals(ctx.targets),
         *scan_diff_shape(ctx, total_changed),
+        *scan_blast_radius(ctx),
     ]
     findings_by_file = scan_targets(ctx)
     render_report(ctx, signals, findings_by_file, total_changed)
@@ -477,6 +497,73 @@ def scan_invariants_ledger(
     return signals
 
 
+def scan_specs_ledger(specs_dir: Path = Path(".dotc/specs")) -> list[str]:
+    """Discover saved Top-Lane feature specs under .dotc/specs/ for Mid-Lane Spec-vs-Implementation checks."""
+    if not specs_dir.is_dir():
+        return []
+    specs = sorted(p.name for p in specs_dir.glob("*.md") if p.is_file())
+    if not specs:
+        return []
+    sample = ", ".join(specs[:5])
+    suffix = f" (+{len(specs) - 5} more)" if len(specs) > 5 else ""
+    return [
+        f"[SPECS LEDGER] Found .dotc/specs/ ({sample}{suffix}) — load matching spec(s) in Stage 1 "
+        "and assemble RUBICK (Squad 6) to verify Spec-vs-Implementation."
+    ]
+
+
+def scan_blast_radius(ctx: ScanContext) -> list[str]:
+    """Flag modified non-test function signatures that are referenced across 3+ files."""
+    if ctx.is_whole_repo:
+        return []
+
+    candidate_names: list[str] = []
+    seen_names: set[str] = set()
+    for target in ctx.targets:
+        active_lines = ctx.changed_lines.get(target)
+        if active_lines is None or is_test_file(target):
+            continue
+        try:
+            lines = target.read_text(encoding="utf-8", errors="ignore").splitlines()
+        except Exception:
+            continue
+        for idx, line in enumerate(lines, start=1):
+            if idx not in active_lines:
+                continue
+            match = FUNC_PATTERN.search(line)
+            if not match:
+                continue
+            func_name = next((g for g in match.groups() if g), None)
+            if (
+                not func_name
+                or len(func_name) < 4
+                or func_name in IGNORED_KEYWORDS
+                or func_name.startswith("__")
+                or func_name.lower().startswith("test_")
+                or func_name in seen_names
+            ):
+                continue
+            seen_names.add(func_name)
+            candidate_names.append(func_name)
+            if len(candidate_names) >= 5:
+                break
+        if len(candidate_names) >= 5:
+            break
+
+    signals: list[str] = []
+    for func_name in candidate_names:
+        matched = run_git(["grep", "-l", "-w", "--", func_name])
+        if not matched.strip():
+            continue
+        ref_count = len([line for line in matched.splitlines() if line.strip()])
+        if ref_count >= 3:
+            signals.append(
+                f"[BLAST RADIUS HINT] '{func_name}' referenced in {ref_count} file(s) "
+                "— check callers & contracts (BREWMASTER / Caller Vision)."
+            )
+    return signals
+
+
 REPO_STANDARD_FILES = (
     "REVIEW.md",
     "CODING_STANDARDS.md",
@@ -606,7 +693,23 @@ def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:
             )
 
         if skip_naming:
+            if active_lines is not None and TEST_SKIP_RE.search(line):
+                findings.append(
+                    f"[TEST INTEGRITY HINT] {path}:{idx} -> Added/modified skipped test marker — "
+                    "verify intent with DOOM."
+                )
             continue
+
+        next_line = lines[idx] if idx < len(lines) else ""
+        is_multiline_pass = (
+            PYTHON_EXCEPT_HEADER_RE.match(line) is not None
+            and PYTHON_PASS_LINE_RE.match(next_line) is not None
+        )
+        if SWALLOWED_EXCEPTION_RE.search(line) or is_multiline_pass:
+            findings.append(
+                f"[FAULT HINT] {path}:{idx} -> Possible swallowed/bare exception handler — "
+                "verify with WRAITH KING."
+            )
 
         match = FUNC_PATTERN.search(line)
         if match:
