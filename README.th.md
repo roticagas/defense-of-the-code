@@ -110,7 +110,7 @@ curl -fsSL https://raw.githubusercontent.com/roticagas/defense-of-the-code/main/
 
 ## โครงสร้างการทำงาน
 
-ออกแบบตามแผนที่ 3 เลนของ Dota 2 เพื่อแยกบทบาท **Planner**, **Reviewer**, และ **Doc Writer** ไม่ให้ตีกันใน prompt เดียว ทุกเลนเดินตามท่อ 3 ขั้นตอนภายใต้ปรัชญา **The Middle Path** (สเกลความซับซ้อนให้พอดีกับปัญหาจริง):
+ออกแบบตามแผนที่ 3 เลนของ Dota 2 เพื่อแยกบทบาท **Planner**, **Reviewer**, และ **Doc Writer** ไม่ให้ตีกันใน prompt เดียว ทุกเลนเดินตามท่อ 3 ขั้นตอนภายใต้ปรัชญา **Proportional Engineering** (The Middle Path — สเกลความซับซ้อนให้พอดีกับปัญหาจริง):
 
 ```mermaid
 flowchart LR

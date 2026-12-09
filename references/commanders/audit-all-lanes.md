@@ -7,7 +7,7 @@ Codebase / Target Directory
     │
     ▼
 Phase 1 · Top Lane (ELDER TITAN & Plan Squads)
-    └── Reverse Architecture Discovery: 4-Axis Topology, Dependency DAG, State Boundaries
+    └── Reverse Architecture Discovery: Multi-Axis Topology, Dependency DAG, State Boundaries
     └── Output: System Invariants Baseline (The System's Purpose & Operational Rules)
     │
     ▼
@@ -38,7 +38,7 @@ Assembled Squads: **Plan Squad 1** (`DARK SEER`, `KUNKKA`), **Plan Squad 2** (`T
 
 Instead of planning a forward feature, ELDER TITAN performs **Reverse Architecture Discovery**:
 1. **Purpose Check (`GEM OF TRUE SIGHT`):** Identify what the repository is built to do, its target audience, and primary execution model (CLI, HTTP API, event worker, library) from `README.md`, package manifests (`package.json`, `build.sbt`, `Cargo.toml`, `pyproject.toml`), and entry-point files.
-2. **4-Axis Topology Mapping (Law 1 & Law 2):**
+2. **Multi-Axis Topology Mapping (Law 1 & Law 2):**
    - **Ingress:** Controllers, routes, CLI entry-points, queue listeners.
    - **Domain Core:** Pure domain entities, business calculations, state machines.
    - **Flow Orchestrator:** Application services, use-cases, workflow coordinators.
@@ -91,7 +91,7 @@ Present the complete Whole-Repo Audit report in the user's conversation language
 
 ## 🗺️ Part 1 · As-Is Architecture & Invariants Baseline (Top Lane)
 - **System Purpose & Execution Model:** [1–2 sentences]
-- **4-Axis Topology Map:**
+- **Multi-Axis Topology Map:**
   - *Ingress:* [Key entry points]
   - *Domain Core:* [Entities and core business logic]
   - *Flow Orchestrator:* [Coordination services]
@@ -130,4 +130,4 @@ Present the complete Whole-Repo Audit report in the user's conversation language
 *(Run **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.md)) once here instead of per phase: 1–2 strategic discussion prompts on fix priority vs. intentional debt; omit if nothing remains)*
 ```
 
-> **Persist Invariants Ledger (`AGHANIM'S SHARD`):** After presenting the audit, ask in 1 line if the user wants to save **Part 1 (4-Axis Topology, Dominator Gatekeepers & Core Invariants)** to `.dotc/system-invariants.md` so future Top/Mid/Bot runs load it automatically.
+> **Persist Invariants Ledger (`AGHANIM'S SHARD`):** After presenting the audit, ask in 1 line if the user wants to save **Part 1 (Multi-Axis Topology, Dominator Gatekeepers & Core Invariants)** to `.dotc/system-invariants.md` so future Top/Mid/Bot runs load it automatically.

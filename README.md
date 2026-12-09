@@ -110,7 +110,7 @@ More examples and routing test cases: [examples/sample-outputs.md](./examples/sa
 
 ## How It Works
 
-Modeled after Dota 2's 3-lane map so **Planner**, **Reviewer**, and **Doc Writer** never collide in the same prompt. Every lane follows a symmetrical 3-stage pipeline under **The Middle Path** (proportional complexity—rejecting both spaghetti code and speculative YAGNI abstractions):
+Modeled after Dota 2's 3-lane map so **Planner**, **Reviewer**, and **Doc Writer** never collide in the same prompt. Every lane follows a symmetrical 3-stage pipeline under **Proportional Engineering** (The Middle Path—rejecting both spaghetti code and speculative YAGNI abstractions):
 
 ```mermaid
 flowchart LR
@@ -141,7 +141,7 @@ flowchart LR
 <details>
 <summary>The Ancients — 7 Core Architectural Laws (ancient-laws.md)</summary>
 
-1. **Orthogonal Decomposition (4-Axis + Core & Brownfield Constructor Guard):** partition responsibilities across orthogonal axes and extend existing DI collaborators rather than breaking `*Spec` constructors.
+1. **Orthogonal Decomposition (Multi-Axis + Core & Brownfield Constructor Guard):** partition responsibilities across orthogonal axes and extend existing DI collaborators rather than breaking `*Spec` constructors.
 2. **Acyclic Call Topology & Dominator Enforcement:** strict DAG (no `A -> B -> A`), no bypassing gatekeepers, and version-specific error envelopes for legacy routes.
 3. **Leaf-Node Pure Utilities (`Fan-Out = 0`):** `util/` and `common/` are 100% stateless with zero imports of services, controllers, or repositories.
 4. **Subgraph State Isolation:** explicit context injection so any node `N` can run and be unit-tested in isolation without steps `1..N-1`.
@@ -161,7 +161,7 @@ Full specification: [references/ancient-laws.md](./references/ancient-laws.md)
 
 | Plan Squad (`plan-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Topology & Skeleton** (`squad-1-topology.md`) | **DARK SEER** *(4-Axis, DAG, Leaf Utils)* | **KUNKKA** *(Stepdown, Naming)* · **TREANT PROTECTOR** *(Brownfield Guard)* |
+| **1. Topology & Skeleton** (`squad-1-topology.md`) | **DARK SEER** *(Multi-Axis, DAG, Leaf Utils)* | **KUNKKA** *(Stepdown, Naming)* · **TREANT PROTECTOR** *(Brownfield Guard)* |
 | **2. Domain, Data & Contracts** (`squad-2-domain.md`) | **TINY** *(Schema-First, Symmetry)* | **ENIGMA** *(State Isolation)* · **LONE DRUID** *(Dual-Stack Wire Envelopes)* |
 | **3. Resilience & Concurrency** (`squad-3-resilience.md`) | **DISRUPTOR** *(Timeouts, Retries)* | **CHAOS KNIGHT** *(Idempotency, Locking)* |
 | **4. Security & Rollout** (`squad-4-rollout.md`) | **VIPER** *(AuthN/AuthZ, PII)* | **UNDERLORD** *(Expand-Contract Migrations)* |

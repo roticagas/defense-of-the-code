@@ -19,7 +19,7 @@ Before selecting squads, buy **`GEM OF TRUE SIGHT`** ([gem-of-true-sight.md](../
 Select additional Squads (and pick only the relevant Heroes within each Squad) **ONLY** when the diff exhibits these signals:
 
 - **🪨 Squad 1: Topology & Style ([`squad-1-topology.md`](../heroes/review-squads/squad-1-topology.md)):**
-  - Captain **`EARTHSHAKER`**: Module boundaries, 4-Axis partitioning, DAG cycles, Dominator gatekeepers, and polymorphic ingress error adapters. When reviewing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `EARTHSHAKER` and `MAGNUS`.
+  - Captain **`EARTHSHAKER`**: Module boundaries, Multi-Axis partitioning, DAG cycles, Dominator gatekeepers, and polymorphic ingress error adapters. When reviewing a multi-flow class or pipeline refactor, buy **`MANTA STYLE`** ([manta-style.md](../items/manta-style.md)) and hand it to `EARTHSHAKER` and `MAGNUS`.
   - **`TIMBERSAW`**: Assemble when `util/` or `common/` files are added/modified, or when pure helper extraction is needed.
   - **`MAGNUS`**: Assemble when new classes, methods, or multi-field DTO mappings are written (Stepdown Rule & Cross-Layer Symmetry).
   - **`SVEN`**: Assemble when new identifiers/methods are declared or `[LAW-5 HINT]` triggers in preflight scan.
