@@ -116,6 +116,11 @@ Present the complete Whole-Repo Audit report in the user's conversation language
   - **Fix:** Suggested refactoring.
 *(Omit any section that has zero surviving items. If none, output: 🟢 ALL ANCIENT LAWS SATISFIED)*
 
+### 📦 Ordered Fix Batches *(include when 3+ findings survive)*
+*(Group surviving findings into small, PR-sized batches of 2–5 coupled files ordered bottom-up by dependency and risk—e.g., Security/Core/Persistence before Orchestrator/UI—so the user can approve and fix one batch at a time via Re-Verify Mode without cross-module regressions.)*
+- **Batch 1 (`<Scope/Layer>`):** `<file_paths>` — Addresses `<file:line or issue summary>` *(Run first: foundational / highest blast radius)*
+- **Batch 2 (`<Scope/Layer>`):** `<file_paths>` — Addresses `<file:line or issue summary>`
+
 ## 📖 Part 3 · Documentation & Knowledge Sync Radar (Bot Lane — SILENCER)
 - **Stale Documentation:** [List of docs that describe obsolete code or config]
 - **Undocumented Critical Invariants:** [List of critical rules with no documentation]

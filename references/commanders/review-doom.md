@@ -74,8 +74,8 @@ Buy **`TOME OF KNOWLEDGE`** ([tome-of-knowledge.md](../items/tome-of-knowledge.m
 - **Initial Review (when `🔴 BLOCKER` or `🟡 SHOULD FIX` survive):** Ask the user in 1 concise line which findings to apply, or whether to run the **Bounded Fix-Verify Loop** on `🔴 BLOCKER`s (max 2 rounds). Never edit target files before the user replies.
 - **Deferred Layer / Squad Follow-Up (when a large PR triggers >4 Squads):** Append 1 concise line naming the deferred paths/layer and uninspected Squad focus (e.g., Scale or Spec Drift) so the user can request a targeted follow-up review on that layer.
 - **Re-Verify Mode (`Round <k>/2`):**
-  - If `🔴 BLOCKER == 0`: output `> **🟢 APPROVED · THE ANCIENT STANDS** (Re-Verify Round <k>/2)` and stop the loop.
-  - If `🔴 BLOCKER > 0` and `<k> < 2`: apply the next approved fix and run Round `2/2` via `ORACLE` §6.
+  - If `🔴 BLOCKER == 0`, no test tampering occurred, and targeted tests passed (or no test runner exists, stated in `Verification Basis`): output `> **🟢 APPROVED · THE ANCIENT STANDS** (Re-Verify Round <k>/2)` and stop the loop.
+  - If `🔴 BLOCKER > 0` (including unapproved test weakening or failing targeted tests) and `<k> < 2`: apply the next approved fix and run Round `2/2` via `ORACLE` §6.
   - If `🔴 BLOCKER > 0` at `Round 2/2`: **stop the loop** and hand the remaining items back to the user for manual decision.
 
 <details>
