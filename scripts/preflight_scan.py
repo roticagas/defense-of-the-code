@@ -112,6 +112,18 @@ ENV_SAFE_EXAMPLES = {".env.example", ".env.template", ".env.sample"}
 LARGE_DIFF_LINES_THRESHOLD = 400
 LARGE_DIFF_FILES_THRESHOLD = 6
 LARGE_DIFF_NEW_FILES_THRESHOLD = 3
+TEST_GOD_FILE_LINES_THRESHOLD = 400
+TEST_GROWTH_LINES_THRESHOLD = 40
+TEST_HARNESS_SNAKE_RE = re.compile(
+    r"^(?:conftest\.py|spec_helper\.rb"
+    r"|(?:abstract_|base_)test(?:_case|_suite)?\.\w+"
+    r"|test_(?:base|helper|harness|fixtures?)\.\w+)$",
+    re.IGNORECASE,
+)
+# Case-sensitive on purpose: `BaseTest.java` is a harness, `DatabaseTest.java` / `FirebaseTest.kt` are not.
+TEST_HARNESS_CAMEL_RE = re.compile(
+    r"^(?:(?:Abstract)?BaseTest\w*|\w*TestBase\w*|\w*TestHelper|\w*TestHarness|\w*SpecHelper)\.\w+$"
+)
 
 
 @dataclass(frozen=True)
@@ -147,6 +159,7 @@ def main() -> None:
         *scan_version_hazards(ctx.targets),
         *scan_supply_chain_signals(ctx.targets),
         *scan_diff_shape(ctx, total_changed),
+        *scan_test_topology(ctx),
         *scan_blast_radius(ctx),
     ]
     findings_by_file = scan_targets(ctx)
@@ -665,6 +678,52 @@ def scan_diff_shape(ctx: ScanContext, total_changed: int) -> list[str]:
         f"({new_files} new/full). Check for duplicate helpers/wrappers, swallowed errors, over-mocked tests, "
         "and consider Deep Mode or layer-by-layer review."
     ]
+
+
+def is_test_harness_file(path: Path) -> bool:
+    name = path.name
+    return TEST_HARNESS_SNAKE_RE.match(name) is not None or TEST_HARNESS_CAMEL_RE.match(name) is not None
+
+
+def scan_test_topology(ctx: ScanContext) -> list[str]:
+    signals: list[str] = []
+    for path in ctx.targets:
+        active_lines = ctx.changed_lines.get(path)
+        if is_test_harness_file(path):
+            if not ctx.is_whole_repo:
+                signals.append(
+                    f"[TEST TOPOLOGY HINT] {path} -> Shared test harness modified — "
+                    "verify fixture/state isolation with ARC WARDEN (Active 2)."
+                )
+            continue
+
+        if not is_test_file(path):
+            continue
+
+        try:
+            line_count = len(path.read_text(encoding="utf-8", errors="ignore").splitlines())
+        except Exception:
+            continue
+
+        if line_count <= TEST_GOD_FILE_LINES_THRESHOLD:
+            continue
+
+        if active_lines is None:
+            signals.append(
+                f"[TEST TOPOLOGY HINT] {path} ({line_count} lines) -> Oversized test file — "
+                "check for God Test Class with EARTHSHAKER (Active 3)."
+            )
+        elif len(active_lines) >= TEST_GROWTH_LINES_THRESHOLD:
+            signals.append(
+                f"[TEST TOPOLOGY HINT] {path} ({line_count} lines, +{len(active_lines)} changed) -> "
+                "Growing oversized test file — check if new flow/collaborator tests should split "
+                "with EARTHSHAKER (Active 3)."
+            )
+
+    if len(signals) > 5:
+        extra = len(signals) - 5
+        return [*signals[:5], f"[TEST TOPOLOGY HINT] (+{extra} more oversized test/harness file(s))"]
+    return signals
 
 
 def scan_file(path: Path, active_lines: set[int] | None) -> list[str]:

@@ -161,7 +161,7 @@ Full specification: [references/ancient-laws.md](./references/ancient-laws.md)
 
 | Plan Squad (`plan-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Topology & Skeleton** (`squad-1-topology.md`) | **DARK SEER** *(Multi-Axis, DAG, Leaf Utils)* | **KUNKKA** *(Stepdown, Naming)* · **TREANT PROTECTOR** *(Brownfield Guard)* |
+| **1. Topology & Skeleton** (`squad-1-topology.md`) | **DARK SEER** *(Multi-Axis, DAG, Leaf Utils, Test Layout)* | **KUNKKA** *(Stepdown, Naming)* · **TREANT PROTECTOR** *(Brownfield Guard)* |
 | **2. Domain, Data & Contracts** (`squad-2-domain.md`) | **TINY** *(Schema-First, Symmetry)* | **ENIGMA** *(State Isolation)* · **LONE DRUID** *(Dual-Stack Wire Envelopes)* |
 | **3. Resilience & Concurrency** (`squad-3-resilience.md`) | **DISRUPTOR** *(Timeouts, Retries)* | **CHAOS KNIGHT** *(Idempotency, Locking)* |
 | **4. Security & Rollout** (`squad-4-rollout.md`) | **VIPER** *(AuthN/AuthZ, PII)* | **UNDERLORD** *(Expand-Contract Migrations)* |
@@ -171,8 +171,8 @@ Full specification: [references/ancient-laws.md](./references/ancient-laws.md)
 
 | Review Squad (`review-squads/`) | Captain | Specialists |
 | :--- | :--- | :--- |
-| **1. Topology & Style** (`squad-1-topology.md`) | **EARTHSHAKER** *(DAG, Boundaries)* | **TIMBERSAW** *(Fan-Out=0)* · **MAGNUS** *(Stepdown)* · **SVEN** *(Naming)* · **MORPHLING** *(Brownfield)* |
-| **2. State & Contract** (`squad-2-state.md`) | **ARC WARDEN** *(State Isolation)* | **MEDUSA** *(Immutability)* · **FACELESS VOID** *(Boundaries, Tests)* · **BREWMASTER** *(Wire Compat)* |
+| **1. Topology & Style** (`squad-1-topology.md`) | **EARTHSHAKER** *(DAG, Boundaries, Test Topology)* | **TIMBERSAW** *(Fan-Out=0)* · **MAGNUS** *(Stepdown)* · **SVEN** *(Naming)* · **MORPHLING** *(Brownfield)* |
+| **2. State & Contract** (`squad-2-state.md`) | **ARC WARDEN** *(State & Harness Isolation)* | **MEDUSA** *(Immutability)* · **FACELESS VOID** *(Boundaries, Tests)* · **BREWMASTER** *(Wire Compat)* |
 | **3. Fault & Concurrency** (`squad-3-fault.md`) | **WRAITH KING** *(Atomicity, Faults)* | **WEAVER** *(Races, Async)* · **ABADDON** *(Timeouts, Backpressure)* · **PHOENIX** *(Resource Leaks)* |
 | **4. Security & Hygiene** (`squad-4-security.md`) | **TEMPLAR ASSASSIN** *(Injection)* | **BOUNTY HUNTER** *(Auth/IDOR)* · **SHADOW FIEND** *(Secrets/PII)* · **NYX ASSASSIN** *(SSRF/Supply Chain)* |
 | **5. Scale & Telemetry** (`squad-5-scale.md`) | **TINKER** *(N+1, Complexity)* | **CLOCKWERK** *(Triage Logs)* · **ALCHEMIST** *(Memory)* · **GYROCOPTER** *(Pagination/Cache)* |
