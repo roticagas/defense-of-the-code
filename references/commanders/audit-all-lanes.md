@@ -56,14 +56,14 @@ Commander: **`ORACLE`** ([review-oracle.md](./review-oracle.md)) → Arbiter: **
 Assembled Squads: **Review Squad 1** (`EARTHSHAKER`), **Squad 2** (`ARC WARDEN`, `FACELESS VOID`), **Squad 3** (`WRAITH KING`, `WEAVER`), and **Squad 4** (`TEMPLAR ASSASSIN`, `SHADOW FIEND`).
 
 Evaluate the codebase against the 7 Ancient Laws and the Phase 1 Invariants Baseline:
-1. **Architecture & Topology Check (Squad 1):** Check for cyclic dependencies across modules, direct cross-axis coupling bypassing orchestrators, and utility fan-out leaks.
+1. **Architecture, Topology & Dead-Code Check (Squad 1):** Check for cyclic dependencies across modules, direct cross-axis coupling bypassing orchestrators, utility fan-out leaks, and **orphaned/dead code** (types, views, managers, or `public` symbols with zero live production callers outside `Tests/`, including dead call chains whose root is never rendered/invoked).
 2. **State & Contract Check (Squad 2):** Check for shared mutable state hazards, unintended side effects, and boundary unwrapping risks (`Option.get`, unchecked nil/null dereferences).
 3. **Fault & Concurrency Check (Squad 3):** Check for swallowed errors, unhandled async failures, missing timeouts/circuit breakers on egress calls, and missing DB rollback boundaries.
 4. **Security & Hygiene Check (Squad 4):** Check for injection vulnerabilities, broken access controls (IDOR), hardcoded secrets/credentials, and unredacted PII in loggers.
 5. **DOOM's Whole-Repo Silence Filter:**
    - **Waive Rule 6's untouched-line ban:** Code throughout the target scope is audited.
    - **High-Signal Filter:** DOOM ruthlessly drops trivial nitpicks (minor whitespace, 4-word identifier complaints on clean code, pedantic casing suggestions, and docstring boilerplate).
-   - Only confirmed or plausible **Architectural Invariants (Laws 1–7)**, **Security Vulnerabilities**, and **Critical Resilience Defects** survive.
+   - Only confirmed or plausible **Architectural Invariants (Laws 1–7)**, **Orphaned/Dead Production Symbols (`🟡 SHOULD FIX`)**, **Security Vulnerabilities**, and **Critical Resilience Defects** survive.
 
 ---
 
